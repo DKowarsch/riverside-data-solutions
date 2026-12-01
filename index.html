@@ -539,6 +539,7 @@
         .hx-quote { margin-top: 2rem; padding: 1.5rem 2rem; border-left: 4px solid var(--accent); background: #f3f8f5; border-radius: 0 var(--radius) var(--radius) 0; font-family: 'Sora', sans-serif; font-size: 1.15rem; color: var(--primary); }
         .hx-out { margin-top: 0.9rem; font-size: 0.82rem; border-top: 1px dashed var(--border); padding-top: 0.6rem; color: var(--primary-light); }
         .hx-split { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; margin-top: 2rem; align-items: start; }
+        .hx-split > * { min-width: 0; }
         .hx-ctrl-title { font-family: 'Sora', sans-serif; color: var(--primary); }
         .hx-ctrl label { display: block; font-size: 0.85rem; font-weight: 600; margin: 1rem 0 0.3rem; }
         .hx-ctrl input[type="range"] { width: 100%; accent-color: var(--primary); }
@@ -584,6 +585,65 @@
         .hx-offer-cta a { display: inline-block; background: var(--primary); color: #fff; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
         .hx-offer-cta a:hover { background: var(--primary-light); }
         .hx-offer-cta span { color: var(--text-light); font-size: 0.9rem; }
+        /* Strategic Path quiz */
+        .qz { margin-top: 2rem; max-width: 820px; }
+        .qz [hidden], .pf-empty[hidden] { display: none !important; }
+        .qz-progress { display: flex; align-items: center; gap: 0.8rem; font-size: 0.82rem; color: var(--text-light); margin-bottom: 1rem; }
+        .qz-bar { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+        .qz-bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.25s; }
+        .qz fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+        .qz legend { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 1.15rem; color: var(--text); margin-bottom: 0.3rem; padding: 0; }
+        .qz-help { font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.9rem; }
+        .qz-opts { display: grid; gap: 0.6rem; }
+        .qz-opt { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.85rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--card); cursor: pointer; font-size: 0.95rem; line-height: 1.4; transition: border-color 0.15s, background 0.15s; }
+        .qz-opt:hover { border-color: var(--primary-light); }
+        .qz-opt input { margin-top: 0.2rem; accent-color: var(--primary); flex-shrink: 0; width: 18px; height: 18px; }
+        .qz-opt:has(input:checked) { border-color: var(--primary); background: #f3f8f5; box-shadow: inset 0 0 0 1px var(--primary); }
+        .qz-opt:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+        .qz-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.25rem; flex-wrap: wrap; }
+        .qz-btn { font: 600 0.95rem 'Inter', sans-serif; padding: 0.7rem 1.4rem; border-radius: 8px; border: 1px solid var(--primary); background: var(--primary); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+        .qz-btn:hover:not(:disabled) { background: var(--primary-light); border-color: var(--primary-light); }
+        .qz-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .qz-btn-ghost { background: transparent; color: var(--primary); }
+        .qz-btn-ghost:hover:not(:disabled) { background: #f3f8f5; color: var(--primary); }
+        .qz-hint { font-size: 0.82rem; color: var(--text-light); }
+        .qz-result h3 { font-size: 1.5rem; color: var(--primary); margin: 0.2rem 0 0.5rem; }
+        .qz-result h4.qz-kicker { display: block; margin-top: 1.4rem; }
+        .qz-result .qz-kicker { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+        .qz-result p { color: var(--text); font-size: 0.98rem; }
+        .qz-result ul { margin: 0.6rem 0 0 1.2rem; font-size: 0.93rem; color: var(--text); }
+        .qz-scores { margin: 1.4rem 0 0.4rem; display: grid; gap: 0.55rem; }
+        .qz-score { display: grid; grid-template-columns: 190px 1fr 44px; gap: 0.75rem; align-items: center; font-size: 0.88rem; }
+        .qz-score .qz-bar { height: 10px; border-radius: 5px; }
+        .qz-score .qz-bar span { background: var(--primary-light); }
+        .qz-score.is-top .qz-bar span { background: var(--accent); }
+        .qz-score.is-top { font-weight: 600; }
+        .qz-score b { text-align: right; color: var(--primary); }
+        .qz-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+        .qz-paths { margin-top: 2rem; }
+        .qz-paths .hx-card h3 { font-size: 1rem; }
+        /* Program finder (real data) */
+        .pf-badge { display: table; font-size: 0.7rem; font-weight: 600; background: #e8f1ec; color: var(--primary); border-radius: 20px; padding: 0.15rem 0.6rem; margin-bottom: 0.6rem; }
+        .pf-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.4rem; }
+        .pf-filters label { margin: 0.6rem 0 0.25rem !important; }
+        .pf-filters select { width: 100%; font: 0.88rem 'Inter', sans-serif; padding: 0.45rem 0.5rem; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); }
+        .pf-rank li { align-items: baseline; gap: 0.75rem; }
+        .pf-rank li span { flex: 1; }
+        .pf-rank li small { display: block; color: var(--text-light); font-size: 0.75rem; }
+        .pf-rank li small::before { content: none !important; }
+        .pf-empty { font-size: 0.88rem; color: #7a5a00; background: #fff4d6; padding: 0.6rem 0.8rem; border-radius: 8px; margin-top: 1rem; }
+        .pf-legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.78rem; color: var(--text-light); margin-top: 0.5rem; }
+        .pf-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.35rem; vertical-align: -1px; }
+        .pf-table-wrap { margin-top: 1.25rem; }
+        .pf-table-wrap summary { cursor: pointer; font-weight: 600; color: var(--primary); font-size: 0.92rem; }
+        .pf-scroll { overflow-x: auto; margin-top: 0.75rem; }
+        .pf-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 640px; }
+        .pf-table th, .pf-table td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+        .pf-table th { font-weight: 600; color: var(--primary); background: #f3f8f5; }
+        .pf-table td.n, .pf-table th.n { text-align: right; white-space: nowrap; }
+        .pf-sources { font-size: 0.78rem; color: var(--text-light); margin-top: 0.9rem; }
+        .pf-sources a { color: var(--accent); }
+        .pf-limits { margin-top: 1.25rem; }
         @media (max-width: 1000px) {
             .hx-grid4 { grid-template-columns: repeat(2, 1fr); }
         }
@@ -592,6 +652,9 @@
             .hx-title { font-size: 1.75rem; }
             .hx-grid4, .hx-grid3, .hx-split, .hx-offer { grid-template-columns: 1fr; }
             .hx-stat { grid-template-columns: 1fr; gap: 0.6rem; padding: 1.25rem; }
+            .qz-score { grid-template-columns: 1fr 36px; gap: 0.2rem 0.6rem; }
+            .qz-score > span:first-child { grid-column: 1 / -1; }
+            .qz-btn { padding: 0.65rem 1.1rem; }
             .hx-stat-n { font-size: 2.4rem; }
             .hx-chart { aspect-ratio: 1 / 1; }
             .hx-pub { grid-template-columns: 1fr; gap: 0.4rem; padding: 1.1rem; }
@@ -740,31 +803,90 @@
         </div>
     </section>
 
+    <!-- Strategic Path Self-Assessment Section -->
+    <section id="strategy-quiz" class="hx-section hx-band">
+        <div class="hx">
+            <span class="hx-tag">Self-assessment</span>
+            <h2 class="hx-title">Which strategic path fits your institution?</h2>
+            <p class="hx-subtitle">Answer nine quick questions about your enrollment, finances and programs. You'll see which of four common strategic paths fits your situation best, and where we would start.</p>
+            <div class="qz" id="qz">
+                <div class="qz-progress" id="qz-progress">
+                    <span id="qz-step">Question 1 of 9</span>
+                    <div class="qz-bar" aria-hidden="true"><span id="qz-bar"></span></div>
+                </div>
+                <form id="qz-form" novalidate onsubmit="return false;">
+                    <div id="qz-question"></div>
+                    <div class="qz-nav">
+                        <button type="button" class="qz-btn qz-btn-ghost" id="qz-back">Back</button>
+                        <span class="qz-hint" id="qz-hint" aria-live="polite"></span>
+                        <button type="button" class="qz-btn" id="qz-next" disabled>Next</button>
+                    </div>
+                </form>
+                <div class="qz-result" id="qz-result" hidden tabindex="-1"></div>
+            </div>
+            <p class="hx-note">Illustrative self-assessment, not a diagnosis. Your answers stay in your browser: nothing is sent, saved or tracked.</p>
+        </div>
+    </section>
+
     <!-- Program Opportunity Finder Section -->
     <section id="opportunity-finder" class="hx-section">
         <div class="hx">
             <span class="hx-tag">Our approach</span>
             <h2 class="hx-title">Program Opportunity Finder</h2>
-            <p class="hx-subtitle">We score candidate programs on labor-market demand, local competition, student interest and fit with your strengths. Programs in the top-left are sunrise opportunities: growing demand, few local providers.</p>
+            <p class="hx-subtitle">Compare degree programs by the jobs they lead to, using the latest federal labor-market projections. Set what matters most to you, and the programs in the top-right are growing fields that also pay well.</p>
             <div class="hx-split">
                 <div class="hx-card hx-ctrl">
-                    <span class="hx-example">Example data</span>
+                    <span class="pf-badge">Real data · BLS projections 2025–35</span>
                     <strong class="hx-ctrl-title">What matters most to you?</strong>
-                    <label for="opp-demand">Job demand growth <span class="hx-val" id="opp-demand-val">40%</span></label>
-                    <input type="range" id="opp-demand" min="0" max="100" value="40">
-                    <label for="opp-competition">Low local competition <span class="hx-val" id="opp-competition-val">30%</span></label>
-                    <input type="range" id="opp-competition" min="0" max="100" value="30">
-                    <label for="opp-interest">Student search interest <span class="hx-val" id="opp-interest-val">20%</span></label>
-                    <input type="range" id="opp-interest" min="0" max="100" value="20">
-                    <label for="opp-fit">Fit with existing faculty <span class="hx-val" id="opp-fit-val">10%</span></label>
-                    <input type="range" id="opp-fit" min="0" max="100" value="10">
-                    <ol class="hx-rank" id="opp-rank" aria-live="polite"></ol>
+                    <label for="opp-growth">Job growth, 2025–35 <span class="hx-val" id="opp-growth-val">50%</span></label>
+                    <input type="range" id="opp-growth" min="0" max="100" value="50">
+                    <label for="opp-openings">Job openings per year <span class="hx-val" id="opp-openings-val">25%</span></label>
+                    <input type="range" id="opp-openings" min="0" max="100" value="25">
+                    <label for="opp-wage">Median wage <span class="hx-val" id="opp-wage-val">25%</span></label>
+                    <input type="range" id="opp-wage" min="0" max="100" value="25">
+                    <div class="pf-filters">
+                        <div>
+                            <label for="opp-field">Field</label>
+                            <select id="opp-field">
+                                <option value="all">All fields</option>
+                                <option value="health">Health</option>
+                                <option value="tech">Computing &amp; data</option>
+                                <option value="business">Business</option>
+                                <option value="human">Education &amp; human services</option>
+                                <option value="sci">Engineering &amp; science</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="opp-level">Degree level</label>
+                            <select id="opp-level">
+                                <option value="all">All levels</option>
+                                <option value="A">Associate's</option>
+                                <option value="B">Bachelor's</option>
+                                <option value="M">Master's</option>
+                                <option value="D">Doctoral / professional</option>
+                            </select>
+                        </div>
+                    </div>
+                    <ol class="hx-rank pf-rank" id="opp-rank" aria-live="polite"></ol>
+                    <p class="pf-empty" id="opp-empty" hidden>No programs match these filters. Try another field or degree level.</p>
                 </div>
                 <div class="hx-card">
-                    <div class="hx-chart"><canvas id="opp-chart" aria-label="Bubble chart of example programs by local competition and job demand growth" role="img"></canvas></div>
-                    <p class="hx-note"><strong>Example data only:</strong> these programs and scores are illustrative, not research results. A real engagement uses BLS and state labor projections, IPEDS completions by nearby institution, search-trend data and your own enrollment history.</p>
+                    <div class="hx-chart"><canvas id="opp-chart" aria-label="Bubble chart of degree programs by projected job growth and median wage. Bubble size shows annual job openings." role="img"></canvas></div>
+                    <div class="pf-legend"><span><i style="background:#0ea5a5"></i>Top 3 for your weights</span><span><i style="background:rgba(74,124,94,0.45)"></i>Other programs</span><span>Bubble size = openings per year</span></div>
+                    <p class="hx-note">Scores are illustrative: each program is ranked against the others on each measure, then weighted by your sliders.</p>
                 </div>
             </div>
+            <details class="pf-table-wrap">
+                <summary>See all the data</summary>
+                <div class="pf-scroll">
+                    <table class="pf-table">
+                        <thead><tr><th>Program</th><th>Linked occupation (BLS)</th><th>Typical entry degree</th><th class="n">Job growth 2025–35</th><th class="n">Openings / year</th><th class="n">Median wage 2025</th></tr></thead>
+                        <tbody id="opp-table"></tbody>
+                    </table>
+                </div>
+            </details>
+            <div class="hx-data pf-limits"><strong>What this national view leaves out:</strong> local competition, student demand in your region and the fit with your faculty. In a Strategic Assessment we add IPEDS completions for nearby institutions, state labor projections, search trends and your own enrollment history.</div>
+            <p class="pf-sources">Sources: U.S. Bureau of Labor Statistics, Employment Projections 2025–35, <a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">Table 1.2, Occupational projections and worker characteristics</a> (released August 27, 2026), and the <a href="https://www.bls.gov/ooh/" target="_blank" rel="noopener">Occupational Outlook Handbook</a> for health and teaching occupations. Each program is linked to one main occupation, so the figures describe that occupation, not every graduate of the program. Data retrieved December 2026.</p>
         </div>
     </section>
 
@@ -1112,95 +1234,437 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script>
-        // Program Opportunity Finder (illustrative data)
+        // Strategic Path self-assessment (runs entirely in the browser; nothing is sent or stored)
         (function () {
-            // [name, job demand growth, local competition, student interest, faculty fit] on a 0-100 scale
-            const programs = [
-                ['Health informatics', 88, 25, 70, 60],
-                ['Cybersecurity', 85, 55, 80, 50],
-                ['Data analytics', 80, 60, 85, 80],
-                ['Supply chain analytics', 72, 30, 50, 55],
-                ['Gerontology & aging services', 75, 20, 40, 45],
-                ['Renewable energy mgmt', 66, 32, 55, 30],
-                ['General business', 35, 90, 70, 90],
-                ['Psychology', 40, 85, 75, 70],
-                ['Agri-tech', 60, 15, 30, 25]
+            const root = document.getElementById('qz');
+            if (!root) return;
+            // Path order: [Partner or ally, Reposition, Focus, Professionalize enrollment]
+            const PATHS = [
+                { key: 'ally', name: 'Partner or ally',
+                  summary: 'Share costs and strengths with other institutions, through shared services, program sharing, consortia or, in some cases, a deeper affiliation.',
+                  first: ['Which back-office and academic services could be shared', 'Partners whose programs and markets complement yours', 'The financial runway each option buys you'] },
+                { key: 'reposition', name: 'Reposition',
+                  summary: 'Move toward niche and sunrise programs and new student markets (adult, graduate, online) where demand is growing and competition is thin.',
+                  first: ['Labor-market demand and local competition for candidate programs', 'New student markets you can reach', 'A business case for the top two or three programs'] },
+                { key: 'focus', name: 'Focus',
+                  summary: 'Concentrate resources on the programs where you are strongest and most distinctive, and redesign or sunset the ones that drain them.',
+                  first: ['Program-level enrollment, margin and outcomes', 'Which programs carry your mission and reputation', 'A phased plan your faculty and board can support'] },
+                { key: 'enroll', name: 'Professionalize enrollment',
+                  summary: 'Use your own data to target recruitment, set aid and keep the students you enroll, instead of relying on an off-the-shelf playbook.',
+                  first: ['Yield and price sensitivity by student segment', 'An aid strategy that grows net tuition revenue', 'Early-alert signals for retention'] }
             ];
-            const sliders = ['opp-demand', 'opp-competition', 'opp-interest', 'opp-fit'];
-            const canvas = document.getElementById('opp-chart');
-            if (!canvas) return;
-            let chart = null;
+            // Each option: [label, [ally, reposition, focus, enroll]]
+            const QUESTIONS = [
+                { q: 'How has your new-student enrollment changed over the last five years?', opts: [
+                    ['Grown by more than 5%', [0, 1, 0, 2]],
+                    ['Roughly flat', [0, 2, 1, 2]],
+                    ['Down 5% to 15%', [1, 2, 2, 2]],
+                    ['Down more than 15%', [3, 1, 3, 1]] ] },
+                { q: 'What is your tuition discount rate for first-time students?', help: 'Institutional aid as a share of gross tuition and fees.', opts: [
+                    ['Below 40%', [0, 1, 0, 1]],
+                    ['40% to 55%', [0, 1, 0, 2]],
+                    ['55% to 65%', [0, 0, 1, 3]],
+                    ['Above 65%', [2, 0, 2, 2]],
+                    ['Not sure', [0, 0, 0, 3]] ] },
+                { q: 'How many months of operating expenses could your unrestricted reserves cover?', opts: [
+                    ['More than 24 months', [0, 3, 0, 1]],
+                    ['12 to 24 months', [0, 2, 1, 1]],
+                    ['6 to 12 months', [1, 0, 2, 1]],
+                    ['Less than 6 months', [3, 0, 2, 0]] ] },
+                { q: 'Which best describes your program mix?', opts: [
+                    ['Most students are in broad programs that state schools also offer, such as business or psychology', [0, 3, 1, 1]],
+                    ['A mix of distinctive and broad programs', [0, 1, 2, 1]],
+                    ['Many small programs with only a few graduates each year', [1, 0, 3, 0]],
+                    ['A few strong niche programs with a clear reputation', [0, 0, 1, 2]] ] },
+                { q: 'What is the outlook for high-school graduates in the region you recruit from?', opts: [
+                    ['Growing', [0, 0, 0, 2]],
+                    ['Stable', [0, 1, 0, 1]],
+                    ['Declining', [1, 2, 1, 0]],
+                    ['We recruit mostly nationally or online', [0, 1, 0, 2]] ] },
+                { q: 'How do you decide how much aid to offer each admitted student today?', opts: [
+                    ['A predictive model we built with our own data', [0, 1, 0, 0]],
+                    ['A model or grid from an outside vendor', [0, 0, 0, 2]],
+                    ['A fixed aid grid we update by hand', [0, 0, 0, 3]],
+                    ['Case by case, without a model', [0, 0, 0, 3]] ] },
+                { q: 'How large are your adult, graduate or online offerings?', opts: [
+                    ['Strong and growing', [0, 0, 1, 1]],
+                    ['Present, but small', [0, 2, 0, 0]],
+                    ['Little or none', [0, 3, 0, 0]] ] },
+                { q: 'How open is your board to partnerships with other institutions?', help: 'For example shared services, shared programs or a consortium.', opts: [
+                    ['We already partner actively', [2, 0, 0, 0]],
+                    ['Open to exploring it', [2, 1, 0, 0]],
+                    ['Only if we have to', [1, 0, 1, 0]],
+                    ['Not on the table', [0, 1, 1, 1]] ] },
+                { q: 'How distinctive is your mission in the student market?', help: 'For example a faith-based, first-generation or regional mission.', opts: [
+                    ['Central, and students choose us for it', [0, 0, 2, 1]],
+                    ['Important to us, but not a reason students choose us', [0, 2, 0, 1]],
+                    ['Not a main differentiator', [1, 1, 0, 1]] ] }
+            ];
+            const N = QUESTIONS.length;
+            const MAX = PATHS.map((_, p) => QUESTIONS.reduce((s, q) => s + Math.max(...q.opts.map(o => o[1][p])), 0));
+            const answers = new Array(N).fill(null);
+            let step = 0;
+
+            const qBox = document.getElementById('qz-question');
+            const form = document.getElementById('qz-form');
+            const progress = document.getElementById('qz-progress');
+            const stepEl = document.getElementById('qz-step');
+            const bar = document.getElementById('qz-bar');
+            const back = document.getElementById('qz-back');
+            const next = document.getElementById('qz-next');
+            const hint = document.getElementById('qz-hint');
+            const result = document.getElementById('qz-result');
+
+            function el(tag, cls, text) {
+                const e = document.createElement(tag);
+                if (cls) e.className = cls;
+                if (text != null) e.textContent = text;
+                return e;
+            }
+
+            function renderQuestion(focus) {
+                const item = QUESTIONS[step];
+                qBox.innerHTML = '';
+                const fs = el('fieldset');
+                fs.appendChild(el('legend', null, item.q));
+                if (item.help) fs.appendChild(el('p', 'qz-help', item.help));
+                const opts = el('div', 'qz-opts');
+                item.opts.forEach((o, i) => {
+                    const lab = el('label', 'qz-opt');
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = 'qz-q' + step;
+                    input.value = i;
+                    input.checked = answers[step] === i;
+                    input.addEventListener('change', () => { answers[step] = i; update(); });
+                    lab.append(input, el('span', null, o[0]));
+                    opts.appendChild(lab);
+                });
+                fs.appendChild(opts);
+                qBox.appendChild(fs);
+                update();
+                if (focus) {
+                    const first = qBox.querySelector('input:checked') || qBox.querySelector('input');
+                    if (first) first.focus({ preventScroll: true });
+                }
+            }
+
+            function update() {
+                stepEl.textContent = 'Question ' + (step + 1) + ' of ' + N;
+                bar.style.width = ((step + (answers[step] !== null ? 1 : 0)) / N * 100) + '%';
+                back.disabled = step === 0;
+                next.disabled = answers[step] === null;
+                next.textContent = step === N - 1 ? 'See my result' : 'Next';
+                hint.textContent = answers[step] === null ? 'Choose one answer to continue.' : '';
+            }
 
             function scores() {
-                const w = sliders.map(id => +document.getElementById(id).value);
-                const total = w.reduce((a, b) => a + b, 0) || 1;
+                return PATHS.map((_, p) => {
+                    const s = answers.reduce((sum, a, qi) => sum + (a === null ? 0 : QUESTIONS[qi].opts[a][1][p]), 0);
+                    return MAX[p] ? Math.round(s / MAX[p] * 100) : 0;
+                });
+            }
+
+            function showResult() {
+                const sc = scores();
+                const order = sc.map((s, i) => i).sort((a, b) => sc[b] - sc[a]);
+                const top = order[0];
+                const second = order[1];
+                const mixed = sc[top] - sc[second] <= 8;
+                result.innerHTML = '';
+                result.appendChild(el('span', 'qz-kicker', 'Your best-fit path'));
+                result.appendChild(el('h3', null, mixed ? PATHS[top].name + ' + ' + PATHS[second].name : PATHS[top].name));
+                result.appendChild(el('p', null, PATHS[top].summary));
+                if (mixed) {
+                    result.appendChild(el('p', null, 'Your answers point almost equally to a second path: ' + PATHS[second].summary.charAt(0).toLowerCase() + PATHS[second].summary.slice(1)));
+                }
+                const scoreList = el('div', 'qz-scores');
+                order.forEach(i => {
+                    const row = el('div', 'qz-score' + (i === top || (mixed && i === second) ? ' is-top' : ''));
+                    const b = el('div', 'qz-bar');
+                    const fill = el('span');
+                    fill.style.width = sc[i] + '%';
+                    b.appendChild(fill);
+                    b.setAttribute('role', 'img');
+                    b.setAttribute('aria-label', PATHS[i].name + ': ' + sc[i] + ' out of 100');
+                    row.append(el('span', null, PATHS[i].name), b, el('b', null, String(sc[i])));
+                    scoreList.appendChild(row);
+                });
+                result.appendChild(scoreList);
+                result.appendChild(el('p', 'hx-note', 'Fit scores out of 100. Most institutions combine more than one path.'));
+                result.appendChild(el('h4', 'qz-kicker', 'Where a Strategic Assessment would start'));
+                const ul = el('ul');
+                PATHS[top].first.forEach(t => ul.appendChild(el('li', null, t)));
+                result.appendChild(ul);
+                const actions = el('div', 'qz-actions');
+                const mail = el('a', 'qz-btn', 'Ask about a Strategic Assessment');
+                const subject = 'Strategic Assessment inquiry: ' + (mixed ? PATHS[top].name + ' + ' + PATHS[second].name : PATHS[top].name);
+                mail.href = 'mailto:support@rds24.com?subject=' + encodeURIComponent(subject);
+                actions.appendChild(mail);
+                if (['reposition', 'focus'].includes(PATHS[top].key) || (mixed && ['reposition', 'focus'].includes(PATHS[second].key))) {
+                    const pf = el('a', 'qz-btn qz-btn-ghost', 'Explore growing programs');
+                    pf.href = '#opportunity-finder';
+                    pf.addEventListener('click', e => { if (typeof scrollToSection === 'function') scrollToSection('opportunity-finder', e); });
+                    actions.appendChild(pf);
+                }
+                const again = el('button', 'qz-btn qz-btn-ghost', 'Start over');
+                again.type = 'button';
+                again.addEventListener('click', restart);
+                actions.appendChild(again);
+                result.appendChild(actions);
+                form.hidden = true;
+                progress.hidden = true;
+                result.hidden = false;
+                result.focus({ preventScroll: true });
+                const r = root.getBoundingClientRect();
+                if (r.top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            function restart() {
+                answers.fill(null);
+                step = 0;
+                result.hidden = true;
+                form.hidden = false;
+                progress.hidden = false;
+                renderQuestion(true);
+            }
+
+            next.addEventListener('click', () => {
+                if (answers[step] === null) return;
+                if (step < N - 1) { step++; renderQuestion(true); } else { showResult(); }
+            });
+            back.addEventListener('click', () => {
+                if (step > 0) { step--; renderQuestion(true); }
+            });
+            renderQuestion(false);
+        })();
+
+        // Program Opportunity Finder: real public data
+        // Source: BLS Employment Projections 2025-35 (Table 1.2, released Aug 27, 2026) and, for health and
+        // teaching occupations, the BLS Occupational Outlook Handbook 2025-35 (growth = employment change / 2025 jobs).
+        (function () {
+            // [program, field, entry degree, BLS occupation (SOC), growth % 2025-35, annual openings (thousands), median wage 2025 ($)]
+            const programs = [
+                ['Data science', 'tech', 'B', 'Data scientists (15-2051)', 34.6, 24.8, 120230],
+                ['Cybersecurity', 'tech', 'B', 'Information security analysts (15-1212)', 21.0, 14.1, 129180],
+                ['Computer science', 'tech', 'B', 'Software developers (15-1252)', 10.2, 95.3, 135980],
+                ['Information systems management', 'tech', 'B', 'Computer and information systems managers (11-3021)', 15.8, 53.5, 175140],
+                ['Statistics', 'tech', 'M', 'Statisticians (15-2041)', 11.0, 1.9, 105650],
+                ['Actuarial science', 'tech', 'B', 'Actuaries (15-2011)', 9.2, 1.5, 130000],
+                ['Business analytics / operations research', 'tech', 'B', 'Operations research analysts (15-2031)', 11.9, 7.5, 88940],
+                ['Nursing (BSN)', 'health', 'B', 'Registered nurses (29-1141)', 5.6, 180.8, 97550],
+                ['Advanced practice nursing (MSN/DNP)', 'health', 'M', 'Nurse anesthetists, midwives and practitioners (29-1151, -1161, -1171)', 36.1, 32.2, 134920],
+                ['Physician assistant studies', 'health', 'M', 'Physician assistants (29-1071)', 21.1, 11.5, 135880],
+                ['Physical therapy (DPT)', 'health', 'D', 'Physical therapists (29-1123)', 11.9, 13.4, 102760],
+                ['Occupational therapy', 'health', 'M', 'Occupational therapists (29-1122)', 14.9, 10.0, 100330],
+                ['Speech-language pathology', 'health', 'M', 'Speech-language pathologists (29-1127)', 16.6, 12.5, 97870],
+                ['Pharmacy (PharmD)', 'health', 'D', 'Pharmacists (29-1051)', 5.3, 12.5, 140910],
+                ['Diagnostic medical sonography', 'health', 'A', 'Diagnostic medical sonographers (29-2032)', 14.0, 6.0, 96590],
+                ['Radiologic technology', 'health', 'A', 'Radiologic and MRI technologists (29-2034, -2035)', 5.4, 15.3, 81390],
+                ['Health information management', 'health', 'A', 'Health information technologists and medical registrars (29-9021)', 16.0, 3.0, 68020],
+                ['Healthcare administration', 'health', 'B', 'Medical and health services managers (11-9111)', 24.2, 62.3, 123860],
+                ['Accounting', 'business', 'B', 'Accountants and auditors (13-2011)', 5.0, 115.3, 83680],
+                ['Supply chain & logistics', 'business', 'B', 'Logisticians (13-1081)', 17.6, 26.6, 82320],
+                ['Marketing', 'business', 'B', 'Market research analysts and marketing specialists (13-1161)', 7.0, 82.0, 78760],
+                ['Management consulting', 'business', 'B', 'Management analysts (13-1111)', 10.1, 94.1, 101860],
+                ['General business administration', 'business', 'B', 'General and operations managers (11-1021)', 5.0, 285.0, 105770],
+                ['Clinical mental health counseling', 'human', 'M', 'Substance abuse, behavioral disorder and mental health counselors (21-1018)', 18.4, 50.5, 59350],
+                ['Social work (MSW, healthcare)', 'human', 'M', 'Healthcare social workers (21-1022)', 8.5, 16.9, 67880],
+                ['Social work (BSW)', 'human', 'B', 'Child, family and school social workers (21-1021)', 4.4, 33.9, 59550],
+                ['Clinical psychology (PhD/PsyD)', 'human', 'D', 'Clinical and counseling psychologists (19-3033)', 11.7, 4.1, 100580],
+                ['Elementary education', 'human', 'B', 'Kindergarten and elementary school teachers (25-2012, -2021)', -0.4, 99.4, 63820],
+                ['Secondary education', 'human', 'B', 'High school teachers (25-2031)', -0.2, 63.5, 72040],
+                ['Theology & ministry', 'human', 'B', 'Clergy (21-2011)', 2.4, 19.2, 60810],
+                ['Civil engineering', 'sci', 'B', 'Civil engineers (17-2051)', 6.4, 22.7, 100840],
+                ['Electrical engineering', 'sci', 'B', 'Electrical engineers (17-2071)', 9.9, 11.4, 120630],
+                ['Biomedical sciences (PhD)', 'sci', 'D', 'Medical scientists, except epidemiologists (19-1042)', 12.6, 10.5, 103410],
+                ['Economics', 'sci', 'M', 'Economists (19-3011)', 4.7, 1.1, 124720]
+            ].map(p => ({ name: p[0], field: p[1], level: p[2], occ: p[3], growth: p[4], openings: p[5], wage: p[6] }));
+            const LEVEL = { A: "Associate's", B: "Bachelor's", M: "Master's", D: 'Doctoral / professional' };
+
+            // Percentile rank (0-100) of each program on each measure, against all programs (ties share the average rank)
+            function pct(key) {
+                const vals = programs.map(p => p[key]);
+                const n = vals.length;
+                programs.forEach(p => {
+                    const below = vals.filter(v => v < p[key]).length;
+                    const equal = vals.filter(v => v === p[key]).length;
+                    p['r_' + key] = n > 1 ? (below + (equal - 1) / 2) / (n - 1) * 100 : 50;
+                });
+            }
+            ['growth', 'openings', 'wage'].forEach(pct);
+
+            const sliders = ['opp-growth', 'opp-openings', 'opp-wage'];
+            const keys = ['growth', 'openings', 'wage'];
+            const canvas = document.getElementById('opp-chart');
+            if (!canvas) return;
+            const fieldSel = document.getElementById('opp-field');
+            const levelSel = document.getElementById('opp-level');
+            const rank = document.getElementById('opp-rank');
+            const empty = document.getElementById('opp-empty');
+            let chart = null;
+
+            const fmtWage = w => '$' + Math.round(w / 1000) + 'k';
+            const fmtGrowth = g => (g > 0 ? '+' : '') + g.toFixed(1) + '%';
+            const fmtOpen = o => Math.round(o * 1000).toLocaleString('en-US');
+
+            // Full data table
+            const tbody = document.getElementById('opp-table');
+            programs.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(p => {
+                const tr = document.createElement('tr');
+                [p.name, p.occ, LEVEL[p.level], fmtGrowth(p.growth), fmtOpen(p.openings), '$' + p.wage.toLocaleString('en-US')].forEach((v, i) => {
+                    const td = document.createElement('td');
+                    td.textContent = v;
+                    if (i >= 3) td.className = 'n';
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+
+            function weights() {
+                let w = sliders.map(id => +document.getElementById(id).value);
+                let total = w.reduce((a, b) => a + b, 0);
+                const allZero = total === 0;
+                if (allZero) { w = [1, 1, 1]; total = 3; }
                 sliders.forEach((id, i) => {
                     document.getElementById(id + '-val').textContent = Math.round(w[i] / total * 100) + '%';
                 });
-                return programs.map(p => ({
-                    name: p[0],
-                    score: (w[0] * p[1] + w[1] * (100 - p[2]) + w[2] * p[3] + w[3] * p[4]) / total
-                })).sort((a, b) => b.score - a.score);
+                return w.map(v => v / total);
+            }
+
+            function visible() {
+                const f = fieldSel.value, l = levelSel.value;
+                return programs.filter(p => (f === 'all' || p.field === f) && (l === 'all' || p.level === l));
             }
 
             function render() {
-                const ranked = scores();
-                const rank = document.getElementById('opp-rank');
+                const w = weights();
+                programs.forEach(p => { p.score = keys.reduce((s, k, i) => s + w[i] * p['r_' + k], 0); });
+                const shown = visible().sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
                 rank.innerHTML = '';
-                ranked.slice(0, 4).forEach(r => {
+                empty.hidden = shown.length > 0;
+                shown.slice(0, 5).forEach(r => {
                     const li = document.createElement('li');
                     const name = document.createElement('span');
                     name.textContent = r.name;
+                    const meta = document.createElement('small');
+                    meta.textContent = fmtGrowth(r.growth) + ' growth · ' + fmtOpen(r.openings) + ' openings/yr · ' + fmtWage(r.wage);
+                    name.appendChild(meta);
                     const val = document.createElement('b');
                     val.textContent = Math.round(r.score);
+                    val.title = 'Score out of 100';
                     li.append(name, val);
                     rank.appendChild(li);
                 });
                 if (!window.Chart) return;
-                const top = new Set(ranked.slice(0, 3).map(r => r.name));
-                const colors = programs.map(p => top.has(p[0]) ? '#0ea5a5' : 'rgba(74, 124, 94, 0.45)');
-                if (chart) {
-                    chart.data.datasets[0].backgroundColor = colors;
-                    chart.update();
-                    return;
-                }
-                const points = programs.map(p => ({ x: p[2], y: p[1], r: 6 + p[3] / 8, name: p[0] }));
-                const narrow = () => canvas.parentElement.clientWidth < 560;
+                const top = new Set(shown.slice(0, 3).map(r => r.name));
+                const labelSet = new Set(shown.slice(0, 5).map(r => r.name));
+                const points = shown.map(p => ({ x: p.growth, y: p.wage / 1000, r: (4 + Math.sqrt(p.openings) * 1.1) * (narrow() ? 0.65 : 1), p: p }));
+                const colors = shown.map(p => top.has(p.name) ? '#0ea5a5' : 'rgba(74, 124, 94, 0.45)');
+                const borders = shown.map(p => top.has(p.name) ? '#0b7f7f' : '#2d5a3d');
+                chart.$labels = labelSet;
+                chart.data.datasets[0].data = points;
+                chart.data.datasets[0].backgroundColor = colors;
+                chart.data.datasets[0].borderColor = borders;
+                chart.update();
+            }
+
+            function median(arr) {
+                const s = arr.slice().sort((a, b) => a - b);
+                const m = Math.floor(s.length / 2);
+                return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+            }
+            const medGrowth = median(programs.map(p => p.growth));
+            const medWage = median(programs.map(p => p.wage / 1000));
+            const narrow = () => canvas.parentElement.clientWidth < 560;
+
+            if (window.Chart) {
                 chart = new Chart(canvas, {
                     type: 'bubble',
-                    data: { datasets: [{ data: points, backgroundColor: colors, borderColor: '#2d5a3d', borderWidth: 1 }] },
+                    data: { datasets: [{ data: [], borderWidth: 1 }] },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
                         animation: false,
-                        layout: { padding: { right: narrow() ? 10 : 110 } },
+                        layout: { padding: { right: 8, top: 4 } },
                         plugins: {
                             legend: { display: false },
-                            tooltip: { callbacks: { label: c => c.raw.name } }
+                            tooltip: { callbacks: {
+                                title: items => items[0].raw.p.name,
+                                label: c => {
+                                    const p = c.raw.p;
+                                    return [p.occ, 'Growth 2025–35: ' + fmtGrowth(p.growth), 'Openings per year: ' + fmtOpen(p.openings), 'Median wage: $' + p.wage.toLocaleString('en-US'), 'Entry degree: ' + LEVEL[p.level]];
+                                }
+                            } }
                         },
                         scales: {
-                            x: { min: 0, max: 100, title: { display: true, text: 'Local competition →' } },
-                            y: { min: 20, max: 100, title: { display: true, text: 'Job demand growth →' } }
+                            x: { min: -5, max: 40, title: { display: true, text: 'Projected job growth, 2025–35 (%) →' }, ticks: { callback: v => v + '%' } },
+                            y: { min: 50, max: 180, title: { display: true, text: 'Median wage, 2025 ($ thousands) →' }, ticks: { callback: v => '$' + v + 'k' } }
                         }
                     },
                     plugins: [{
-                        id: 'labels',
-                        afterDatasetsDraw(c) {
-                            const ctx = c.ctx;
-                            const a = c.chartArea;
+                        id: 'quadrant',
+                        beforeDatasetsDraw(c) {
+                            const ctx = c.ctx, a = c.chartArea;
+                            const x0 = c.scales.x.getPixelForValue(medGrowth);
+                            const y0 = c.scales.y.getPixelForValue(medWage);
                             ctx.save();
                             ctx.fillStyle = 'rgba(14, 165, 165, 0.08)';
-                            ctx.fillRect(a.left, a.top, (a.right - a.left) / 2, (a.bottom - a.top) / 2);
+                            ctx.fillRect(x0, a.top, a.right - x0, y0 - a.top);
+                            ctx.strokeStyle = 'rgba(45, 90, 61, 0.35)';
+                            ctx.setLineDash([4, 4]);
+                            ctx.beginPath();
+                            ctx.moveTo(x0, a.top); ctx.lineTo(x0, a.bottom);
+                            ctx.moveTo(a.left, y0); ctx.lineTo(a.right, y0);
+                            ctx.stroke();
+                            ctx.setLineDash([]);
+                            ctx.restore();
+                        },
+                        afterDatasetsDraw(c) {
+                            const ctx = c.ctx, a = c.chartArea;
+                            ctx.save();
+                            // Quadrant title, drawn on top of the bubbles with a light backing so it stays readable
+                            const title = 'GROWING AND WELL PAID';
+                            ctx.font = '600 11px Inter, sans-serif';
+                            ctx.textBaseline = 'middle';
+                            const tw = ctx.measureText(title).width;
+                            const ty = narrow() ? c.scales.y.getPixelForValue(158) : c.scales.y.getPixelForValue(medWage) - 12;
+                            const tx = a.right - 6 - tw;
+                            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+                            ctx.fillRect(tx - 4, ty - 8, tw + 8, 16);
                             ctx.fillStyle = '#0b7f7f';
-                            ctx.font = '600 12px Inter, sans-serif';
-                            ctx.fillText('SUNRISE OPPORTUNITIES', a.left + 8, a.top + 16);
-                            if (!narrow()) {
-                                ctx.fillStyle = '#1a1a1a';
-                                ctx.font = '12px Inter, sans-serif';
-                                c.getDatasetMeta(0).data.forEach((el, i) => {
-                                    ctx.fillText(points[i].name, el.x + el.options.radius + 4, el.y + 4);
-                                });
-                            }
+                            ctx.textAlign = 'left';
+                            ctx.fillText(title, tx, ty);
+                            if (narrow() || !c.$labels) { ctx.restore(); return; }
+                            ctx.font = '600 11px Inter, sans-serif';
+                            ctx.fillStyle = '#1a1a1a';
+                            ctx.textBaseline = 'middle';
+                            const placed = [{ x1: tx - 4, x2: tx + tw + 4, y1: ty - 8, y2: ty + 8 }];
+                            const meta = c.getDatasetMeta(0).data;
+                            const bubbles = meta.map(el => ({ x1: el.x - el.options.radius, x2: el.x + el.options.radius, y1: el.y - el.options.radius, y2: el.y + el.options.radius }));
+                            const hit = (b, o) => b.x1 < o.x2 && b.x2 > o.x1 && b.y1 < o.y2 && b.y2 > o.y1;
+                            const overlaps = (b, self) => placed.some(o => hit(b, o)) || bubbles.some((o, k) => k !== self && hit(b, o));
+                            meta.forEach((el, i) => {
+                                const pt = c.data.datasets[0].data[i];
+                                if (!pt || !c.$labels.has(pt.p.name)) return;
+                                const label = pt.p.name;
+                                const w = ctx.measureText(label).width;
+                                const r = el.options.radius;
+                                const xs = [el.x + r + 4, el.x - r - 4 - w].filter(x => x >= a.left && x + w <= a.right);
+                                let box = null;
+                                for (const dy of [0, -14, 14, -28, 28, -42, 42]) {
+                                    for (const x1 of xs) {
+                                        const y = el.y + dy;
+                                        const b = { x1: x1, x2: x1 + w, y1: y - 7, y2: y + 7 };
+                                        if (b.y1 >= a.top && b.y2 <= a.bottom && !overlaps(b, i)) { box = b; break; }
+                                    }
+                                    if (box) break;
+                                }
+                                if (!box) return;
+                                placed.push(box);
+                                ctx.textAlign = 'left';
+                                ctx.fillText(label, box.x1, (box.y1 + box.y2) / 2);
+                            });
                             ctx.restore();
                         }
                     }]
@@ -1208,6 +1672,9 @@
             }
 
             sliders.forEach(id => document.getElementById(id).addEventListener('input', render));
+            [fieldSel, levelSel].forEach(s => s.addEventListener('change', render));
+            let resizeTimer = null;
+            window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
             render();
         })();
     </script>
