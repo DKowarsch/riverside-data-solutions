@@ -572,13 +572,27 @@
         .hx-status { font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.7rem; border-radius: 20px; white-space: nowrap; }
         .hx-status-pub { background: #e8f1ec; color: var(--primary); }
         .hx-status-review { background: #fff4d6; color: #7a5a00; }
+        .hx-stat { margin-top: 2rem; display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center; padding: 1.5rem 2rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+        .hx-stat-n { font-family: 'Sora', sans-serif; font-size: 3rem; font-weight: 700; color: var(--accent); line-height: 1; }
+        .hx-stat p { color: var(--text); font-size: 1rem; }
+        .hx-stat small { display: block; margin-top: 0.35rem; color: var(--text-light); font-size: 0.78rem; }
+        .hx-data { margin-top: 1.5rem; padding: 1.1rem 1.5rem; border: 1px dashed var(--primary-light); border-radius: var(--radius); font-size: 0.92rem; color: var(--text); }
+        .hx-data strong { color: var(--primary); }
+        .hx-offer { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+        .hx-offer .hx-card { border-top: 4px solid var(--accent); }
+        .hx-offer-cta { margin-top: 1.75rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+        .hx-offer-cta a { display: inline-block; background: var(--primary); color: #fff; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
+        .hx-offer-cta a:hover { background: var(--primary-light); }
+        .hx-offer-cta span { color: var(--text-light); font-size: 0.9rem; }
         @media (max-width: 1000px) {
             .hx-grid4 { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 768px) {
             .hx-band .hx { padding: 2rem 1.25rem; }
             .hx-title { font-size: 1.75rem; }
-            .hx-grid4, .hx-grid3, .hx-split { grid-template-columns: 1fr; }
+            .hx-grid4, .hx-grid3, .hx-split, .hx-offer { grid-template-columns: 1fr; }
+            .hx-stat { grid-template-columns: 1fr; gap: 0.6rem; padding: 1.25rem; }
+            .hx-stat-n { font-size: 2.4rem; }
             .hx-chart { aspect-ratio: 1 / 1; }
             .hx-pub { grid-template-columns: 1fr; gap: 0.4rem; padding: 1.1rem; }
             .hx-pub .hx-status { justify-self: start; }
@@ -636,8 +650,8 @@
     <section class="hero">
         <div class="hero-content">
             <p class="hero-eyebrow" id="hero-eyebrow">Analytics for higher education</p>
-            <h1 id="hero-title">No single model fits every university.</h1>
-            <p id="hero-subtitle">We give each institution the data and analysis to make its own best decisions on programs, enrollment, marketing, and finance.</p>
+            <h1 id="hero-title">Your advantage can't come from the same playbook your rivals use.</h1>
+            <p id="hero-subtitle">Mission-specific analytics for universities.</p>
             <div class="hero-actions">
             <button class="cta-btn" onclick="scrollToSection('opportunity-finder')">
                 <span id="hero-cta">Explore Our Approach</span>
@@ -691,6 +705,41 @@
         </div>
     </section>
 
+    <!-- One-size-fits-all Problem Section -->
+    <section id="one-size" class="hx-section">
+        <div class="hx">
+            <span class="hx-tag">The problem with one-size-fits-all</span>
+            <h2 class="hx-title">When every school buys the same playbook, nobody wins</h2>
+            <p class="hx-subtitle">Large enrollment vendors sell scale: pooled data from hundreds of schools, standardized models and multi-year contracts. Their goal is renewals across many clients, not your institution's long-term health.</p>
+            <div class="hx-grid3">
+                <div class="hx-card"><div class="hx-icon" aria-hidden="true">≡</div><h3>Standardized models</h3><p>Models built for the average school are tuned to industry benchmarks, not to your mission, your students or your own data.</p></div>
+                <div class="hx-card"><div class="hx-icon" aria-hidden="true">⧗</div><h3>Long contracts, black boxes</h3><p>Multi-year agreements and proprietary models leave your team dependent on the vendor instead of building its own capability.</p></div>
+                <div class="hx-card"><div class="hx-icon" aria-hidden="true">%</div><h3>The discount arms race</h3><p>When rivals use the same tools, they bid against each other for the same students. Discounts climb, the advantage cancels out, and the vendor wins either way.</p></div>
+            </div>
+            <div class="hx-stat">
+                <div class="hx-stat-n">57%</div>
+                <p>The average tuition discount rate for first-time undergraduates at private nonprofit colleges is projected to reach about 57% in 2025-26, a record high.<small>Source: NACUBO Tuition Discounting Study, preliminary estimate published June 2026.</small></p>
+            </div>
+            <div class="hx-quote">A school can't win with the same tool its rivals use. Its advantage has to come from what is unique to it: its mission, its students and its own data.</div>
+        </div>
+    </section>
+
+    <!-- Why Work With Us Section -->
+    <section id="why-us" class="hx-section hx-band">
+        <div class="hx">
+            <span class="hx-tag">Why work with us</span>
+            <h2 class="hx-title">Built around your institution, not the average one</h2>
+            <div class="hx-grid3">
+                <div class="hx-card"><div class="hx-icon" aria-hidden="true">1</div><h3>Built for your mission</h3><p>We optimize for what your institution values, such as a faith-based mission, first-generation access or specific programs, not an industry benchmark.</p></div>
+                <div class="hx-card"><div class="hx-icon" aria-hidden="true">2</div><h3>You own the models</h3><p>Transparent models and training for your staff. No black box and no lock-in.</p></div>
+                <div class="hx-card"><div class="hx-icon" aria-hidden="true">3</div><h3>Senior expert attention, not a sales team</h3><p>You work directly with experienced analysts, not account managers.</p></div>
+                <div class="hx-card"><div class="hx-icon" aria-hidden="true">4</div><h3>Aligned incentives</h3><p>Start with a pilot. Part of our fee can be tied to net tuition revenue, not to the number of offers made.</p></div>
+                <div class="hx-card"><div class="hx-icon" aria-hidden="true">5</div><h3>Academic insider understanding</h3><p>Our team brings academic research and teaching experience, and understands shared governance, accreditation and ethics.</p></div>
+                <div class="hx-card"><div class="hx-icon" aria-hidden="true">6</div><h3>Win on value, not just price</h3><p>We help you decide when not to compete on price, and to win instead on program fit, outcomes and value.</p></div>
+            </div>
+        </div>
+    </section>
+
     <!-- Program Opportunity Finder Section -->
     <section id="opportunity-finder" class="hx-section">
         <div class="hx">
@@ -724,8 +773,8 @@
         <div class="hx">
             <span class="hx-tag">Services</span>
             <h2 class="hx-title" id="services-title">What we do for universities</h2>
-            <p class="hx-subtitle" id="services-subtitle">Four practices, each built around a decision your leadership team has to make.</p>
-            <div class="hx-grid4">
+            <p class="hx-subtitle" id="services-subtitle">Nine practices, each built around a decision your leadership team has to make.</p>
+            <div class="hx-grid3">
                 <div class="hx-card">
                     <h3>Program Discovery &amp; Evaluation</h3>
                     <p>Find, test and launch niche and sunrise programs, and review the health of existing ones.</p>
@@ -750,6 +799,62 @@
                     <ul><li>Endowment and investment risk</li><li>Student investment and loan plans</li><li>Employee 403(b) planning</li></ul>
                     <div class="hx-out">For: CFO, HR, Financial Aid</div>
                 </div>
+                <div class="hx-card">
+                    <h3>Financial Aid Leveraging</h3>
+                    <p>Decide how much aid to offer each admitted student, and when, to grow enrollment and net tuition revenue within your aid budget.</p>
+                    <ul><li>Yield and price-sensitivity models</li><li>Aid optimization within budget and class goals</li><li>Simple aid grids your office can use</li></ul>
+                    <div class="hx-out">For: Enrollment, Financial Aid, CFO</div>
+                </div>
+                <div class="hx-card">
+                    <h3>Retention &amp; Early Alert</h3>
+                    <p>Turn risk scores into timely outreach so more students stay and finish.</p>
+                    <ul><li>Early-alert indicators and dashboards</li><li>Advising and outreach workflows</li><li>Tracking which interventions work</li></ul>
+                    <div class="hx-out">For: Student Success, Advising</div>
+                </div>
+                <div class="hx-card">
+                    <h3>Accreditation Analytics</h3>
+                    <p>Evidence of student learning and institutional effectiveness, ready for your accreditor.</p>
+                    <ul><li>Outcome and assessment data</li><li>Institutional effectiveness reporting</li><li>Self-study data support</li></ul>
+                    <div class="hx-out">For: Provost, Institutional Research</div>
+                </div>
+                <div class="hx-card">
+                    <h3>AI Curriculum Readiness</h3>
+                    <p>Prepare programs and courses for a workplace changed by AI.</p>
+                    <ul><li>Curriculum gap review</li><li>AI and analytics course design</li><li>Program-to-skills mapping</li></ul>
+                    <div class="hx-out">For: Provost, Deans, Faculty</div>
+                </div>
+                <div class="hx-card">
+                    <h3>Faculty Analytics Workshops</h3>
+                    <p>Hands-on training so your faculty and staff can use data with confidence.</p>
+                    <ul><li>Data literacy and analytics workshops</li><li>Machine learning for academic use</li><li>Working sessions with your own data</li></ul>
+                    <div class="hx-out">For: Faculty, Staff, Academic Leaders</div>
+                </div>
+            </div>
+            <div class="hx-data"><strong>Beyond your own data:</strong> we combine your institutional records with external market data, including census, regional labor-market and competitor information, so decisions reflect the market you actually compete in.</div>
+        </div>
+    </section>
+
+    <!-- Entry Offer Section -->
+    <section id="get-started" class="hx-section">
+        <div class="hx">
+            <span class="hx-tag">How to start</span>
+            <h2 class="hx-title">Start small, with a clear scope</h2>
+            <p class="hx-subtitle">Two low-risk ways to see what mission-specific analytics can do for your institution.</p>
+            <div class="hx-offer">
+                <div class="hx-card">
+                    <h3>Strategic Assessment</h3>
+                    <p>A fixed-scope review of one priority area, such as enrollment, aid strategy, retention or the program portfolio. You receive a clear set of findings and recommendations.</p>
+                    <div class="hx-out">Fixed scope and fixed fee</div>
+                </div>
+                <div class="hx-card">
+                    <h3>Paid Pilot</h3>
+                    <p>A focused pilot on one decision with your own data. Part of the fee can be tied to results, such as net tuition revenue.</p>
+                    <div class="hx-out">Defined goals before we start</div>
+                </div>
+            </div>
+            <div class="hx-offer-cta">
+                <a href="#contact" onclick="scrollToSection('contact', event)">Ask about an assessment</a>
+                <span>We'll reply by email to discuss scope.</span>
             </div>
         </div>
     </section>
@@ -858,8 +963,8 @@
                 navServices: "Services",
                 navContact: "Contact",
                 navDashboard: "Investment Analytics",
-                heroTitle: "No single model fits every university",
-                heroSubtitle: "Institutional intelligence to guide your sharpest decisions across reputation, enrollment, financial sustainability, and academic programs.",
+                heroTitle: "Your advantage can't come from the same playbook your rivals use.",
+                heroSubtitle: "Mission-specific analytics for universities.",
                 heroCta: "Explore Our Approach",
                 heroEyebrow: "Analytics for higher education",
                 heroTalk: "Talk to us →",
@@ -874,7 +979,7 @@
                 visionTitle: "Our Vision",
                 visionText: "We envision a world where trustworthy, high-quality analytics is available to every organization. Because American education is diverse and widely varied in resources, RDS will be a dependable partner to institutions of every size, delivering accurate, actionable insight with integrity so each client can decide wisely for itself.",
                 servicesTitle: "What we do for universities",
-                servicesSubtitle: "Four practices, each built around a decision your leadership team has to make.",
+                servicesSubtitle: "Nine practices, each built around a decision your leadership team has to make.",
                 contactTitle: "Contact Us",
                 contactSubtitle: "Let's talk about your enrollment, program and financial questions",
                 contactEmailLabel: "Email",
