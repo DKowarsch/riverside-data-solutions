@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>West Region Completions &amp; Market Demand | Riverside Data Solutions</title>
+<meta name="description" content="Supply and demand for degree programs across 13 Western states: IPEDS 2022–23 completions matched to BLS 2025–35 job projections.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* ── DESIGN TOKENS ──────────────────── */
+:root {
+  --navy:       #1A3263;
+  --navy-mid:   #2A4A8F;
+  --navy-pale:  #E6EBF7;
+  --gold:       #C8A843;
+  --gold-mid:   #DEC060;
+  --gold-pale:  #FAF4DC;
+  --bg:         #F4F2EE;
+  --surface:    #FFFFFF;
+  --surface2:   #EDE9E3;
+  --border:     #D8D3CB;
+  --fg:         #18160F;
+  --fg2:        #4A4538;
+  --fg3:        #9A9080;
+  --high:       #C8A843;
+  --high-pale:  #FAF4DC;
+  --mod:        #3A5FAA;
+  --mod-pale:   #E6EBF7;
+  --dec:        #1A3263;
+  --dec-pale:   #D8DCE8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy:#3A5FAA; --navy-mid:#5070C0; --navy-pale:#171F38;
+    --gold:#E0C860; --gold-mid:#F0D870; --gold-pale:#221E08;
+    --bg:#121110; --surface:#1C1A16; --surface2:#262320; --border:#363028;
+    --fg:#F5F3EE; --fg2:#BEB8A8; --fg3:#706858;
+    --high:#E0C860; --high-pale:#221E08;
+    --mod:#6080CC; --mod-pale:#151C30;
+    --dec:#8090B8; --dec-pale:#0E1428;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --navy:#3A5FAA; --navy-mid:#5070C0; --navy-pale:#171F38;
+  --gold:#E0C860; --gold-mid:#F0D870; --gold-pale:#221E08;
+  --bg:#121110; --surface:#1C1A16; --surface2:#262320; --border:#363028;
+  --fg:#F5F3EE; --fg2:#BEB8A8; --fg3:#706858;
+  --high:#E0C860; --high-pale:#221E08;
+  --mod:#6080CC; --mod-pale:#151C30;
+  --dec:#8090B8; --dec-pale:#0E1428;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5;
+  padding-left:max(0px,env(safe-area-inset-left,0px));
+  padding-right:max(0px,env(safe-area-inset-right,0px));
+}
+
+/* ── HEADER ─────────────────────────────────────────────── */
+.page-header{
+  background:var(--navy);position:relative;overflow:hidden;
+  padding:0 max(24px,env(safe-area-inset-left,0px));
+}
+.page-header::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;width:35%;
+  background:linear-gradient(135deg,transparent 50%,rgba(200,168,67,.12) 100%);
+  pointer-events:none;
+}
+.header-inner{
+  max-width:1240px;margin:0 auto;padding:26px 0 22px;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;z-index:1;
+}
+.header-seal{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-mid));
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;
+  color:var(--navy);letter-spacing:-.2px;line-height:1.1;text-align:center;
+}
+.header-text{flex:1 1 200px}
+.header-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(17px,2.4vw,25px);font-weight:700;color:#fff;line-height:1.2;
+}
+.header-title .accent{color:var(--gold-mid)}
+.header-meta{font-size:11px;color:rgba(255,255,255,.55);margin-top:4px}
+.header-stats{
+  display:flex;gap:10px;flex-wrap:wrap;margin-left:auto;
+}
+.hstat{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;padding:5px 13px;font-size:11px;color:rgba(255,255,255,.8);
+}
+.hstat strong{color:var(--gold-mid);font-variant-numeric:tabular-nums}
+
+/* ── TABS ───────────────────────────────────────────────── */
+.tab-bar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:0 max(24px,env(safe-area-inset-left,0px));
+  position:sticky;top:0;z-index:30;
+}
+.tab-bar-inner{
+  max-width:1240px;margin:0 auto;display:flex;
+  overflow-x:auto;scrollbar-width:none;
+}
+.tab-bar-inner::-webkit-scrollbar{display:none}
+.tab-btn{
+  background:none;border:none;cursor:pointer;
+  padding:11px 16px;font-size:13px;font-weight:500;color:var(--fg3);
+  border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;
+}
+.tab-btn:hover{color:var(--fg)}
+.tab-btn.active{color:var(--navy);border-bottom-color:var(--gold)}
+
+/* ── MAIN ───────────────────────────────────────────────── */
+.main{
+  padding-left:max(24px,env(safe-area-inset-left,0px));
+  padding-right:max(24px,env(safe-area-inset-right,0px));
+}
+.main-inner{max-width:1240px;margin:0 auto;padding-block:24px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ── KPI ROW ────────────────────────────────────────────── */
+.kpi-row{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px;margin-bottom:24px;
+}
+.kpi{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:18px 20px;
+  border-left:4px solid var(--navy);
+}
+.kpi-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--fg3);font-weight:600}
+.kpi-value{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(22px,3.5vw,30px);font-weight:700;
+  color:var(--navy);line-height:1.1;margin-top:4px;
+  font-variant-numeric:tabular-nums;
+}
+.kpi-sub{font-size:11px;color:var(--fg3);margin-top:3px}
+
+/* ── TIER SUMMARY ───────────────────────────────────────── */
+.tier-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.tier-block{
+  border-radius:12px;padding:16px 18px;
+  background:transparent;border:3px solid var(--gold);
+}
+.tier-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--gold)}
+.tier-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(22px,3vw,28px);font-weight:700;
+  font-variant-numeric:tabular-nums;margin:4px 0 2px;
+  color:var(--navy);
+}
+.tier-detail{font-size:11px;color:var(--fg3)}
+
+/* ── CARDS ──────────────────────────────────────────────── */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:22px;margin-bottom:22px;overflow:hidden;
+}
+.card-title{
+  font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;
+  margin-bottom:3px;text-wrap:balance;
+}
+.card-sub{font-size:12px;color:var(--fg3);margin-bottom:16px}
+
+/* ── LEGEND ─────────────────────────────────────────────── */
+.tier-legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;font-size:12px}
+.td{
+  display:inline-block;width:10px;height:10px;border-radius:50%;
+  margin-right:5px;vertical-align:middle;flex-shrink:0;
+}
+
+/* ── TABLE ──────────────────────────────────────────────── */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center}
+.search-wrap{flex:1 1 240px;position:relative}
+.si{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--fg3);pointer-events:none}
+#prog-search{
+  width:100%;padding:9px 11px 9px 34px;
+  border:1px solid var(--border);border-radius:8px;
+  background:var(--surface);color:var(--fg);font-size:13px;
+}
+#prog-search:focus{outline:2px solid var(--navy);outline-offset:-1px}
+select.ctrl{
+  padding:9px 11px;border:1px solid var(--border);border-radius:8px;
+  background:var(--surface);color:var(--fg);font-size:13px;cursor:pointer;
+}
+select.ctrl:focus{outline:2px solid var(--navy);outline-offset:-1px}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{
+  position:sticky;top:0;background:var(--surface2);color:var(--fg2);
+  padding:9px 12px;text-align:left;font-weight:600;font-size:11px;
+  text-transform:uppercase;letter-spacing:.06em;
+  border-bottom:2px solid var(--border);cursor:pointer;white-space:nowrap;
+  user-select:none;
+}
+th:hover{color:var(--navy)}
+.sa{opacity:.35;margin-left:3px;font-size:10px}
+th.asc .sa::after{content:'▲';opacity:1}
+th.desc .sa::after{content:'▼';opacity:1}
+td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--navy-pale)}
+.cip-code{
+  font-family:'Space Grotesk',sans-serif;font-size:11px;color:var(--fg3);
+  font-variant-numeric:tabular-nums;
+}
+.prog-cell{max-width:340px}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+.pill{
+  display:inline-flex;align-items:center;
+  padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.pill.h{background:var(--high-pale);color:var(--high)}
+.pill.m{background:var(--mod-pale);color:var(--mod)}
+.pill.d{background:var(--dec-pale);color:var(--dec)}
+.pagination{display:flex;align-items:center;gap:7px;margin-top:14px;flex-wrap:wrap}
+.pg-btn{
+  padding:5px 10px;border:1px solid var(--border);border-radius:7px;
+  background:var(--surface);color:var(--fg2);font-size:12px;cursor:pointer;
+}
+.pg-btn:hover{border-color:var(--navy);color:var(--navy)}
+.pg-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pg-info{font-size:12px;color:var(--fg3);margin-left:auto}
+
+/* ── TOOLTIP ────────────────────────────────────────────── */
+#tip{
+  position:fixed;pointer-events:none;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:9px;padding:11px 14px;font-size:12px;
+  box-shadow:0 4px 20px rgba(0,0,0,.18);
+  max-width:290px;z-index:200;display:none;
+}
+.tn{font-weight:600;margin-bottom:6px;color:var(--fg);line-height:1.3}
+.tr{display:flex;justify-content:space-between;gap:14px;margin-top:3px}
+.tk{color:var(--fg3)}.tv{font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ── THEME TOGGLE ───────────────────────────────────────── */
+#theme-toggle{
+  position:fixed;bottom:20px;right:20px;z-index:50;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:50%;width:38px;height:38px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:16px;
+  transition:box-shadow .15s;
+}
+#theme-toggle:hover{box-shadow:0 3px 12px rgba(0,0,0,.18)}
+
+@media(max-width:620px){
+  .tier-row{grid-template-columns:1fr}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+}
+/* ── RDS24 SITE BAR ─────────────────────────────────────── */
+.rds-bar{background:#fff;border-bottom:1px solid #e5e5e5;padding:0 max(24px,env(safe-area-inset-left,0px))}
+.rds-bar-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:wrap}
+.rds-brand{display:flex;align-items:center;gap:10px;color:#1a1a1a;text-decoration:none;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;font-size:15px}
+.rds-links{display:flex;align-items:center;gap:16px;font-size:13px}
+.rds-links a{color:#2d5a3d;text-decoration:none;font-weight:600}
+.rds-links a:hover{text-decoration:underline}
+.rds-links a.rds-talk{background:#2d5a3d;color:#fff;padding:6px 14px;border-radius:50px}
+.rds-links a.rds-talk:hover{background:#4a7c5e;text-decoration:none}
+@media(max-width:520px){.rds-brand span{display:none}.rds-links{gap:12px}}
+</style>
+</head>
+<body>
+
+<!-- RDS24 SITE BAR -->
+<div class="rds-bar">
+  <div class="rds-bar-inner">
+    <a class="rds-brand" href="/" aria-label="Riverside Data Solutions home">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2d5a3d"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5"><path d="M11 17c13 0 15 15 25 15"/><path d="M11 47c13 0 15-15 25-15"/><path d="M11 32h25"/><path d="M34 32h20" stroke-width="7.5"/></g></svg>
+      <span>Riverside Data Solutions</span>
+    </a>
+    <nav class="rds-links">
+      <a href="/">&larr; Back to rds24.com</a>
+      <a class="rds-talk" href="mailto:support@rds24.com?subject=West%20Region%20Completions%20report">Talk to our team</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="page-header">
+  <div class="header-inner">
+    <div class="header-text">
+      <div class="header-title">West Region <span class="accent">Completions</span> &amp; Market Demand</div>
+      <div class="header-meta">IPEDS C2023_A &nbsp;·&nbsp; 2022–23 Academic Year &nbsp;·&nbsp; 13 Western States &nbsp;·&nbsp; BLS 2025–35 Projections</div>
+    </div>
+    <div class="header-stats">
+      <div class="hstat"><strong>1,304</strong> Institutions</div>
+      <div class="hstat"><strong>1,376,857</strong> Completers</div>
+      <div class="hstat"><strong>1,300</strong> Programs</div>
+      <div class="hstat"><strong>97.1%</strong> BLS Coverage</div>
+    </div>
+  </div>
+</header>
+
+<!-- TAB BAR -->
+<nav class="tab-bar">
+  <div class="tab-bar-inner">
+    <button class="tab-btn active" data-tab="overview">Overview</button>
+    <button class="tab-btn" data-tab="alignment">Market Alignment</button>
+    <button class="tab-btn" data-tab="categories">By Category</button>
+    <button class="tab-btn" data-tab="programs">All Programs</button>
+  </div>
+</nav>
+
+<div id="tip"></div>
+<button id="theme-toggle" title="Toggle theme" onclick="toggleTheme()">🌓</button>
+
+<div class="main">
+
+<!-- ══ OVERVIEW ══════════════════════════════════════════ -->
+<div class="tab-panel active" id="panel-overview">
+<div class="main-inner">
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-label">Total Completers</div><div class="kpi-value">1.38M</div><div class="kpi-sub">AK AZ CA CO HI ID MT NV NM OR UT WA WY</div></div>
+    <div class="kpi g"><div class="kpi-label">In Growing Fields</div><div class="kpi-value">90.9%</div><div class="kpi-sub">≥0% BLS projected growth</div></div>
+    <div class="kpi h"><div class="kpi-label">High-Demand CIPs</div><div class="kpi-value">185</div><div class="kpi-sub">≥10% projected job growth</div></div>
+    <div class="kpi d"><div class="kpi-label">At-Risk CIPs</div><div class="kpi-value">105</div><div class="kpi-sub">Declining labor market</div></div>
+  </div>
+
+  <div class="tier-row">
+    <div class="tier-block h">
+      <div class="tier-label">High Growth ≥10%</div>
+      <div class="tier-num">241K</div>
+      <div class="tier-detail">completers &nbsp;·&nbsp; 185 programs &nbsp;·&nbsp; 17.5% of total</div>
+    </div>
+    <div class="tier-block m">
+      <div class="tier-label">Moderate Growth 0–10%</div>
+      <div class="tier-num">1.01M</div>
+      <div class="tier-detail">completers &nbsp;·&nbsp; 924 programs &nbsp;·&nbsp; 73.4% of total</div>
+    </div>
+    <div class="tier-block d">
+      <div class="tier-label">Declining &lt;0%</div>
+      <div class="tier-num">86K</div>
+      <div class="tier-detail">completers &nbsp;·&nbsp; 105 programs &nbsp;·&nbsp; 6.2% of total</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Supply vs. Demand — Top 20 Programs by Completers</div>
+    <div class="card-sub">Blue bar = West region annual completers (supply) &nbsp;·&nbsp; Yellow bar = estimated West-region annual job openings (BLS national × 28%) &nbsp;·&nbsp; When blue exceeds yellow, graduates outnumber available openings even if job growth is positive</div>
+    <div class="tier-legend">
+      <span><span class="td" style="background:var(--navy);border-radius:2px"></span>Completers (supply)</span>
+      <span><span class="td" style="background:var(--gold);border-radius:2px"></span>Job openings (demand)</span>
+    </div>
+    <div id="sdbar-chart" style="overflow-x:auto"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Completers by Award Level</div>
+    <div class="card-sub">All credential types, West region 2022–23</div>
+    <div id="awards-chart"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ MARKET ALIGNMENT ═══════════════════════════════════ -->
+<div class="tab-panel" id="panel-alignment">
+<div class="main-inner">
+  <div class="card">
+    <div class="card-title">Supply vs. Demand — Program Bubble Chart</div>
+    <div class="card-sub">Each bubble = one CIP program &nbsp;·&nbsp; X axis = annual completers (log scale) &nbsp;·&nbsp; Y axis = BLS projected growth 2025–35 &nbsp;·&nbsp; Bubble size = annual national job openings &nbsp;·&nbsp; Hover for details</div>
+    <div class="tier-legend">
+      <span><span class="td" style="background:var(--high)"></span>High growth ≥10%</span>
+      <span><span class="td" style="background:var(--mod)"></span>Moderate 0–10%</span>
+      <span><span class="td" style="background:var(--dec)"></span>Declining &lt;0%</span>
+    </div>
+    <div id="bubble-chart"></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:22px">
+    <div class="card" style="margin-bottom:0">
+      <div class="card-title" style="color:var(--high)">Top High-Growth Programs</div>
+      <div class="card-sub">By completer volume, BLS growth ≥10%</div>
+      <div id="high-list"></div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div class="card-title" style="color:var(--dec)">Programs of Concern</div>
+      <div class="card-sub">Highest completer volume in declining fields</div>
+      <div id="dec-list"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ CATEGORIES ════════════════════════════════════════ -->
+<div class="tab-panel" id="panel-categories">
+<div class="main-inner">
+  <div class="card">
+    <div class="card-title">Completers by Broad Field</div>
+    <div class="card-sub">CIP 2-digit categories &nbsp;·&nbsp; Bar length = completers &nbsp;·&nbsp; Color = weighted-average BLS job growth &nbsp;·&nbsp; Hover for details</div>
+    <div id="category-chart" style="overflow-x:auto"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ ALL PROGRAMS ════════════════════════════════════════ -->
+<div class="tab-panel" id="panel-programs">
+<div class="main-inner">
+  <div class="card">
+    <div class="card-title">All Programs — Supply &amp; Demand Detail</div>
+    <div class="card-sub">1,214 CIP codes matched to BLS projections (97.1% of completers)</div>
+    <div class="controls">
+      <div class="search-wrap">
+        <svg class="si" width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="prog-search" type="text" placeholder="Search programs or CIP code…" autocomplete="off">
+      </div>
+      <select id="tier-filter" class="ctrl">
+        <option value="">All Growth Tiers</option>
+        <option value="h">High ≥10%</option>
+        <option value="m">Moderate 0–10%</option>
+        <option value="d">Declining &lt;0%</option>
+      </select>
+      <select id="sort-sel" class="ctrl">
+        <option value="n">Sort: Completers ↓</option>
+        <option value="g">Sort: Growth % ↓</option>
+        <option value="o">Sort: Openings ↓</option>
+        <option value="c">Sort: CIP Code</option>
+      </select>
+    </div>
+    <div class="tbl-wrap">
+      <table id="main-table">
+        <thead><tr>
+          <th data-col="c">CIP<span class="sa"></span></th>
+          <th data-col="p">Program<span class="sa"></span></th>
+          <th data-col="n" style="text-align:right">Completers<span class="sa"></span></th>
+          <th data-col="g" style="text-align:right">Growth<span class="sa"></span></th>
+          <th data-col="o" style="text-align:right">Openings/yr<span class="sa"></span></th>
+        </tr></thead>
+        <tbody id="tbl-body"></tbody>
+      </table>
+    </div>
+    <div class="pagination">
+      <button class="pg-btn" id="pg-prev">← Prev</button>
+      <span id="pg-pages"></span>
+      <button class="pg-btn" id="pg-next">Next →</button>
+      <span class="pg-info" id="pg-info"></span>
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- .main -->
+
+<footer style="text-align:center;padding:22px max(24px,env(safe-area-inset-left,0px));font-size:12px;color:var(--fg3);border-top:1px solid var(--border);margin-top:8px">
+  Data: IPEDS, BLS
+</footer>
+
+<!-- DATA -->
+<script>
+const SD=[{"c":"51.0701","p":"Health/Health Care Administration/Management","n":7757,"g":24.2,"o":62.3},{"c":"51.2211","p":"Health Services Administration","n":447,"g":24.2,"o":62.3},{"c":"51.0722","p":"Healthcare Innovation","n":138,"g":24.2,"o":62.3},{"c":"51.0718","p":"Long Term Care Administration/Management","n":36,"g":24.2,"o":62.3},{"c":"51.3802","p":"Nursing Administration","n":3324,"g":23.6,"o":90.8},{"c":"51.0806","p":"Physical Therapy Assistant","n":1433,"g":23.0,"o":18.5},{"c":"51.3818","p":"Nursing Practice","n":1232,"g":22.0,"o":70.2},{"c":"51.3820","p":"Clinical Nurse Leader","n":178,"g":22.0,"o":70.2},{"c":"51.1803","p":"Ophthalmic Technician/Technologist","n":35,"g":21.4,"o":11.8},{"c":"51.1802","p":"Optometric Technician/Assistant","n":7,"g":21.4,"o":11.8},{"c":"51.3805","p":"Family Practice Nurse/Nursing","n":2003,"g":21.2,"o":72.9},{"c":"51.3811","p":"Public Health/Community Nurse/Nursing","n":1786,"g":21.2,"o":72.9},{"c":"51.3899","p":"Registered Nursing, Nursing Administration, Nursing Research","n":736,"g":21.2,"o":72.9},{"c":"51.3803","p":"Adult Health Nurse/Nursing","n":499,"g":21.2,"o":72.9},{"c":"51.3810","p":"Psychiatric/Mental Health Nurse/Nursing","n":300,"g":21.2,"o":72.9},{"c":"51.3813","p":"Clinical Nurse Specialist","n":123,"g":21.2,"o":72.9},{"c":"51.3808","p":"Nursing Science","n":241,"g":21.2,"o":72.9},{"c":"51.3814","p":"Critical Care Nursing","n":102,"g":21.2,"o":72.9},{"c":"51.3806","p":"Maternal/Child Health and Neonatal Nurse/Nursing","n":23,"g":21.2,"o":72.9},{"c":"51.3821","p":"Geriatric Nurse/Nursing","n":26,"g":21.2,"o":72.9},{"c":"51.3816","p":"Emergency Room/Trauma Nursing","n":14,"g":21.2,"o":72.9},{"c":"51.3809","p":"Pediatric Nurse/Nursing","n":14,"g":21.2,"o":72.9},{"c":"51.2299","p":"Public Health, Other","n":751,"g":21.0,"o":43.6},{"c":"51.2002","p":"Pharmacy Administration and Pharmacy Policy and Regulatory A","n":7,"g":21.0,"o":43.6},{"c":"51.0803","p":"Occupational Therapist Assistant","n":676,"g":19.7,"o":16.5},{"c":"15.1703","p":"Solar Energy Technology/Technician","n":40,"g":19.6,"o":4.8},{"c":"51.0912","p":"Physician Associate/Assistant","n":1588,"g":19.5,"o":18.2},{"c":"51.0918","p":"Hearing Instrument Specialist","n":6,"g":19.4,"o":0.9},{"c":"51.2206","p":"Occupational Health and Industrial Hygiene","n":67,"g":18.6,"o":15.3},{"c":"15.0701","p":"Occupational Safety and Health Technology/Technician","n":83,"g":18.5,"o":17.1},{"c":"51.0723","p":"Healthcare Information Privacy Assurance and Security","n":4,"g":18.4,"o":8.6},{"c":"51.2208","p":"Community Health and Preventive Medicine","n":462,"g":18.3,"o":31.4},{"c":"11.0102","p":"Artificial Intelligence","n":263,"g":17.9,"o":31.6},{"c":"51.1501","p":"Substance Abuse/Addiction Counseling","n":2083,"g":17.9,"o":24.9},{"c":"51.1099","p":"Clinical/Medical Laboratory Science and Allied Professions, ","n":399,"g":17.9,"o":24.9},{"c":"51.1004","p":"Clinical/Medical Laboratory Technician","n":472,"g":17.9,"o":24.9},{"c":"51.3603","p":"Hypnotherapy/Hypnotherapist","n":288,"g":17.9,"o":24.9},{"c":"51.1005","p":"Clinical Laboratory Science/Medical Technology/Technologist","n":295,"g":17.9,"o":24.9},{"c":"51.0802","p":"Clinical/Medical Laboratory Assistant","n":106,"g":17.9,"o":24.9},{"c":"51.1003","p":"Hematology Technology/Technician","n":39,"g":17.9,"o":24.9},{"c":"51.1001","p":"Blood Bank Technology Specialist","n":18,"g":17.9,"o":24.9},{"c":"51.1007","p":"Histologic Technology/Histotechnologist","n":19,"g":17.9,"o":24.9},{"c":"51.1008","p":"Histologic Technician","n":8,"g":17.9,"o":24.9},{"c":"51.2099","p":"Pharmacy, Pharmaceutical Sciences, and Administration, Other","n":5,"g":17.9,"o":24.9},{"c":"26.1103","p":"Bioinformatics","n":356,"g":17.2,"o":16.0},{"c":"51.0203","p":"Speech-Language Pathology/Pathologist","n":1420,"g":17.2,"o":18.7},{"c":"51.3501","p":"Massage Therapy/Therapeutic Massage","n":2817,"g":16.6,"o":22.6},{"c":"51.3503","p":"Somatic Bodywork","n":48,"g":16.6,"o":22.6},{"c":"51.3502","p":"Asian Bodywork Therapy","n":54,"g":16.6,"o":22.6},{"c":"51.2306","p":"Occupational Therapy/Therapist","n":1815,"g":16.4,"o":17.4},{"c":"26.1309","p":"Epidemiology","n":339,"g":16.4,"o":12.1},{"c":"15.1704","p":"Wind Energy Technology/Technician","n":8,"g":16.1,"o":3.5},{"c":"51.0706","p":"Health Information/Medical Records Administration/Administra","n":677,"g":16.0,"o":26.4},{"c":"51.0910","p":"Diagnostic Medical Sonography/Sonographer and Ultrasound Tec","n":1847,"g":15.9,"o":15.4},{"c":"51.2001","p":"Pharmacy","n":2491,"g":15.8,"o":33.2},{"c":"51.2008","p":"Clinical, Hospital, and Managed Care Pharmacy","n":1,"g":15.8,"o":33.2},{"c":"30.7102","p":"Business Analytics","n":270,"g":15.7,"o":50.7},{"c":"46.0410","p":"Roofer","n":1,"g":15.6,"o":27.7},{"c":"51.2202","p":"Environmental Health","n":245,"g":15.5,"o":10.7},{"c":"51.0801","p":"Medical/Clinical Assistant","n":20248,"g":15.4,"o":67.3},{"c":"51.0913","p":"Athletic Training/Trainer","n":614,"g":15.3,"o":13.6},{"c":"51.0201","p":"Communication Sciences and Disorders, General","n":2359,"g":15.2,"o":12.7},{"c":"51.0204","p":"Audiology/Audiologist and Speech-Language Pathology/Patholog","n":776,"g":15.2,"o":12.7},{"c":"51.2010","p":"Pharmaceutical Sciences","n":349,"g":15.2,"o":17.7},{"c":"26.0999","p":"Physiology, Pathology, and Related Sciences, Other","n":121,"g":15.2,"o":17.7},{"c":"51.2301","p":"Art Therapy/Therapist","n":64,"g":15.2,"o":14.2},{"c":"51.2305","p":"Music Therapy/Therapist","n":58,"g":15.2,"o":14.2},{"c":"51.0299","p":"Communication Disorders Sciences and Services, Other","n":59,"g":15.2,"o":12.7},{"c":"26.1002","p":"Molecular Pharmacology","n":38,"g":15.2,"o":17.7},{"c":"26.1007","p":"Pharmacology and Toxicology","n":39,"g":15.2,"o":17.7},{"c":"51.2399","p":"Rehabilitation and Therapeutic Professions, Other","n":38,"g":15.2,"o":14.2},{"c":"51.2313","p":"Animal-Assisted Therapy","n":20,"g":15.2,"o":14.2},{"c":"26.1099","p":"Pharmacology and Toxicology, Other","n":15,"g":15.2,"o":17.7},{"c":"51.2317","p":"Play Therapy/Therapist","n":13,"g":15.2,"o":14.2},{"c":"51.2300","p":"Rehabilitation and Therapeutic Professions, General","n":2,"g":15.2,"o":14.2},{"c":"51.2201","p":"Public Health, General","n":7158,"g":15.1,"o":25.3},{"c":"11.0103","p":"Information Technology","n":8555,"g":14.9,"o":27.5},{"c":"51.2210","p":"International Public Health/International Health","n":376,"g":14.9,"o":34.6},{"c":"51.2308","p":"Physical Therapy/Therapist","n":2915,"g":14.9,"o":19.1},{"c":"30.7099","p":"Data Science, Other","n":7,"g":14.5,"o":9.2},{"c":"51.0202","p":"Audiology/Audiologist","n":210,"g":14.4,"o":12.8},{"c":"51.2003","p":"Pharmaceutics and Drug Design","n":84,"g":14.3,"o":12.8},{"c":"51.3807","p":"Nurse Midwife/Nursing Midwifery","n":20,"g":14.3,"o":4.5},{"c":"30.7001","p":"Data Science, General","n":359,"g":14.1,"o":25.5},{"c":"51.0720","p":"Regulatory Science/Affairs","n":75,"g":14.0,"o":47.5},{"c":"01.8001","p":"Veterinary Medicine","n":717,"g":13.6,"o":14.0},{"c":"01.8101","p":"Veterinary Sciences/Veterinary Clinical Sciences, General","n":298,"g":13.6,"o":14.0},{"c":"01.8102","p":"Comparative and Laboratory Animal Medicine","n":11,"g":13.6,"o":14.0},{"c":"47.0701","p":"Energy Systems Installation and Repair Technology/Technician","n":14,"g":13.5,"o":28.3},{"c":"51.2011","p":"Pharmaceutical Marketing and Management","n":12,"g":13.4,"o":42.1},{"c":"51.3804","p":"Nurse Anesthetist","n":144,"g":13.4,"o":5.5},{"c":"11.0199","p":"Computer and Information Sciences,  Other","n":809,"g":13.4,"o":3.0},{"c":"51.0101","p":"Chiropractic","n":450,"g":13.3,"o":13.8},{"c":"51.1401","p":"Medical Science/Scientist","n":187,"g":13.2,"o":6.8},{"c":"51.0809","p":"Anesthesiologist Assistant","n":35,"g":12.9,"o":109.7},{"c":"51.0602","p":"Dental Hygiene/Hygienist","n":2118,"g":12.9,"o":19.9},{"c":"51.0920","p":"Magnetic Resonance Imaging (MRI) Technology/Technician","n":523,"g":12.8,"o":13.6},{"c":"31.0505","p":"Exercise Science and Kinesiology","n":6096,"g":12.8,"o":1.4},{"c":"11.1002","p":"System, Networking, and LAN/WAN Management/Manager","n":763,"g":12.7,"o":25.5},{"c":"51.0601","p":"Dental Assisting/Assistant","n":6558,"g":12.6,"o":39.0},{"c":"27.0303","p":"Computational Mathematics","n":183,"g":12.6,"o":8.6},{"c":"51.1499","p":"Medical Clinical Sciences/Graduate Medical Studies, Other","n":16,"g":12.6,"o":10.5},{"c":"51.1402","p":"Clinical and Translational Science","n":2,"g":12.6,"o":10.5},{"c":"51.2311","p":"Kinesiotherapy/Kinesiotherapist","n":15,"g":12.4,"o":7.4},{"c":"51.2007","p":"Pharmacoeconomics/Pharmaceutical Economics","n":63,"g":12.3,"o":22.3},{"c":"51.1009","p":"Phlebotomy Technician/Phlebotomist","n":3711,"g":12.3,"o":21.4},{"c":"26.1005","p":"Molecular Toxicology","n":2,"g":12.2,"o":14.2},{"c":"51.0805","p":"Pharmacy Technician/Assistant","n":2504,"g":12.1,"o":34.8},{"c":"01.8301","p":"Veterinary/Animal Health Technology/Technician and Veterinar","n":3037,"g":12.1,"o":20.5},{"c":"51.2207","p":"Public Health Education and Promotion","n":652,"g":12.1,"o":12.9},{"c":"51.2212","p":"Behavioral Aspects of Health","n":119,"g":12.1,"o":12.9},{"c":"26.1311","p":"Epidemiology and Biostatistics","n":37,"g":12.1,"o":8.2},{"c":"26.1006","p":"Environmental Toxicology","n":45,"g":12.1,"o":10.0},{"c":"51.2209","p":"Maternal and Child Health","n":6,"g":12.1,"o":12.9},{"c":"51.1502","p":"Psychiatric/Mental Health Services Technician","n":927,"g":12.1,"o":10.9},{"c":"11.0802","p":"Data Modeling/Warehousing and Database Administration","n":1236,"g":11.9,"o":18.7},{"c":"51.0999","p":"Allied Health Diagnostic, Intervention, and Treatment Profes","n":270,"g":11.9,"o":18.6},{"c":"51.0903","p":"Electroneurodiagnostic/Electroencephalographic Technology/Te","n":68,"g":11.9,"o":18.6},{"c":"51.0917","p":"Polysomnography","n":68,"g":11.9,"o":18.6},{"c":"51.0508","p":"Orthodontics/Orthodontology","n":49,"g":11.9,"o":12.5},{"c":"51.1011","p":"Renal/Dialysis Technologist/Technician","n":21,"g":11.9,"o":18.6},{"c":"29.0402","p":"Air and Space Operations Technology","n":89,"g":11.9,"o":1.1},{"c":"52.1301","p":"Management Science","n":8226,"g":11.8,"o":73.0},{"c":"51.0401","p":"Dentistry","n":1421,"g":11.8,"o":14.5},{"c":"51.0502","p":"Advanced General Dentistry","n":36,"g":11.8,"o":14.5},{"c":"51.0509","p":"Pediatric Dentistry/Pedodontics","n":30,"g":11.8,"o":14.5},{"c":"51.0511","p":"Prosthodontics/Prosthodontology","n":12,"g":11.8,"o":12.4},{"c":"51.0507","p":"Oral/Maxillofacial Surgery","n":4,"g":11.8,"o":12.5},{"c":"51.0713","p":"Medical Insurance Coding Specialist/Coder","n":2397,"g":11.8,"o":8.5},{"c":"51.0707","p":"Health Information/Medical Records Technology/Technician","n":2125,"g":11.8,"o":8.5},{"c":"44.0503","p":"Health Policy Analysis","n":17,"g":11.7,"o":23.6},{"c":"51.0702","p":"Hospital and Health Care Facilities Administration/Managemen","n":2037,"g":11.6,"o":28.0},{"c":"26.0401","p":"Cell/Cellular Biology and Histology","n":134,"g":11.6,"o":9.1},{"c":"51.3801","p":"Registered Nursing/Registered Nurse","n":53226,"g":11.4,"o":94.7},{"c":"51.0911","p":"Radiologic Technology/Science - Radiographer","n":2332,"g":11.4,"o":18.9},{"c":"51.2307","p":"Orthotist/Prosthetist","n":43,"g":11.4,"o":9.0},{"c":"51.0919","p":"Mammography Technology/Technician","n":8,"g":11.4,"o":18.9},{"c":"27.0502","p":"Mathematical Statistics and Probability","n":12,"g":11.4,"o":6.4},{"c":"51.2309","p":"Therapeutic Recreation/Recreational Therapy","n":93,"g":11.3,"o":13.1},{"c":"51.2706","p":"Medical Informatics","n":351,"g":11.2,"o":11.3},{"c":"51.1012","p":"Sterile Processing Technology/Technician","n":374,"g":11.2,"o":14.2},{"c":"51.0905","p":"Nuclear Medical Technology/Technologist","n":67,"g":11.1,"o":12.8},{"c":"51.0916","p":"Radiation Protection/Health Physics Technician","n":36,"g":11.1,"o":10.5},{"c":"01.8110","p":"Veterinary Preventive Medicine, Epidemiology, and Public Hea","n":20,"g":11.0,"o":9.4},{"c":"01.8106","p":"Veterinary Infectious Diseases","n":18,"g":11.0,"o":9.4},{"c":"11.0104","p":"Informatics","n":874,"g":10.9,"o":29.3},{"c":"47.0201","p":"Heating, Air Conditioning, Ventilation and Refrigeration Mai","n":4180,"g":10.9,"o":40.6},{"c":"27.0503","p":"Mathematics and Statistics","n":137,"g":10.9,"o":6.9},{"c":"26.0908","p":"Exercise Physiology and Kinesiology","n":1366,"g":10.9,"o":5.5},{"c":"52.0210","p":"Research and Development Management","n":103,"g":10.8,"o":45.0},{"c":"52.1005","p":"Human Resources Development","n":216,"g":10.8,"o":46.0},{"c":"51.0908","p":"Respiratory Care Therapy/Therapist","n":2143,"g":10.8,"o":15.3},{"c":"51.0901","p":"Cardiovascular Technology/Technologist","n":373,"g":10.8,"o":14.1},{"c":"51.0902","p":"Electrocardiograph Technology/Technician","n":121,"g":10.8,"o":14.1},{"c":"51.0906","p":"Perfusion Technology/Perfusionist","n":46,"g":10.8,"o":14.1},{"c":"15.0703","p":"Industrial Safety Technology/Technician","n":37,"g":10.8,"o":11.9},{"c":"11.1005","p":"Information Technology Project Management","n":994,"g":10.7,"o":54.4},{"c":"11.0804","p":"Modeling, Virtual Environments and Simulation","n":504,"g":10.7,"o":22.5},{"c":"30.3101","p":"Human Computer Interaction","n":430,"g":10.7,"o":19.0},{"c":"26.1104","p":"Computational Biology","n":42,"g":10.6,"o":11.4},{"c":"26.0404","p":"Developmental Biology and Embryology","n":4,"g":10.6,"o":11.1},{"c":"11.0401","p":"Information Science/Studies","n":1793,"g":10.5,"o":27.7},{"c":"45.0603","p":"Econometrics and Quantitative Economics","n":6067,"g":10.4,"o":22.4},{"c":"52.1206","p":"Information Resources Management","n":772,"g":10.4,"o":28.4},{"c":"52.1299","p":"Management Information Systems and Services, Other","n":71,"g":10.4,"o":28.4},{"c":"27.0399","p":"Applied Mathematics, Other","n":245,"g":10.4,"o":7.6},{"c":"26.1199","p":"Biomathematics, Bioinformatics, and Computational Biology, O","n":106,"g":10.4,"o":7.2},{"c":"27.9999","p":"Mathematics and Statistics, Other","n":38,"g":10.4,"o":7.6},{"c":"51.1509","p":"Genetic Counseling/Counselor","n":87,"g":10.4,"o":0.3},{"c":"51.0719","p":"Clinical Research Coordinator","n":22,"g":10.3,"o":59.2},{"c":"27.0301","p":"Applied Mathematics, General","n":1385,"g":10.3,"o":5.9},{"c":"27.0304","p":"Computational and Applied Mathematics","n":291,"g":10.3,"o":5.9},{"c":"46.0399","p":"Electrical and Power Transmission Installers, Other","n":1,"g":10.3,"o":10.9},{"c":"11.0701","p":"Computer Science","n":24759,"g":10.2,"o":20.2},{"c":"30.7101","p":"Data Analytics, General","n":138,"g":10.1,"o":27.5},{"c":"30.7199","p":"Data Analytics, Other","n":8,"g":10.1,"o":27.5},{"c":"26.0403","p":"Anatomy","n":580,"g":10.1,"o":10.7},{"c":"26.1001","p":"Pharmacology","n":104,"g":10.1,"o":10.7},{"c":"26.0205","p":"Molecular Biochemistry","n":262,"g":10.1,"o":6.8},{"c":"26.0806","p":"Human/Medical Genetics","n":81,"g":10.1,"o":5.2},{"c":"26.0203","p":"Biophysics","n":71,"g":10.1,"o":6.8},{"c":"27.0601","p":"Applied Statistics, General","n":83,"g":10.0,"o":19.4},{"c":"31.0507","p":"Physical Fitness Technician","n":687,"g":10.0,"o":35.2},{"c":"51.2310","p":"Vocational Rehabilitation Counseling/Counselor","n":192,"g":10.0,"o":16.5},{"c":"27.0501","p":"Statistics, General","n":1677,"g":10.0,"o":7.0},{"c":"26.0901","p":"Physiology, General","n":1670,"g":9.9,"o":7.6},{"c":"26.0911","p":"Oncology and Cancer Biology","n":45,"g":9.9,"o":7.6},{"c":"26.0902","p":"Molecular Physiology","n":14,"g":9.9,"o":7.6},{"c":"26.0903","p":"Cell Physiology","n":14,"g":9.9,"o":7.6},{"c":"26.0909","p":"Vision Science/Physiological Optics","n":13,"g":9.9,"o":7.6},{"c":"26.0904","p":"Endocrinology","n":3,"g":9.9,"o":7.6},{"c":"26.0905","p":"Reproductive Biology","n":3,"g":9.9,"o":7.6},{"c":"30.0801","p":"Mathematics and Computer Science","n":651,"g":9.8,"o":24.1},{"c":"30.7103","p":"Data Visualization","n":19,"g":9.8,"o":33.9},{"c":"11.0901","p":"Computer Systems Networking and Telecommunications","n":2716,"g":9.8,"o":20.4},{"c":"51.0904","p":"Emergency Medical Technology/Technician (EMT Paramedic)","n":8079,"g":9.8,"o":14.3},{"c":"51.2004","p":"Medicinal and Pharmaceutical Chemistry","n":30,"g":9.8,"o":10.8},{"c":"52.0899","p":"Finance and Financial Management Services, Other","n":115,"g":9.7,"o":65.6},{"c":"51.0909","p":"Surgical Technology/Technologist","n":1596,"g":9.7,"o":11.1},{"c":"26.0503","p":"Medical Microbiology and Bacteriology","n":107,"g":9.7,"o":10.5},{"c":"52.1302","p":"Business Statistics","n":525,"g":9.7,"o":7.8},{"c":"47.0199","p":"Electrical/Electronics Maintenance and Repair Technologies/T","n":142,"g":9.7,"o":1.8},{"c":"51.2006","p":"Clinical and Industrial Drug Development","n":75,"g":9.6,"o":17.0},{"c":"51.0501","p":"Dental Clinical Sciences, General","n":18,"g":9.6,"o":12.5},{"c":"51.0506","p":"Endodontics/Endodontology","n":25,"g":9.6,"o":12.5},{"c":"51.0510","p":"Periodontics/Periodontology","n":15,"g":9.6,"o":12.5},{"c":"51.0599","p":"Advanced/Graduate Dentistry and Oral Sciences, Other","n":12,"g":9.6,"o":12.5},{"c":"26.1004","p":"Toxicology","n":47,"g":9.5,"o":10.2},{"c":"51.3203","p":"Nursing Education","n":1275,"g":9.5,"o":11.5},{"c":"51.1701","p":"Optometry","n":381,"g":9.5,"o":2.0},{"c":"42.2709","p":"Psychopharmacology","n":25,"g":9.4,"o":35.0},{"c":"26.1401","p":"Molecular Medicine","n":9,"g":9.4,"o":8.1},{"c":"14.3701","p":"Operations Research","n":502,"g":9.3,"o":6.9},{"c":"26.0206","p":"Molecular Biophysics","n":5,"g":9.3,"o":5.6},{"c":"51.2205","p":"Health/Medical  Physics","n":72,"g":9.2,"o":9.1},{"c":"12.0410","p":"Nail Technician/Specialist and Manicurist","n":4736,"g":9.2,"o":21.9},{"c":"52.2001","p":"Construction Management, General","n":838,"g":9.1,"o":49.7},{"c":"26.1102","p":"Biostatistics","n":172,"g":9.1,"o":9.2},{"c":"26.0102","p":"Biomedical Sciences, General","n":1571,"g":9.1,"o":8.2},{"c":"51.0001","p":"Health and Wellness, General","n":1078,"g":9.1,"o":7.0},{"c":"51.1504","p":"Community Health Services/Liaison/Counseling","n":285,"g":9.1,"o":7.0},{"c":"27.0101","p":"Mathematics, General","n":7736,"g":9.0,"o":14.8},{"c":"51.2314","p":"Rehabilitation Science","n":53,"g":8.8,"o":11.2},{"c":"49.0106","p":"Airline Flight Attendant","n":44,"g":8.8,"o":18.5},{"c":"12.0409","p":"Aesthetician/Esthetician and Skin Care Specialist","n":12312,"g":8.8,"o":14.2},{"c":"12.0414","p":"Master Aesthetician/Esthetician","n":880,"g":8.8,"o":14.2},{"c":"12.0408","p":"Facial Treatment Specialist/Facialist","n":143,"g":8.8,"o":14.2},{"c":"26.0202","p":"Biochemistry","n":2578,"g":8.8,"o":6.6},{"c":"51.1505","p":"Marriage and Family Therapy/Counseling","n":2225,"g":8.8,"o":5.3},{"c":"52.0216","p":"Science/Technology Management","n":82,"g":8.7,"o":46.8},{"c":"51.2009","p":"Industrial and Physical Pharmacy and Cosmetic Sciences","n":4,"g":8.5,"o":47.6},{"c":"43.0206","p":"Wildland/Forest Firefighting and Investigation","n":137,"g":8.4,"o":13.6},{"c":"27.0305","p":"Financial Mathematics","n":984,"g":8.4,"o":8.7},{"c":"11.1001","p":"Network and System Administration/Administrator","n":776,"g":8.3,"o":19.9},{"c":"51.0504","p":"Dental Public Health and Education","n":7,"g":8.3,"o":10.6},{"c":"30.1101","p":"Gerontology","n":268,"g":8.2,"o":9.8},{"c":"26.1503","p":"Neurobiology and Anatomy","n":501,"g":8.2,"o":7.2},{"c":"26.1599","p":"Neurobiology and Neurosciences, Other","n":189,"g":8.2,"o":7.2},{"c":"26.0910","p":"Pathology/Experimental Pathology","n":38,"g":8.2,"o":7.2},{"c":"26.1504","p":"Neurobiology and Behavior","n":28,"g":8.2,"o":7.2},{"c":"52.0203","p":"Logistics, Materials, and Supply Chain Management","n":920,"g":8.1,"o":17.4},{"c":"26.0210","p":"Biochemistry and Molecular Biology","n":277,"g":8.1,"o":5.3},{"c":"46.0301","p":"Electrical and Power Transmission Installation/Installer, Ge","n":250,"g":8.0,"o":20.5},{"c":"26.0406","p":"Cell/Cellular and Molecular Biology","n":2112,"g":8.0,"o":7.6},{"c":"26.0204","p":"Molecular Biology","n":215,"g":8.0,"o":7.6},{"c":"45.0205","p":"Forensic Anthropology","n":25,"g":7.9,"o":23.1},{"c":"14.0901","p":"Computer Engineering, General","n":3211,"g":7.9,"o":20.3},{"c":"30.3001","p":"Computational Science","n":238,"g":7.8,"o":11.6},{"c":"14.2701","p":"Systems Engineering","n":940,"g":7.8,"o":10.9},{"c":"26.0507","p":"Immunology","n":24,"g":7.8,"o":6.0},{"c":"26.1101","p":"Biometry/Biometrics","n":25,"g":7.8,"o":5.0},{"c":"14.0903","p":"Computer Software Engineering","n":1508,"g":7.7,"o":25.7},{"c":"12.0499","p":"Cosmetology and Related Personal Grooming Arts, Other","n":305,"g":7.7,"o":73.4},{"c":"12.0404","p":"Electrolysis/Electrology and Electrolysis Technician","n":13,"g":7.7,"o":73.4},{"c":"52.0205","p":"Operations Management and Supervision","n":676,"g":7.7,"o":34.8},{"c":"26.0508","p":"Microbiology and Immunology","n":77,"g":7.7,"o":6.6},{"c":"26.0499","p":"Cell/Cellular Biology and Anatomical Sciences, Other","n":109,"g":7.7,"o":4.5},{"c":"26.0807","p":"Genome Sciences/Genomics","n":28,"g":7.7,"o":4.6},{"c":"26.0899","p":"Genetics, Other","n":26,"g":7.7,"o":4.6},{"c":"26.0207","p":"Structural Biology","n":2,"g":7.7,"o":4.5},{"c":"26.0802","p":"Molecular Genetics","n":2,"g":7.7,"o":4.6},{"c":"51.3102","p":"Clinical Nutrition/Nutritionist","n":335,"g":7.7,"o":5.7},{"c":"51.3199","p":"Dietetics and Clinical Nutrition Services, Other","n":30,"g":7.7,"o":5.7},{"c":"09.0901","p":"Organizational Communication, General","n":76,"g":7.6,"o":22.3},{"c":"01.0205","p":"Agricultural Mechanics and Equipment/Machine Technology/Tech","n":387,"g":7.6,"o":10.0},{"c":"12.0401","p":"Cosmetology/Cosmetologist, General","n":12711,"g":7.5,"o":22.5},{"c":"52.0806","p":"International Finance","n":4,"g":7.5,"o":25.7},{"c":"14.0902","p":"Computer Hardware Engineering","n":35,"g":7.5,"o":7.6},{"c":"26.0801","p":"Genetics, General","n":160,"g":7.5,"o":4.7},{"c":"27.0599","p":"Statistics, Other","n":281,"g":7.5,"o":4.1},{"c":"40.0510","p":"Forensic Chemistry","n":51,"g":7.5,"o":4.9},{"c":"14.1001","p":"Electrical and Electronics Engineering","n":7340,"g":7.4,"o":7.2},{"c":"41.0101","p":"Biology/Biotechnology Technology/Technician","n":84,"g":7.4,"o":9.4},{"c":"51.3602","p":"Yoga Teacher Training/Yoga Therapy","n":65,"g":7.3,"o":68.0},{"c":"11.0101","p":"Computer and Information Sciences, General","n":5969,"g":7.3,"o":15.3},{"c":"11.1003","p":"Computer and Information Systems Security/Auditing/Informati","n":6571,"g":7.3,"o":15.3},{"c":"51.0907","p":"Medical Radiologic Technology/Science - Radiation Therapist","n":375,"g":7.3,"o":10.2},{"c":"46.0303","p":"Lineworker","n":199,"g":7.2,"o":29.9},{"c":"14.0201","p":"Aerospace, Aeronautical, and Astronautical/Space Engineering","n":2489,"g":7.2,"o":7.5},{"c":"14.4701","p":"Electrical and Computer Engineering","n":512,"g":7.2,"o":8.6},{"c":"26.0599","p":"Microbiological Sciences and Immunology, Other","n":150,"g":7.2,"o":5.1},{"c":"14.3501","p":"Industrial Engineering","n":816,"g":7.1,"o":14.7},{"c":"51.1503","p":"Clinical/Medical Social Work","n":489,"g":7.1,"o":10.2},{"c":"52.0305","p":"Accounting and Business/Management","n":317,"g":7.0,"o":43.6},{"c":"19.0905","p":"Apparel and Textile Marketing Management","n":356,"g":7.0,"o":58.0},{"c":"52.1910","p":"Hospitality and Recreation Marketing Operations","n":2,"g":7.0,"o":58.0},{"c":"14.1101","p":"Engineering Mechanics","n":4,"g":7.0,"o":11.3},{"c":"14.0501","p":"Bioengineering and Biomedical Engineering","n":2607,"g":7.0,"o":6.7},{"c":"14.0999","p":"Computer Engineering, Other","n":59,"g":7.0,"o":9.5},{"c":"51.3301","p":"Acupuncture and Oriental Medicine","n":1013,"g":7.0,"o":1.4},{"c":"12.0503","p":"Culinary Arts/Chef Training","n":3061,"g":6.9,"o":84.6},{"c":"42.2801","p":"Clinical Psychology","n":2510,"g":6.9,"o":36.2},{"c":"12.0406","p":"Make-Up Artist/Specialist","n":81,"g":6.9,"o":37.0},{"c":"14.2001","p":"Metallurgical Engineering","n":113,"g":6.9,"o":6.7},{"c":"26.1501","p":"Neuroscience","n":1552,"g":6.9,"o":6.9},{"c":"52.0206","p":"Non-Profit/Public/Organizational Management","n":455,"g":6.8,"o":56.7},{"c":"42.2804","p":"Industrial and Organizational Psychology","n":542,"g":6.8,"o":42.5},{"c":"11.0902","p":"Cloud Computing","n":457,"g":6.8,"o":18.3},{"c":"46.0599","p":"Plumbing and Related Water Supply Services, Other","n":2,"g":6.8,"o":42.0},{"c":"15.0501","p":"Heating, Ventilation, Air Conditioning and Refrigeration Eng","n":1188,"g":6.8,"o":23.0},{"c":"49.0102","p":"Airline/Commercial/Professional Pilot and Flight Crew","n":927,"g":6.8,"o":8.2},{"c":"26.0502","p":"Microbiology, General","n":984,"g":6.8,"o":5.6},{"c":"01.0201","p":"Agricultural Mechanization, General","n":48,"g":6.8,"o":2.2},{"c":"52.0303","p":"Auditing","n":47,"g":6.7,"o":42.5},{"c":"44.0000","p":"Human Services, General","n":3362,"g":6.7,"o":26.3},{"c":"43.0403","p":"Cyber/Computer Forensics and Counterterrorism","n":337,"g":6.7,"o":10.6},{"c":"14.1099","p":"Electrical, Electronics, and Communications Engineering, Oth","n":349,"g":6.7,"o":8.8},{"c":"14.0301","p":"Agricultural Engineering","n":97,"g":6.7,"o":6.3},{"c":"26.1201","p":"Biotechnology","n":507,"g":6.7,"o":6.1},{"c":"26.0301","p":"Botany/Plant Biology","n":179,"g":6.7,"o":4.9},{"c":"26.0299","p":"Biochemistry, Biophysics and Molecular Biology, Other","n":103,"g":6.7,"o":6.1},{"c":"26.0305","p":"Plant Pathology/Phytopathology","n":27,"g":6.7,"o":4.9},{"c":"26.0399","p":"Botany/Plant Biology, Other","n":12,"g":6.7,"o":4.9},{"c":"15.0401","p":"Biomedical Technology/Technician","n":712,"g":6.7,"o":5.0},{"c":"42.2803","p":"Counseling Psychology","n":2872,"g":6.6,"o":28.2},{"c":"52.1499","p":"Marketing, Other","n":248,"g":6.6,"o":41.2},{"c":"14.0801","p":"Civil Engineering, General","n":5268,"g":6.6,"o":13.8},{"c":"14.0803","p":"Structural Engineering","n":219,"g":6.6,"o":13.8},{"c":"14.0899","p":"Civil Engineering, Other","n":88,"g":6.6,"o":13.8},{"c":"14.0804","p":"Transportation and Highway Engineering","n":70,"g":6.6,"o":13.8},{"c":"26.0701","p":"Zoology/Animal Biology","n":468,"g":6.6,"o":6.2},{"c":"26.9999","p":"Biological and Biomedical Sciences, Other","n":955,"g":6.6,"o":4.6},{"c":"52.1404","p":"Digital Marketing","n":159,"g":6.5,"o":33.0},{"c":"46.0503","p":"Plumbing Technology/Plumber","n":406,"g":6.5,"o":37.3},{"c":"19.0710","p":"Developmental Services Worker","n":4,"g":6.5,"o":30.2},{"c":"14.1201","p":"Engineering Physics/Applied Physics","n":225,"g":6.5,"o":7.6},{"c":"40.1001","p":"Materials Science","n":241,"g":6.5,"o":7.6},{"c":"26.1304","p":"Aquatic Biology/Limnology","n":48,"g":6.5,"o":6.1},{"c":"12.0500","p":"Cooking and Related Culinary Arts, General","n":1753,"g":6.4,"o":96.2},{"c":"52.0213","p":"Organizational Leadership","n":5662,"g":6.4,"o":37.9},{"c":"52.0808","p":"Public Finance","n":1,"g":6.4,"o":21.1},{"c":"26.0101","p":"Biology/Biological Sciences, General","n":21811,"g":6.4,"o":11.1},{"c":"44.0701","p":"Social Work","n":11462,"g":6.4,"o":12.0},{"c":"14.3201","p":"Polymer/Plastics Engineering","n":21,"g":6.4,"o":5.3},{"c":"43.0406","p":"Forensic Science and Technology","n":713,"g":6.4,"o":5.0},{"c":"40.0202","p":"Astrophysics","n":180,"g":6.4,"o":2.8},{"c":"26.0799","p":"Zoology/Animal Biology, Other","n":2,"g":6.4,"o":5.1},{"c":"52.1006","p":"Executive/Career Coaching","n":5,"g":6.3,"o":28.8},{"c":"51.1506","p":"Clinical Pastoral Counseling/Patient Counseling","n":4,"g":6.3,"o":10.8},{"c":"52.0304","p":"Accounting and Finance","n":23,"g":6.2,"o":36.8},{"c":"42.2703","p":"Developmental and Child Psychology","n":219,"g":6.2,"o":35.6},{"c":"43.0203","p":"Fire Science/Fire-fighting","n":2599,"g":6.2,"o":8.8},{"c":"14.1401","p":"Environmental/Environmental Health Engineering","n":738,"g":6.2,"o":5.6},{"c":"14.4501","p":"Biological/Biosystems Engineering","n":144,"g":6.2,"o":7.2},{"c":"26.1302","p":"Marine Biology and Biological Oceanography","n":579,"g":6.2,"o":5.8},{"c":"47.0303","p":"Industrial Mechanics and Maintenance Technology/Technician","n":1128,"g":6.1,"o":8.4},{"c":"11.0501","p":"Computer Systems Analysis/Analyst","n":234,"g":6.1,"o":11.5},{"c":"49.0101","p":"Aeronautics/Aviation/Aerospace Science and Technology, Gener","n":715,"g":6.1,"o":18.3},{"c":"49.0104","p":"Aviation/Airway Management and Operations","n":168,"g":6.1,"o":18.3},{"c":"52.0209","p":"Transportation/Mobility Management","n":18,"g":6.1,"o":18.3},{"c":"40.0201","p":"Astronomy","n":262,"g":6.1,"o":3.4},{"c":"40.0203","p":"Planetary Astronomy and Science","n":50,"g":6.1,"o":3.4},{"c":"12.0501","p":"Baking and Pastry Arts/Baker/Pastry Chef","n":2009,"g":6.0,"o":30.9},{"c":"30.1901","p":"Nutrition Sciences","n":1856,"g":6.0,"o":6.0},{"c":"51.0603","p":"Dental Laboratory Technology/Technician","n":45,"g":6.0,"o":14.2},{"c":"14.0701","p":"Chemical Engineering","n":2310,"g":6.0,"o":6.6},{"c":"14.3801","p":"Surveying Engineering","n":1,"g":6.0,"o":6.3},{"c":"26.0702","p":"Entomology","n":63,"g":6.0,"o":4.9},{"c":"26.1303","p":"Evolutionary Biology","n":22,"g":6.0,"o":4.9},{"c":"26.0707","p":"Animal Physiology","n":1,"g":6.0,"o":4.9},{"c":"11.0105","p":"Human-Centered Technology Design","n":50,"g":6.0,"o":8.3},{"c":"03.0207","p":"Environmental/Natural Resource Recreation and Tourism","n":113,"g":6.0,"o":5.1},{"c":"26.1306","p":"Population Biology","n":12,"g":6.0,"o":4.5},{"c":"12.0412","p":"Salon/Beauty Salon Management/Manager","n":39,"g":5.9,"o":23.6},{"c":"46.0502","p":"Pipefitting/Pipefitter and Sprinkler Fitter","n":32,"g":5.9,"o":54.5},{"c":"44.0799","p":"Social Work, Other","n":76,"g":5.9,"o":14.8},{"c":"14.0805","p":"Water Resources Engineering","n":17,"g":5.9,"o":10.5},{"c":"52.0202","p":"Purchasing, Procurement/Acquisitions and Contracts Managemen","n":596,"g":5.9,"o":10.5},{"c":"14.1901","p":"Mechanical Engineering","n":10489,"g":5.9,"o":11.6},{"c":"14.0702","p":"Chemical and Biomolecular Engineering","n":8,"g":5.9,"o":6.0},{"c":"51.0812","p":"Respiratory Therapy Technician/Assistant","n":248,"g":5.9,"o":12.4},{"c":"40.0899","p":"Physics, Other","n":205,"g":5.9,"o":3.9},{"c":"40.0807","p":"Optics/Optical Sciences","n":164,"g":5.9,"o":3.9},{"c":"40.0810","p":"Theoretical and Mathematical Physics","n":3,"g":5.9,"o":3.9},{"c":"52.0211","p":"Project Management","n":1787,"g":5.8,"o":61.7},{"c":"13.0699","p":"Educational Assessment, Evaluation, and Research, Other","n":62,"g":5.8,"o":26.0},{"c":"13.0604","p":"Educational Assessment, Testing, and Measurement","n":19,"g":5.8,"o":26.0},{"c":"13.0603","p":"Educational Statistics and Research Methods","n":25,"g":5.8,"o":26.0},{"c":"12.0510","p":"Wine Steward/Sommelier","n":2,"g":5.8,"o":38.8},{"c":"44.0702","p":"Youth Services/Administration","n":54,"g":5.8,"o":26.2},{"c":"52.0907","p":"Meeting and Event Planning","n":84,"g":5.8,"o":16.8},{"c":"26.1399","p":"Ecology, Evolution, Systematics and Population Biology, Othe","n":306,"g":5.8,"o":3.6},{"c":"52.0201","p":"Business Administration and Management, General","n":100865,"g":5.7,"o":44.6},{"c":"12.0504","p":"Restaurant, Culinary, and Catering Management/Manager","n":332,"g":5.7,"o":60.1},{"c":"42.0101","p":"Psychology, General","n":42203,"g":5.7,"o":19.5},{"c":"42.2814","p":"Applied Behavior Analysis","n":1573,"g":5.7,"o":28.1},{"c":"42.2810","p":"Health/Medical Psychology","n":135,"g":5.7,"o":28.1},{"c":"42.2807","p":"Clinical Child Psychology","n":71,"g":5.7,"o":28.1},{"c":"46.0302","p":"Electrician","n":6313,"g":5.7,"o":37.2},{"c":"40.0501","p":"Chemistry, General","n":4429,"g":5.7,"o":13.4},{"c":"52.1201","p":"Management Information Systems, General","n":1994,"g":5.7,"o":16.2},{"c":"14.0101","p":"Engineering, General","n":1335,"g":5.7,"o":9.2},{"c":"14.4201","p":"Mechatronics, Robotics, and Automation Engineering","n":316,"g":5.7,"o":9.2},{"c":"14.1301","p":"Engineering Science","n":110,"g":5.7,"o":9.2},{"c":"14.2101","p":"Mining and Mineral Engineering","n":118,"g":5.7,"o":6.4},{"c":"14.3401","p":"Forest Engineering","n":57,"g":5.7,"o":9.2},{"c":"14.4801","p":"Energy Systems Engineering, General","n":56,"g":5.7,"o":9.2},{"c":"15.1502","p":"Engineering Design","n":19,"g":5.7,"o":9.2},{"c":"14.2401","p":"Ocean Engineering","n":5,"g":5.7,"o":9.2},{"c":"26.0308","p":"Plant Molecular Biology","n":3,"g":5.7,"o":2.8},{"c":"52.0703","p":"Small Business Administration/Management","n":1247,"g":5.6,"o":51.5},{"c":"50.1001","p":"Arts, Entertainment, and Media Management, General","n":277,"g":5.6,"o":37.1},{"c":"52.0903","p":"Tourism and Travel Services Management","n":205,"g":5.6,"o":51.5},{"c":"50.1002","p":"Fine and Studio Arts Management","n":60,"g":5.6,"o":37.1},{"c":"50.1099","p":"Arts, Entertainment, and Media Management, Other","n":1,"g":5.6,"o":37.1},{"c":"15.1501","p":"Engineering/Industrial Management","n":911,"g":5.6,"o":15.2},{"c":"14.9999","p":"Engineering, Other","n":667,"g":5.6,"o":7.2},{"c":"26.1310","p":"Ecology and Evolutionary Biology","n":375,"g":5.6,"o":4.2},{"c":"40.0599","p":"Chemistry, Other","n":249,"g":5.6,"o":5.6},{"c":"40.0507","p":"Polymer Chemistry","n":18,"g":5.6,"o":5.6},{"c":"40.1101","p":"Physics and Astronomy","n":15,"g":5.6,"o":2.5},{"c":"51.2312","p":"Assistive/Augmentative Technology and Rehabilitation Enginee","n":18,"g":5.6,"o":4.8},{"c":"09.0909","p":"Communication Management and Strategic Communications","n":171,"g":5.6,"o":4.9},{"c":"52.0215","p":"Risk Management","n":10,"g":5.5,"o":72.7},{"c":"51.0711","p":"Medical/Health Management and Clinical Assistant/Specialist","n":128,"g":5.5,"o":60.8},{"c":"12.0407","p":"Hair Styling/Stylist and Hair Design","n":468,"g":5.5,"o":40.2},{"c":"12.0413","p":"Cosmetology, Barber/Styling, and Nail Instructor","n":278,"g":5.5,"o":40.2},{"c":"52.0901","p":"Hospitality Administration/Management, General","n":2111,"g":5.5,"o":12.8},{"c":"52.0807","p":"Investments and Securities","n":34,"g":5.5,"o":18.1},{"c":"09.0905","p":"Health Communication","n":78,"g":5.5,"o":9.8},{"c":"26.0709","p":"Wildlife Biology","n":214,"g":5.5,"o":5.4},{"c":"26.0708","p":"Animal Behavior and Ethology","n":10,"g":5.5,"o":5.4},{"c":"26.1301","p":"Ecology","n":315,"g":5.5,"o":3.2},{"c":"01.1002","p":"Food Technology and Processing","n":40,"g":5.5,"o":2.0},{"c":"51.3303","p":"Naturopathic Medicine/Naturopathy","n":224,"g":5.5,"o":1.9},{"c":"51.3306","p":"Holistic/Integrative Health","n":312,"g":5.5,"o":1.9},{"c":"51.3300","p":"Alternative and Complementary Medicine and Medical Systems, ","n":245,"g":5.5,"o":1.9},{"c":"51.3305","p":"Ayurvedic Medicine/Ayurveda","n":72,"g":5.5,"o":1.9},{"c":"51.3399","p":"Alternative and Complementary Medicine and Medical Systems, ","n":35,"g":5.5,"o":1.9},{"c":"51.3401","p":"Direct Entry Midwifery","n":40,"g":5.5,"o":1.9},{"c":"31.0504","p":"Sport and Fitness Administration/Management","n":1203,"g":5.4,"o":27.6},{"c":"51.1512","p":"Hospice and Palliative Care","n":2,"g":5.4,"o":11.3},{"c":"14.4301","p":"Biochemical Engineering","n":91,"g":5.4,"o":7.2},{"c":"14.4401","p":"Engineering Chemistry","n":26,"g":5.4,"o":7.2},{"c":"40.0509","p":"Environmental Chemistry","n":5,"g":5.4,"o":5.4},{"c":"01.0000","p":"Agriculture, General","n":447,"g":5.4,"o":1.2},{"c":"52.0101","p":"Business/Commerce, General","n":9256,"g":5.3,"o":49.7},{"c":"31.0501","p":"Sports, Kinesiology, and Physical Education/Fitness, General","n":6800,"g":5.3,"o":26.9},{"c":"14.3601","p":"Manufacturing Engineering","n":207,"g":5.3,"o":13.7},{"c":"51.0814","p":"Radiologist Assistant","n":2,"g":5.3,"o":13.2},{"c":"15.0616","p":"Semiconductor Manufacturing Technology/Technician","n":8,"g":5.3,"o":5.8},{"c":"51.3702","p":"Herbalism/Herbalist","n":17,"g":5.3,"o":2.0},{"c":"31.0301","p":"Parks, Recreation, and Leisure Facilities Management, Genera","n":250,"g":5.2,"o":101.4},{"c":"52.0909","p":"Hotel, Motel, and Restaurant Management","n":15,"g":5.2,"o":17.3},{"c":"12.0509","p":"Culinary Science/Culinology","n":1,"g":5.2,"o":16.1},{"c":"14.3901","p":"Geological/Geophysical Engineering","n":119,"g":5.2,"o":7.0},{"c":"14.1004","p":"Telecommunications Engineering","n":49,"g":5.2,"o":8.1},{"c":"40.0699","p":"Geological and Earth Sciences/Geosciences, Other","n":209,"g":5.2,"o":3.9},{"c":"40.0603","p":"Geophysics and Seismology","n":104,"g":5.2,"o":3.9},{"c":"40.0299","p":"Astronomy and Astrophysics, Other","n":23,"g":5.2,"o":2.8},{"c":"40.0604","p":"Paleontology","n":1,"g":5.2,"o":3.9},{"c":"04.0901","p":"Architectural Technology/Technician","n":598,"g":5.2,"o":9.1},{"c":"15.1303","p":"Architectural Drafting and Architectural CAD/CADD","n":445,"g":5.2,"o":9.1},{"c":"15.1304","p":"Civil Drafting and Civil Engineering CAD/CADD","n":36,"g":5.2,"o":9.1},{"c":"51.3101","p":"Dietetics/Dietitian","n":346,"g":5.2,"o":5.0},{"c":"26.1305","p":"Environmental Biology","n":142,"g":5.2,"o":3.1},{"c":"47.0609","p":"Avionics Maintenance Technology/Technician","n":143,"g":5.2,"o":2.0},{"c":"52.1003","p":"Organizational Behavior Studies","n":559,"g":5.1,"o":20.8},{"c":"46.0412","p":"Building/Construction Site Management/Manager","n":793,"g":5.1,"o":27.2},{"c":"11.0301","p":"Data Processing and Data Processing Technology/Technician","n":361,"g":5.1,"o":27.0},{"c":"15.1503","p":"Packaging Science","n":14,"g":5.1,"o":9.9},{"c":"14.0802","p":"Geotechnical and Geoenvironmental Engineering","n":1,"g":5.1,"o":7.7},{"c":"14.2501","p":"Petroleum Engineering","n":160,"g":5.1,"o":6.6},{"c":"30.2501","p":"Cognitive Science, General","n":1681,"g":5.1,"o":10.8},{"c":"30.1501","p":"Science, Technology and Society","n":124,"g":5.1,"o":10.8},{"c":"51.3302","p":"Traditional Chinese Medicine and Chinese Herbology","n":57,"g":5.1,"o":2.2},{"c":"12.0502","p":"Bartending/Bartender","n":3,"g":5.0,"o":121.2},{"c":"52.1907","p":"Vehicle and Vehicle Parts and Accessories Marketing Operatio","n":1,"g":5.0,"o":56.0},{"c":"46.0000","p":"Construction Trades, General","n":1218,"g":5.0,"o":67.0},{"c":"47.0614","p":"Alternative Fuel Vehicle Technology/Technician","n":78,"g":5.0,"o":66.2},{"c":"13.0501","p":"Educational/Instructional Technology","n":2928,"g":5.0,"o":27.2},{"c":"15.0000","p":"Engineering Technologies/Technicians, General","n":778,"g":5.0,"o":4.2},{"c":"51.0811","p":"Pathology/Pathologist Assistant","n":19,"g":5.0,"o":7.1},{"c":"19.0504","p":"Human Nutrition","n":184,"g":5.0,"o":3.0},{"c":"19.0599","p":"Foods, Nutrition, and Related Services, Other","n":62,"g":5.0,"o":3.0},{"c":"15.0507","p":"Environmental/Environmental Engineering Technology/Technicia","n":9,"g":5.0,"o":3.2},{"c":"26.1307","p":"Conservation Biology","n":29,"g":5.0,"o":2.9},{"c":"01.1201","p":"Soil Science and Agronomy, General","n":64,"g":5.0,"o":1.7},{"c":"31.0302","p":"Golf Course Operation and Grounds Management","n":42,"g":4.9,"o":59.5},{"c":"14.0401","p":"Architectural Engineering","n":130,"g":4.9,"o":7.1},{"c":"11.1004","p":"Web/Multimedia Management and Webmaster","n":213,"g":4.9,"o":6.8},{"c":"52.0906","p":"Resort Management","n":32,"g":4.9,"o":5.3},{"c":"47.0616","p":"Marine Maintenance/Fitter and Ship Repair Technology/Technic","n":25,"g":4.9,"o":2.6},{"c":"49.0399","p":"Marine Transportation, Other","n":15,"g":4.9,"o":0.3},{"c":"52.0701","p":"Entrepreneurship/Entrepreneurial Studies","n":1182,"g":4.8,"o":103.2},{"c":"19.0505","p":"Foodservice Systems Administration/Management","n":99,"g":4.8,"o":55.8},{"c":"52.0999","p":"Hospitality Administration/Management, Other","n":75,"g":4.8,"o":48.4},{"c":"51.0714","p":"Medical Insurance Specialist/Medical Biller","n":1364,"g":4.8,"o":51.6},{"c":"51.0710","p":"Medical Office Assistant/Specialist","n":1463,"g":4.8,"o":89.2},{"c":"51.0716","p":"Medical Administrative/Executive Assistant and Medical Secre","n":1056,"g":4.8,"o":89.2},{"c":"31.0601","p":"Outdoor Education","n":73,"g":4.8,"o":38.8},{"c":"52.0905","p":"Restaurant/Food Services Management","n":133,"g":4.8,"o":22.1},{"c":"44.0201","p":"Community Organization and Advocacy","n":911,"g":4.8,"o":14.3},{"c":"51.0799","p":"Health and Medical Administrative Services, Other","n":151,"g":4.8,"o":14.1},{"c":"51.0816","p":"Speech-Language Pathology Assistant","n":141,"g":4.8,"o":14.1},{"c":"51.0899","p":"Allied Health and Medical Assisting Services, Other","n":111,"g":4.8,"o":14.1},{"c":"51.0703","p":"Health Unit Coordinator/Ward Clerk","n":51,"g":4.8,"o":14.1},{"c":"40.0508","p":"Chemical Physics","n":11,"g":4.8,"o":4.5},{"c":"49.0105","p":"Air Traffic Controller","n":63,"g":4.8,"o":1.8},{"c":"01.1299","p":"Soil Sciences, Other","n":52,"g":4.8,"o":1.1},{"c":"01.1199","p":"Plant Sciences, Other","n":35,"g":4.8,"o":1.1},{"c":"01.1104","p":"Agricultural and Horticultural Plant Breeding","n":3,"g":4.8,"o":1.1},{"c":"49.0304","p":"Diver, Professional and Instructor","n":363,"g":4.8,"o":0.4},{"c":"22.0202","p":"Programs for Foreign Lawyers","n":785,"g":4.7,"o":28.7},{"c":"44.0403","p":"Transportation and Infrastructure Planning/Studies","n":12,"g":4.7,"o":7.5},{"c":"15.0303","p":"Electrical, Electronic, and Communications Engineering Techn","n":507,"g":4.7,"o":2.5},{"c":"52.1304","p":"Actuarial Science","n":183,"g":4.7,"o":5.2},{"c":"43.0402","p":"Criminalistics and Criminal Science","n":40,"g":4.6,"o":14.9},{"c":"14.2301","p":"Nuclear Engineering","n":127,"g":4.6,"o":6.5},{"c":"30.1801","p":"Natural Sciences","n":993,"g":4.6,"o":5.9},{"c":"30.2701","p":"Human Biology","n":974,"g":4.6,"o":3.8},{"c":"01.1001","p":"Food Science","n":279,"g":4.6,"o":1.6},{"c":"01.1099","p":"Food Science and Technology, Other","n":47,"g":4.6,"o":1.6},{"c":"52.1101","p":"International Business/Trade/Commerce","n":1420,"g":4.5,"o":102.6},{"c":"52.1601","p":"Taxation","n":530,"g":4.5,"o":33.4},{"c":"45.0201","p":"Anthropology, General","n":3819,"g":4.5,"o":34.0},{"c":"45.0203","p":"Medical Anthropology","n":71,"g":4.5,"o":34.0},{"c":"45.0301","p":"Archeology","n":90,"g":4.5,"o":34.0},{"c":"45.0299","p":"Anthropology, Other","n":58,"g":4.5,"o":34.0},{"c":"52.0904","p":"Hotel/Motel Administration/Management","n":144,"g":4.5,"o":39.3},{"c":"52.1401","p":"Marketing/Marketing Management, General","n":6678,"g":4.5,"o":26.7},{"c":"46.0201","p":"Carpentry/Carpenter","n":731,"g":4.5,"o":64.9},{"c":"47.0600","p":"Vehicle Maintenance and Repair Technology/Technician, Genera","n":262,"g":4.5,"o":57.5},{"c":"47.0617","p":"High Performance and Custom Engine Technician/Mechanic","n":133,"g":4.5,"o":57.5},{"c":"52.1004","p":"Labor Studies","n":28,"g":4.5,"o":9.7},{"c":"47.0302","p":"Heavy Equipment Maintenance Technology/Technician","n":132,"g":4.5,"o":6.7},{"c":"30.3201","p":"Marine Sciences","n":180,"g":4.5,"o":5.4},{"c":"40.0602","p":"Geochemistry","n":9,"g":4.5,"o":3.4},{"c":"01.0701","p":"International Agriculture","n":12,"g":4.5,"o":0.9},{"c":"44.0401","p":"Public Administration","n":3459,"g":4.4,"o":73.8},{"c":"52.0704","p":"Social Entrepreneurship","n":9,"g":4.4,"o":135.0},{"c":"42.2706","p":"Behavioral Neuroscience","n":650,"g":4.4,"o":22.6},{"c":"40.0801","p":"Physics, General","n":3775,"g":4.4,"o":18.8},{"c":"12.0505","p":"Food Preparation/Professional Cooking/Kitchen Assistant","n":71,"g":4.4,"o":23.6},{"c":"14.1801","p":"Materials Engineering","n":954,"g":4.4,"o":9.4},{"c":"19.0604","p":"Facilities Planning and Management","n":12,"g":4.4,"o":12.9},{"c":"04.0902","p":"Architectural and Building Sciences/Technology","n":1894,"g":4.4,"o":8.2},{"c":"30.3301","p":"Sustainability Studies","n":829,"g":4.4,"o":5.4},{"c":"40.0401","p":"Atmospheric Sciences and Meteorology, General","n":206,"g":4.4,"o":5.5},{"c":"40.0499","p":"Atmospheric Sciences and Meteorology, Other","n":25,"g":4.4,"o":3.6},{"c":"40.0404","p":"Meteorology","n":16,"g":4.4,"o":3.6},{"c":"40.0402","p":"Atmospheric Chemistry and Climatology","n":11,"g":4.4,"o":3.6},{"c":"43.0405","p":"Financial Forensics and Fraud Investigation","n":9,"g":4.3,"o":26.4},{"c":"47.0613","p":"Medium/Heavy Vehicle and Truck Technology/Technician","n":187,"g":4.3,"o":45.3},{"c":"30.1701","p":"Behavioral Sciences","n":957,"g":4.3,"o":6.4},{"c":"40.0607","p":"Oceanography, Chemical and Physical","n":148,"g":4.3,"o":3.0},{"c":"19.0501","p":"Foods, Nutrition, and Wellness Studies, General","n":623,"g":4.3,"o":3.4},{"c":"46.0401","p":"Building/Property Maintenance","n":79,"g":4.2,"o":65.2},{"c":"09.0702","p":"Digital Communication and Media/Multimedia","n":1670,"g":4.2,"o":28.4},{"c":"45.0604","p":"Development Economics and International Development","n":118,"g":4.2,"o":26.9},{"c":"03.0204","p":"Environmental/Natural Resource Economics","n":23,"g":4.2,"o":26.9},{"c":"25.0103","p":"Archives/Archival Administration","n":19,"g":4.2,"o":51.0},{"c":"52.1001","p":"Human Resources Management/Personnel Administration, General","n":4321,"g":4.2,"o":20.4},{"c":"03.0103","p":"Environmental Studies","n":3471,"g":4.2,"o":13.5},{"c":"04.0401","p":"Environmental Design/Architecture","n":282,"g":4.2,"o":6.0},{"c":"04.0601","p":"Landscape Architecture","n":288,"g":4.2,"o":5.8},{"c":"40.0601","p":"Geology/Earth Science, General","n":1713,"g":4.2,"o":2.6},{"c":"51.1801","p":"Opticianry/Ophthalmic Dispensing Optician","n":161,"g":4.2,"o":5.6},{"c":"47.0105","p":"Industrial Electronics Technology/Technician","n":579,"g":4.2,"o":4.0},{"c":"13.0601","p":"Educational Evaluation and Research","n":91,"g":4.1,"o":34.0},{"c":"30.3401","p":"Anthrozoology","n":8,"g":4.1,"o":23.5},{"c":"46.0415","p":"Building Construction Technology/Technician","n":815,"g":4.1,"o":36.5},{"c":"46.0408","p":"Painting/Painter and Wall Coverer","n":1,"g":4.1,"o":30.7},{"c":"42.2815","p":"Performance and Sport Psychology","n":122,"g":4.1,"o":14.5},{"c":"14.3301","p":"Construction Engineering","n":137,"g":4.1,"o":13.6},{"c":"04.0201","p":"Architecture","n":709,"g":4.1,"o":7.5},{"c":"51.2604","p":"Rehabilitation Aide","n":45,"g":4.1,"o":7.0},{"c":"40.9999","p":"Physical Sciences, Other","n":16,"g":4.1,"o":7.7},{"c":"52.0801","p":"Finance, General","n":5136,"g":4.0,"o":38.8},{"c":"45.1101","p":"Sociology, General","n":15269,"g":4.0,"o":26.7},{"c":"43.0302","p":"Crisis/Emergency/Disaster Management","n":502,"g":4.0,"o":37.5},{"c":"43.0301","p":"Homeland Security","n":487,"g":4.0,"o":37.5},{"c":"45.0699","p":"Economics, Other","n":79,"g":4.0,"o":34.3},{"c":"45.0605","p":"International Economics","n":57,"g":4.0,"o":34.3},{"c":"43.0303","p":"Critical Infrastructure Protection","n":57,"g":4.0,"o":37.5},{"c":"45.0204","p":"Cultural Anthropology","n":19,"g":4.0,"o":25.8},{"c":"54.0104","p":"History and Philosophy of Science and Technology","n":19,"g":4.0,"o":28.0},{"c":"45.1102","p":"Applied/Public Sociology","n":10,"g":4.0,"o":26.7},{"c":"52.0601","p":"Business/Managerial Economics","n":1343,"g":4.0,"o":20.3},{"c":"40.0101","p":"Physical Sciences, General","n":1388,"g":4.0,"o":36.4},{"c":"39.0799","p":"Pastoral Counseling and Specialized Ministries, Other","n":103,"g":4.0,"o":10.2},{"c":"51.1201","p":"Medicine","n":2568,"g":4.0,"o":1.3},{"c":"51.1202","p":"Osteopathic Medicine/Osteopathy","n":1540,"g":4.0,"o":1.3},{"c":"51.2605","p":"Physical Therapy Technician/Aide","n":29,"g":4.0,"o":6.4},{"c":"13.0403","p":"Adult and Continuing Education Administration","n":115,"g":4.0,"o":4.0},{"c":"03.0205","p":"Water, Wetlands, and Marine Resources Management","n":72,"g":4.0,"o":1.1},{"c":"03.0206","p":"Land Use Planning and Management/Development","n":32,"g":4.0,"o":1.1},{"c":"01.0605","p":"Landscaping and Groundskeeping","n":283,"g":3.9,"o":44.4},{"c":"01.0607","p":"Turf and Turfgrass Management","n":39,"g":3.9,"o":44.4},{"c":"45.1301","p":"Sociology and Anthropology","n":72,"g":3.9,"o":20.7},{"c":"52.0499","p":"Business Operations Support and Secretarial Services, Other","n":46,"g":3.9,"o":98.7},{"c":"43.0201","p":"Fire Prevention and Safety Technology/Technician","n":2183,"g":3.9,"o":11.7},{"c":"15.0806","p":"Marine Engineering Technology/Technician","n":31,"g":3.9,"o":4.0},{"c":"49.0309","p":"Marine Science/Merchant Marine Officer","n":73,"g":3.9,"o":1.7},{"c":"03.0601","p":"Wildlife, Fish and Wildlands Science and Management","n":706,"g":3.9,"o":1.2},{"c":"52.1402","p":"Marketing Research","n":32,"g":3.8,"o":31.1},{"c":"46.0404","p":"Drywall Installation/Drywaller","n":10,"g":3.8,"o":36.8},{"c":"30.2801","p":"Dispute Resolution","n":272,"g":3.8,"o":3.6},{"c":"15.0508","p":"Hazardous Materials Management and Waste Technology/Technici","n":111,"g":3.8,"o":3.6},{"c":"42.2799","p":"Research and Experimental Psychology, Other","n":4987,"g":3.7,"o":36.0},{"c":"42.9999","p":"Psychology, Other","n":2054,"g":3.7,"o":36.0},{"c":"42.2812","p":"Forensic Psychology","n":802,"g":3.7,"o":36.0},{"c":"42.2704","p":"Experimental Psychology","n":689,"g":3.7,"o":36.0},{"c":"42.2813","p":"Applied Psychology","n":960,"g":3.7,"o":36.0},{"c":"45.0702","p":"Geographic Information Science and Cartography","n":1413,"g":3.7,"o":21.8},{"c":"42.2899","p":"Clinical, Counseling and Applied Psychology, Other","n":190,"g":3.7,"o":36.0},{"c":"42.2802","p":"Community Psychology","n":116,"g":3.7,"o":36.0},{"c":"42.2701","p":"Cognitive Psychology and Psycholinguistics","n":74,"g":3.7,"o":36.0},{"c":"42.2707","p":"Social Psychology","n":67,"g":3.7,"o":36.0},{"c":"42.2808","p":"Environmental Psychology","n":8,"g":3.7,"o":36.0},{"c":"42.2705","p":"Personality Psychology","n":6,"g":3.7,"o":36.0},{"c":"42.2702","p":"Comparative Psychology","n":6,"g":3.7,"o":36.0},{"c":"50.1004","p":"Theatre/Theatre Arts Management","n":8,"g":3.7,"o":40.3},{"c":"22.0201","p":"Advanced Legal Research/Studies, General","n":1004,"g":3.7,"o":15.2},{"c":"22.0203","p":"American/U.S. Law/Legal Studies/Jurisprudence","n":175,"g":3.7,"o":15.2},{"c":"22.0299","p":"Legal Research and Advanced Professional Studies, Other","n":188,"g":3.7,"o":15.2},{"c":"22.0211","p":"Tax Law/Taxation","n":116,"g":3.7,"o":15.2},{"c":"22.0215","p":"Arts and Entertainment Law","n":87,"g":3.7,"o":15.2},{"c":"22.0210","p":"International Business, Trade, and Tax Law","n":72,"g":3.7,"o":15.2},{"c":"22.0220","p":"Human Resources Law","n":39,"g":3.7,"o":15.2},{"c":"22.0207","p":"Energy, Environment, and Natural Resources Law","n":61,"g":3.7,"o":15.2},{"c":"22.0205","p":"Banking, Corporate, Finance, and Securities Law","n":56,"g":3.7,"o":15.2},{"c":"22.0208","p":"Health Law","n":25,"g":3.7,"o":15.2},{"c":"22.0206","p":"Comparative Law","n":18,"g":3.7,"o":15.2},{"c":"22.0224","p":"Tribal/Indigenous Law","n":18,"g":3.7,"o":15.2},{"c":"22.0209","p":"International Law and Legal Studies","n":17,"g":3.7,"o":15.2},{"c":"22.0212","p":"Intellectual Property Law","n":2,"g":3.7,"o":15.2},{"c":"43.0299","p":"Fire Protection, Other","n":61,"g":3.7,"o":16.7},{"c":"30.4401","p":"Geography and Environmental Studies","n":195,"g":3.7,"o":3.4},{"c":"15.0101","p":"Architectural Engineering Technologies/Technicians","n":187,"g":3.7,"o":6.9},{"c":"14.0103","p":"Applied Engineering","n":68,"g":3.7,"o":8.8},{"c":"15.1601","p":"Nanotechnology","n":37,"g":3.7,"o":8.8},{"c":"49.0205","p":"Truck and Bus Driver/Commercial Vehicle Operator and Instruc","n":2705,"g":3.6,"o":73.8},{"c":"52.0301","p":"Accounting","n":10349,"g":3.6,"o":19.0},{"c":"52.1905","p":"Tourism and Travel Services Marketing Operations","n":37,"g":3.6,"o":44.0},{"c":"47.0605","p":"Diesel Mechanics Technology/Technician","n":2492,"g":3.6,"o":24.4},{"c":"04.0501","p":"Interior Architecture","n":209,"g":3.6,"o":7.8},{"c":"15.1202","p":"Computer/Computer Systems Technology/Technician","n":226,"g":3.6,"o":8.1},{"c":"15.1201","p":"Computer Engineering Technology/Technician","n":29,"g":3.6,"o":8.1},{"c":"29.0203","p":"Signal/Geospatial Intelligence","n":18,"g":3.6,"o":6.4},{"c":"04.0801","p":"Architectural History and Criticism, General","n":29,"g":3.6,"o":3.6},{"c":"15.0201","p":"Civil Engineering Technologies/Technicians","n":94,"g":3.6,"o":3.5},{"c":"47.0606","p":"Small Engine Mechanics and Repair Technology/Technician","n":43,"g":3.6,"o":3.2},{"c":"45.1201","p":"Urban Studies/Affairs","n":369,"g":3.5,"o":26.4},{"c":"30.0601","p":"Systems Science and Theory","n":82,"g":3.5,"o":56.7},{"c":"30.1202","p":"Cultural Resource Management and Policy Analysis","n":23,"g":3.5,"o":25.8},{"c":"11.0201","p":"Computer Programming/Programmer, General","n":3642,"g":3.5,"o":19.5},{"c":"19.0708","p":"Child Care and Support Services Management","n":557,"g":3.5,"o":33.5},{"c":"43.0120","p":"Protective Services Operations","n":3,"g":3.5,"o":13.5},{"c":"03.0104","p":"Environmental Science","n":2700,"g":3.5,"o":9.9},{"c":"52.1002","p":"Labor and Industrial Relations","n":20,"g":3.5,"o":10.9},{"c":"47.0101","p":"Electrical/Electronics Equipment Installation and Repair Tec","n":767,"g":3.5,"o":9.8},{"c":"51.3201","p":"Bioethics/Medical Ethics","n":69,"g":3.5,"o":5.7},{"c":"30.1401","p":"Museology/Museum Studies","n":98,"g":3.5,"o":4.2},{"c":"27.0199","p":"Mathematics, Other","n":295,"g":3.5,"o":4.4},{"c":"50.0703","p":"Art History, Criticism and Conservation","n":626,"g":3.5,"o":3.1},{"c":"01.0507","p":"Equestrian/Equine Studies","n":183,"g":3.5,"o":3.6},{"c":"01.0505","p":"Animal Training","n":35,"g":3.5,"o":3.6},{"c":"12.0302","p":"Funeral Direction/Service","n":21,"g":3.5,"o":2.8},{"c":"52.0908","p":"Casino Management","n":1,"g":3.5,"o":1.6},{"c":"52.0212","p":"Retail Management","n":599,"g":3.4,"o":102.0},{"c":"45.0401","p":"Criminology","n":2272,"g":3.4,"o":23.4},{"c":"25.0101","p":"Library and Information Science","n":1070,"g":3.4,"o":37.9},{"c":"30.4101","p":"Environmental Geosciences","n":10,"g":3.4,"o":12.2},{"c":"39.0701","p":"Pastoral Studies/Counseling","n":255,"g":3.4,"o":10.3},{"c":"04.0301","p":"City/Urban, Community, and Regional Planning","n":924,"g":3.4,"o":5.0},{"c":"50.0599","p":"Dramatic/Theatre Arts and Stagecraft, Other","n":40,"g":3.4,"o":6.5},{"c":"41.9999","p":"Science Technologies/Technicians, Other","n":904,"g":3.4,"o":4.5},{"c":"01.0401","p":"Agricultural and Food Products Processing","n":6,"g":3.4,"o":3.4},{"c":"03.0201","p":"Environmental/Natural Resources Management and Policy, Gener","n":648,"g":3.4,"o":1.0},{"c":"03.0502","p":"Forest Sciences and Biology","n":84,"g":3.4,"o":1.0},{"c":"03.0506","p":"Forest Management/Forest Resources Management","n":112,"g":3.4,"o":1.0},{"c":"54.0105","p":"Public/Applied History","n":117,"g":3.3,"o":17.8},{"c":"46.0402","p":"Concrete Finishing/Concrete Finisher","n":1,"g":3.3,"o":40.3},{"c":"30.0101","p":"Biological and Physical Sciences","n":19095,"g":3.3,"o":28.4},{"c":"03.0208","p":"Environmental/Natural Resources Law Enforcement and Protecti","n":13,"g":3.3,"o":18.3},{"c":"47.0000","p":"Mechanics and Repairers, General","n":67,"g":3.3,"o":33.6},{"c":"13.1327","p":"Health Occupations Teacher Education","n":1,"g":3.3,"o":15.8},{"c":"12.0402","p":"Barbering/Barber","n":3000,"g":3.3,"o":6.9},{"c":"15.0404","p":"Instrumentation Technology/Technician","n":181,"g":3.3,"o":1.3},{"c":"01.0103","p":"Agricultural Economics","n":34,"g":3.3,"o":1.0},{"c":"43.0103","p":"Criminal Justice/Law Enforcement Administration","n":9673,"g":3.2,"o":37.5},{"c":"45.0602","p":"Applied Economics","n":41,"g":3.2,"o":31.7},{"c":"30.2502","p":"Contemplative Studies/Inquiry","n":1,"g":3.2,"o":19.8},{"c":"13.1102","p":"College Student Counseling and Personnel Services","n":144,"g":3.2,"o":22.1},{"c":"13.1199","p":"Student Counseling and Personnel Services, Other","n":35,"g":3.2,"o":22.1},{"c":"30.1201","p":"Historic Preservation and Conservation, General","n":24,"g":3.2,"o":7.0},{"c":"30.1299","p":"Historic Preservation and Conservation, Other","n":12,"g":3.2,"o":7.0},{"c":"42.2805","p":"School Psychology","n":1062,"g":3.1,"o":34.0},{"c":"43.0304","p":"Terrorism and Counterterrorism Operations","n":15,"g":3.1,"o":25.2},{"c":"15.1001","p":"Construction Engineering Technology/Technician","n":1172,"g":3.1,"o":24.5},{"c":"50.0601","p":"Film/Cinema/Media Studies","n":2489,"g":3.1,"o":10.1},{"c":"15.0613","p":"Manufacturing Engineering Technology/Technician","n":823,"g":3.1,"o":6.6},{"c":"15.0612","p":"Industrial Technology/Technician","n":781,"g":3.1,"o":6.6},{"c":"15.0699","p":"Industrial Production Technologies/Technicians, Other","n":48,"g":3.1,"o":6.6},{"c":"42.2817","p":"Transpersonal/Spiritual Psychology","n":27,"g":3.1,"o":3.6},{"c":"42.2806","p":"Educational Psychology","n":311,"g":3.0,"o":27.9},{"c":"30.5202","p":"Digital Humanities","n":18,"g":3.0,"o":20.3},{"c":"52.1904","p":"Apparel and Accessories Marketing Operations","n":11,"g":3.0,"o":90.9},{"c":"01.0308","p":"Agroecology and Sustainable Agriculture","n":136,"g":3.0,"o":13.7},{"c":"51.3901","p":"Licensed Practical/Vocational Nurse Training","n":8637,"g":3.0,"o":51.8},{"c":"52.0804","p":"Financial Planning and Services","n":134,"g":3.0,"o":15.5},{"c":"01.1003","p":"Brewing Science","n":40,"g":3.0,"o":8.1},{"c":"15.0801","p":"Aeronautical/Aerospace Engineering Technology/Technician","n":24,"g":3.0,"o":2.0},{"c":"45.1004","p":"Political Economy","n":87,"g":2.9,"o":18.3},{"c":"43.0404","p":"Cybersecurity Defense Strategy/Policy","n":78,"g":2.9,"o":28.6},{"c":"11.0204","p":"Computer Game Programming","n":174,"g":2.9,"o":36.8},{"c":"11.0202","p":"Computer Programming, Specific Applications","n":297,"g":2.9,"o":36.8},{"c":"11.0203","p":"Computer Programming, Vendor/Product Certification","n":23,"g":2.9,"o":36.8},{"c":"13.1314","p":"Physical Education Teaching and Coaching","n":451,"g":2.9,"o":35.5},{"c":"22.0101","p":"Law","n":6499,"g":2.9,"o":5.6},{"c":"13.1101","p":"Counselor Education/School Counseling and Guidance Services","n":2996,"g":2.9,"o":27.8},{"c":"15.1102","p":"Surveying Technology/Surveying","n":293,"g":2.9,"o":3.0},{"c":"30.2201","p":"Ancient Studies/Civilization","n":6,"g":2.9,"o":0.8},{"c":"51.3999","p":"Practical Nursing, Vocational Nursing and Nursing Assistants","n":1524,"g":2.8,"o":124.0},{"c":"45.0701","p":"Geography","n":1092,"g":2.8,"o":27.1},{"c":"43.0202","p":"Fire Services Administration","n":129,"g":2.8,"o":38.5},{"c":"15.1204","p":"Computer Software Technology/Technician","n":113,"g":2.8,"o":28.9},{"c":"12.0508","p":"Institutional Food Workers","n":41,"g":2.8,"o":62.9},{"c":"09.0900","p":"Public Relations, Advertising, and Applied Communication","n":922,"g":2.8,"o":7.9},{"c":"09.0902","p":"Public Relations/Image Management","n":688,"g":2.8,"o":7.9},{"c":"39.0702","p":"Youth Ministry","n":15,"g":2.8,"o":16.1},{"c":"52.0410","p":"Traffic, Customs, and Transportation Clerk/Technician","n":49,"g":2.8,"o":12.5},{"c":"50.0602","p":"Cinematography and Film/Video Production","n":2834,"g":2.8,"o":6.4},{"c":"30.3501","p":"Climate Science","n":17,"g":2.8,"o":2.7},{"c":"15.0607","p":"Plastics and Polymer Engineering Technology/Technician","n":88,"g":2.8,"o":5.4},{"c":"15.0617","p":"Composite Materials Technology/Technician","n":83,"g":2.8,"o":5.4},{"c":"29.0307","p":"Undersea Warfare","n":31,"g":2.8,"o":5.4},{"c":"15.0304","p":"Laser and Optical Technology/Technician","n":25,"g":2.8,"o":5.4},{"c":"29.0303","p":"Engineering Acoustics","n":11,"g":2.8,"o":5.4},{"c":"15.1299","p":"Computer Engineering Technologies/Technicians, Other","n":8,"g":2.8,"o":5.4},{"c":"03.0299","p":"Environmental/Natural Resources Management and Policy, Other","n":142,"g":2.8,"o":0.1},{"c":"03.9999","p":"Natural Resources and Conservation, Other","n":36,"g":2.8,"o":0.1},{"c":"45.0501","p":"Demography and Population Studies","n":35,"g":2.7,"o":26.2},{"c":"45.0102","p":"Research Methodology and Quantitative Methods","n":64,"g":2.7,"o":17.9},{"c":"50.0501","p":"Drama and Dramatics/Theatre Arts, General","n":2705,"g":2.7,"o":7.7},{"c":"50.0512","p":"Theatre and Dance","n":24,"g":2.7,"o":5.5},{"c":"50.0607","p":"Documentary Production","n":39,"g":2.7,"o":5.6},{"c":"50.0507","p":"Directing and Theatrical Production","n":12,"g":2.7,"o":7.7},{"c":"40.0605","p":"Hydrology and Water Resources Science","n":119,"g":2.7,"o":2.7},{"c":"50.0408","p":"Interior Design","n":1345,"g":2.7,"o":4.2},{"c":"51.3103","p":"Dietetic Technician","n":33,"g":2.7,"o":4.2},{"c":"05.0299","p":"Ethnic, Cultural Minority, Gender, and Group Studies, Other","n":528,"g":2.7,"o":1.0},{"c":"05.0203","p":"Hispanic-American, Puerto Rican, and Mexican-American/Chican","n":406,"g":2.7,"o":1.0},{"c":"05.0207","p":"Women&#39;s Studies","n":692,"g":2.7,"o":1.0},{"c":"05.0102","p":"American/United States Studies/Civilization","n":319,"g":2.7,"o":1.0},{"c":"05.0199","p":"Area Studies, Other","n":241,"g":2.7,"o":1.0},{"c":"05.0200","p":"Ethnic Studies","n":359,"g":2.7,"o":1.0},{"c":"05.0103","p":"Asian Studies/Civilization","n":176,"g":2.7,"o":1.0},{"c":"05.0201","p":"African-American/Black Studies","n":162,"g":2.7,"o":1.0},{"c":"05.0202","p":"American Indian/Native American Studies","n":303,"g":2.7,"o":1.0},{"c":"05.0104","p":"East Asian Studies","n":99,"g":2.7,"o":1.0},{"c":"05.0107","p":"Latin American Studies","n":118,"g":2.7,"o":1.0},{"c":"05.0206","p":"Asian-American Studies","n":67,"g":2.7,"o":1.0},{"c":"05.0108","p":"Near and Middle Eastern Studies","n":38,"g":2.7,"o":1.0},{"c":"05.0127","p":"Japanese Studies","n":23,"g":2.7,"o":1.0},{"c":"05.0210","p":"Disability Studies","n":22,"g":2.7,"o":1.0},{"c":"05.0106","p":"European Studies/Civilization","n":16,"g":2.7,"o":1.0},{"c":"05.0123","p":"Chinese Studies","n":20,"g":2.7,"o":1.0},{"c":"05.9999","p":"Area, Ethnic, Cultural, Gender, and Group Studies, Other","n":25,"g":2.7,"o":1.0},{"c":"05.0212","p":"Comparative Group Studies","n":14,"g":2.7,"o":1.0},{"c":"05.0110","p":"Russian Studies","n":19,"g":2.7,"o":1.0},{"c":"05.0109","p":"Pacific Area/Pacific Rim Studies","n":13,"g":2.7,"o":1.0},{"c":"05.0209","p":"Folklore Studies","n":22,"g":2.7,"o":1.0},{"c":"05.0105","p":"Russian, Central European, East European and Eurasian Studie","n":19,"g":2.7,"o":1.0},{"c":"05.0124","p":"French Studies","n":10,"g":2.7,"o":1.0},{"c":"05.0128","p":"Korean Studies","n":6,"g":2.7,"o":1.0},{"c":"05.0208","p":"Gay/Lesbian Studies","n":5,"g":2.7,"o":1.0},{"c":"05.0126","p":"Italian Studies","n":7,"g":2.7,"o":1.0},{"c":"38.0206","p":"Jewish/Judaic Studies","n":6,"g":2.7,"o":1.0},{"c":"05.0125","p":"German Studies","n":4,"g":2.7,"o":1.0},{"c":"05.0122","p":"Regional Studies (U.S., Canadian, Foreign)","n":4,"g":2.7,"o":1.0},{"c":"05.0130","p":"Spanish and Iberian Studies","n":3,"g":2.7,"o":1.0},{"c":"05.0111","p":"Scandinavian Studies","n":3,"g":2.7,"o":1.0},{"c":"05.0113","p":"Southeast Asian Studies","n":3,"g":2.7,"o":1.0},{"c":"38.0205","p":"Islamic Studies","n":7,"g":2.7,"o":1.0},{"c":"05.0112","p":"South Asian Studies","n":2,"g":2.7,"o":1.0},{"c":"05.0101","p":"African Studies","n":2,"g":2.7,"o":1.0},{"c":"51.3902","p":"Nursing Assistant/Aide and Patient Care Assistant/Aide","n":7650,"g":2.6,"o":196.2},{"c":"52.0204","p":"Office Management and Supervision","n":1033,"g":2.6,"o":74.7},{"c":"52.0207","p":"Customer Service Management","n":30,"g":2.6,"o":74.7},{"c":"54.0199","p":"History, Other","n":218,"g":2.6,"o":34.2},{"c":"54.0108","p":"Military History","n":10,"g":2.6,"o":34.2},{"c":"54.0103","p":"European History","n":1,"g":2.6,"o":34.2},{"c":"46.0101","p":"Mason/Masonry","n":85,"g":2.6,"o":18.7},{"c":"15.0614","p":"Welding Engineering Technology/Technician","n":35,"g":2.6,"o":22.8},{"c":"47.0402","p":"Gunsmithing/Gunsmith","n":1692,"g":2.6,"o":18.3},{"c":"39.0401","p":"Religious Education","n":401,"g":2.6,"o":7.4},{"c":"39.0201","p":"Bible/Biblical Studies","n":500,"g":2.6,"o":7.4},{"c":"39.0301","p":"Missions/Missionary Studies","n":340,"g":2.6,"o":7.4},{"c":"13.1334","p":"School Librarian/School Library Media Specialist","n":43,"g":2.6,"o":12.6},{"c":"12.9999","p":"Culinary, Entertainment, and Personal Services, Other","n":65,"g":2.6,"o":6.9},{"c":"15.1701","p":"Energy Systems Technology/Technician","n":301,"g":2.6,"o":4.1},{"c":"12.0301","p":"Funeral Service and Mortuary Science, General","n":171,"g":2.6,"o":2.1},{"c":"15.0499","p":"Electromechanical Technologies/Technicians, Other","n":297,"g":2.6,"o":1.4},{"c":"15.0407","p":"Mechatronics, Robotics, and Automation Engineering Technolog","n":87,"g":2.6,"o":1.4},{"c":"15.0405","p":"Robotics Technology/Technician","n":62,"g":2.6,"o":1.4},{"c":"52.1801","p":"Sales, Distribution, and Marketing Operations, General","n":676,"g":2.5,"o":53.7},{"c":"46.0403","p":"Building/Home/Construction Inspection/Inspector","n":222,"g":2.5,"o":40.9},{"c":"15.0702","p":"Quality Control Technology/Technician","n":84,"g":2.5,"o":66.7},{"c":"13.1316","p":"Science Teacher Education/General Science Teacher Education","n":448,"g":2.5,"o":11.7},{"c":"30.3801","p":"Earth Systems Science","n":16,"g":2.5,"o":12.6},{"c":"30.2901","p":"Maritime Studies","n":3,"g":2.5,"o":6.4},{"c":"15.0406","p":"Automation Engineer Technology/Technician","n":197,"g":2.5,"o":4.8},{"c":"50.0301","p":"Dance, General","n":770,"g":2.5,"o":3.4},{"c":"50.0399","p":"Dance, Other","n":47,"g":2.5,"o":3.4},{"c":"50.0302","p":"Ballet","n":22,"g":2.5,"o":3.4},{"c":"13.0101","p":"Education, General","n":9015,"g":2.5,"o":5.3},{"c":"13.1015","p":"Education/Teaching of Individuals in Early Childhood Special","n":1706,"g":2.5,"o":3.6},{"c":"13.0901","p":"Social and Philosophical Foundations of Education","n":462,"g":2.5,"o":5.3},{"c":"13.1017","p":"Education/Teaching of Individuals in Elementary Special Educ","n":125,"g":2.5,"o":5.3},{"c":"44.0502","p":"Education Policy Analysis","n":23,"g":2.5,"o":3.5},{"c":"13.1214","p":"College/Postsecondary/University Teaching","n":8,"g":2.5,"o":5.3},{"c":"03.0508","p":"Urban Forestry","n":22,"g":2.5,"o":0.5},{"c":"03.0509","p":"Wood Science and Wood Products/Pulp and Paper Technology/Tec","n":11,"g":2.5,"o":0.5},{"c":"01.0604","p":"Greenhouse Operations and Management","n":46,"g":2.4,"o":50.4},{"c":"51.0712","p":"Medical Reception/Receptionist","n":135,"g":2.4,"o":108.3},{"c":"43.0100","p":"Criminal Justice and Corrections, General","n":896,"g":2.4,"o":24.2},{"c":"01.1106","p":"Range Science and Management","n":134,"g":2.4,"o":10.9},{"c":"39.0705","p":"Lay Ministry","n":56,"g":2.4,"o":12.6},{"c":"13.0607","p":"Learning Sciences","n":2482,"g":2.4,"o":5.2},{"c":"15.0305","p":"Telecommunications Technology/Technician","n":36,"g":2.4,"o":8.1},{"c":"15.0399","p":"Electrical/Electronic Engineering Technologies/Technicians, ","n":17,"g":2.4,"o":8.1},{"c":"43.0399","p":"Homeland Security, Other","n":46,"g":2.4,"o":3.2},{"c":"43.0112","p":"Securities Services Administration/Management","n":30,"g":2.4,"o":3.2},{"c":"05.0211","p":"Deaf Studies","n":197,"g":2.4,"o":3.5},{"c":"19.0701","p":"Human Development and Family Studies, General","n":2893,"g":2.4,"o":0.2},{"c":"19.0203","p":"Consumer Merchandising/Retailing Management","n":19,"g":2.3,"o":55.5},{"c":"13.1322","p":"Biology Teacher Education","n":344,"g":2.3,"o":28.1},{"c":"04.1001","p":"Real Estate Development","n":240,"g":2.3,"o":16.4},{"c":"39.0706","p":"Chaplain/Chaplaincy Studies","n":17,"g":2.3,"o":11.5},{"c":"51.2601","p":"Health Aide","n":17,"g":2.2,"o":100.5},{"c":"45.0101","p":"Social Sciences, General","n":9371,"g":2.2,"o":34.6},{"c":"30.4701","p":"Linguistics and Anthropology","n":1,"g":2.2,"o":18.5},{"c":"13.1209","p":"Kindergarten/Preschool Education and Teaching","n":135,"g":2.2,"o":28.0},{"c":"39.0602","p":"Divinity/Ministry","n":790,"g":2.2,"o":10.5},{"c":"39.0601","p":"Theology/Theological Studies","n":647,"g":2.2,"o":10.5},{"c":"39.0605","p":"Rabbinical Studies","n":15,"g":2.2,"o":10.5},{"c":"39.0604","p":"Pre-Theology/Pre-Ministerial Studies","n":18,"g":2.2,"o":10.5},{"c":"12.0506","p":"Meat Cutting/Meat Cutter","n":14,"g":2.2,"o":11.4},{"c":"39.0502","p":"Worship Ministry","n":24,"g":2.2,"o":6.3},{"c":"30.0501","p":"Peace Studies and Conflict Resolution","n":160,"g":2.2,"o":5.2},{"c":"41.0000","p":"Science Technologies/Technicians, General","n":51,"g":2.2,"o":4.2},{"c":"50.0699","p":"Film/Video and Photographic Arts, Other","n":542,"g":2.2,"o":8.0},{"c":"50.9999","p":"Visual and Performing Arts, Other","n":133,"g":2.2,"o":8.0},{"c":"50.0902","p":"Music History, Literature, and Theory","n":12,"g":2.2,"o":8.0},{"c":"50.0505","p":"Theatre Literature, History and Criticism","n":2,"g":2.2,"o":8.0},{"c":"13.1099","p":"Special Education and Teaching, Other","n":119,"g":2.2,"o":3.8},{"c":"31.0101","p":"Parks, Recreation, and Leisure Studies","n":886,"g":2.2,"o":1.0},{"c":"31.0508","p":"Sports Studies","n":113,"g":2.2,"o":1.0},{"c":"01.0606","p":"Plant Nursery Operations and Management","n":43,"g":2.1,"o":36.8},{"c":"45.9999","p":"Social Sciences, Other","n":411,"g":2.1,"o":35.0},{"c":"52.1501","p":"Real Estate","n":2512,"g":2.1,"o":25.8},{"c":"50.0409","p":"Graphic Design","n":2278,"g":2.1,"o":8.3},{"c":"50.0712","p":"Fiber, Textile and Weaving Arts","n":1,"g":2.1,"o":4.5},{"c":"30.2202","p":"Classical, Ancient Mediterranean, and Near Eastern Studies a","n":31,"g":2.1,"o":0.8},{"c":"47.0611","p":"Motorcycle Maintenance and Repair Technology/Technician","n":474,"g":2.1,"o":1.4},{"c":"01.0603","p":"Ornamental Horticulture","n":19,"g":2.0,"o":61.2},{"c":"45.1001","p":"Political Science and Government, General","n":10788,"g":2.0,"o":34.2},{"c":"45.0601","p":"Economics, General","n":6680,"g":2.0,"o":28.6},{"c":"30.5101","p":"Philosophy, Politics, and Economics","n":55,"g":2.0,"o":15.6},{"c":"01.1102","p":"Agronomy and Crop Science","n":183,"g":2.0,"o":14.0},{"c":"01.1101","p":"Plant Sciences, General","n":104,"g":2.0,"o":14.0},{"c":"13.0301","p":"Curriculum and Instruction","n":6102,"g":2.0,"o":14.2},{"c":"39.0699","p":"Theological and Ministerial Studies, Other","n":410,"g":2.0,"o":11.0},{"c":"24.0101","p":"Liberal Arts and Sciences/Liberal Studies","n":130596,"g":2.0,"o":12.5},{"c":"24.0102","p":"General Studies","n":29050,"g":2.0,"o":12.5},{"c":"24.0103","p":"Humanities/Humanistic Studies","n":14702,"g":2.0,"o":12.5},{"c":"51.3204","p":"Medical/Health Humanities","n":6,"g":2.0,"o":2.6},{"c":"16.1603","p":"Sign Language Interpretation and Translation","n":333,"g":2.0,"o":6.0},{"c":"15.1103","p":"Hydraulics and Fluid Power Technology/Technician","n":16,"g":2.0,"o":4.2},{"c":"03.0101","p":"Natural Resources/Conservation, General","n":690,"g":2.0,"o":1.7},{"c":"38.0101","p":"Philosophy","n":2156,"g":2.0,"o":1.8},{"c":"38.0201","p":"Religion/Religious Studies","n":391,"g":2.0,"o":1.8},{"c":"38.9999","p":"Philosophy and Religious Studies, Other","n":73,"g":2.0,"o":1.8},{"c":"38.0199","p":"Philosophy, Other","n":77,"g":2.0,"o":1.8},{"c":"38.0203","p":"Christian Studies","n":63,"g":2.0,"o":1.8},{"c":"38.0103","p":"Ethics","n":40,"g":2.0,"o":1.8},{"c":"38.0001","p":"Philosophy and Religious Studies, General","n":33,"g":2.0,"o":1.8},{"c":"38.0104","p":"Applied and Professional Ethics","n":17,"g":2.0,"o":1.8},{"c":"38.0207","p":"Talmudic Studies","n":11,"g":2.0,"o":1.8},{"c":"38.0202","p":"Buddhist Studies","n":5,"g":2.0,"o":1.8},{"c":"19.1001","p":"Work and Family Studies","n":10,"g":2.0,"o":0.8},{"c":"51.1203","p":"Podiatric Medicine/Podiatry","n":113,"g":2.0,"o":0.2},{"c":"54.0101","p":"History, General","n":7501,"g":1.9,"o":41.6},{"c":"30.4601","p":"History and Political Science","n":13,"g":1.9,"o":16.0},{"c":"54.0102","p":"American  History (United States)","n":5,"g":1.9,"o":41.6},{"c":"01.0901","p":"Animal Sciences, General","n":1621,"g":1.9,"o":13.8},{"c":"01.0905","p":"Dairy Science","n":23,"g":1.9,"o":13.8},{"c":"13.1335","p":"Psychology Teacher Education","n":3,"g":1.9,"o":33.6},{"c":"50.0509","p":"Musical Theatre","n":102,"g":1.9,"o":7.2},{"c":"50.0401","p":"Design and Visual Communications, General","n":1325,"g":1.9,"o":6.6},{"c":"15.1401","p":"Nuclear Engineering Technology/Technician","n":26,"g":1.9,"o":3.2},{"c":"47.0106","p":"Appliance Installation and Repair Technology/Technician","n":34,"g":1.9,"o":2.8},{"c":"47.0404","p":"Musical Instrument Fabrication and Repair","n":90,"g":1.9,"o":0.6},{"c":"45.0901","p":"International Relations and Affairs","n":1465,"g":1.8,"o":34.3},{"c":"45.0999","p":"International Relations and National Security Studies, Other","n":349,"g":1.8,"o":34.3},{"c":"45.0902","p":"National Security Policy Studies","n":176,"g":1.8,"o":34.3},{"c":"45.0799","p":"Geography, Other","n":57,"g":1.8,"o":33.8},{"c":"01.1004","p":"Viticulture and Enology","n":191,"g":1.8,"o":14.4},{"c":"43.0107","p":"Criminal Justice/Police Science","n":3947,"g":1.8,"o":13.0},{"c":"03.0209","p":"Energy and Environmental Policy","n":19,"g":1.8,"o":17.7},{"c":"52.0501","p":"Business/Corporate Communications, General","n":113,"g":1.8,"o":7.9},{"c":"13.0407","p":"Community College Administration","n":156,"g":1.8,"o":14.5},{"c":"50.0502","p":"Technical Theatre/Theatre Design and Technology","n":272,"g":1.8,"o":5.1},{"c":"03.0501","p":"Forestry, General","n":336,"g":1.8,"o":2.7},{"c":"44.0501","p":"Public Policy Analysis, General","n":1290,"g":1.8,"o":2.2},{"c":"44.0504","p":"International Policy Analysis","n":12,"g":1.8,"o":2.2},{"c":"43.0114","p":"Law Enforcement Investigation and Interviewing","n":1,"g":1.7,"o":20.1},{"c":"13.0406","p":"Higher Education/Higher Education Administration","n":657,"g":1.7,"o":9.2},{"c":"43.0104","p":"Criminal Justice/Safety Studies","n":8241,"g":1.7,"o":6.6},{"c":"50.0410","p":"Illustration","n":553,"g":1.7,"o":3.4},{"c":"50.0904","p":"Music Theory and Composition","n":358,"g":1.7,"o":6.1},{"c":"50.1003","p":"Music Management","n":203,"g":1.7,"o":6.1},{"c":"50.0905","p":"Musicology and Ethnomusicology","n":51,"g":1.7,"o":6.1},{"c":"50.0906","p":"Conducting","n":15,"g":1.7,"o":6.1},{"c":"03.0510","p":"Forest Resources Production and Management","n":10,"g":1.7,"o":3.0},{"c":"13.1210","p":"Early Childhood Education and Teaching","n":10841,"g":1.6,"o":42.9},{"c":"13.1329","p":"Physics Teacher Education","n":46,"g":1.6,"o":23.3},{"c":"39.0501","p":"Religious/Sacred Music","n":46,"g":1.6,"o":3.0},{"c":"13.0410","p":"Urban Education and Leadership","n":213,"g":1.6,"o":3.9},{"c":"13.0499","p":"Educational Administration and Supervision, Other","n":186,"g":1.6,"o":3.9},{"c":"43.0109","p":"Security and Loss Prevention Services","n":255,"g":1.5,"o":33.1},{"c":"11.0801","p":"Web Page, Digital/Multimedia and Information Resources Desig","n":1674,"g":1.5,"o":8.4},{"c":"30.2601","p":"Cultural Studies/Critical Theory and Analysis","n":81,"g":1.5,"o":5.4},{"c":"39.0399","p":"Missions/Missionary Studies and Missiology, Other","n":8,"g":1.5,"o":12.1},{"c":"10.0203","p":"Recording Arts Technology/Technician","n":1173,"g":1.5,"o":3.1},{"c":"19.0702","p":"Adult Development and Aging","n":108,"g":1.5,"o":2.1},{"c":"30.1301","p":"Medieval and Renaissance Studies","n":3,"g":1.5,"o":0.9},{"c":"15.0506","p":"Water Quality and Wastewater Treatment Management and Recycl","n":622,"g":1.4,"o":5.5},{"c":"13.1303","p":"Business and Innovation/Entrepreneurship Teacher Education","n":15,"g":1.4,"o":5.7},{"c":"13.1310","p":"Sales and Marketing Operations/Marketing and Distribution   ","n":2,"g":1.4,"o":5.7},{"c":"45.1099","p":"Political Science and Government, Other","n":442,"g":1.3,"o":41.6},{"c":"45.1002","p":"American Government and Politics (United States)","n":31,"g":1.3,"o":41.6},{"c":"15.0899","p":"Mechanical Engineering Related Technologies/Technicians, Oth","n":127,"g":1.3,"o":3.1},{"c":"51.0503","p":"Oral Biology and Oral and Maxillofacial Pathology","n":83,"g":1.3,"o":0.1},{"c":"01.0999","p":"Animal Sciences, Other","n":15,"g":1.2,"o":16.0},{"c":"13.1332","p":"Geography Teacher Education","n":1,"g":1.2,"o":27.0},{"c":"50.0903","p":"Music Performance, General","n":1308,"g":1.2,"o":9.9},{"c":"50.0999","p":"Music, Other","n":210,"g":1.2,"o":9.9},{"c":"50.0911","p":"Stringed Instruments","n":118,"g":1.2,"o":12.7},{"c":"50.0908","p":"Voice and Opera","n":109,"g":1.2,"o":9.9},{"c":"50.0910","p":"Jazz/Jazz Studies","n":80,"g":1.2,"o":12.7},{"c":"50.0907","p":"Keyboard Instruments","n":76,"g":1.2,"o":12.7},{"c":"50.0914","p":"Brass Instruments","n":28,"g":1.2,"o":12.7},{"c":"50.0915","p":"Woodwind Instruments","n":20,"g":1.2,"o":12.7},{"c":"50.0912","p":"Music Pedagogy","n":19,"g":1.2,"o":12.7},{"c":"50.0916","p":"Percussion Instruments","n":14,"g":1.2,"o":12.7},{"c":"13.1013","p":"Education/Teaching of Individuals with Autism","n":199,"g":1.2,"o":5.2},{"c":"13.1012","p":"Education/Teaching of Individuals with Speech or Language Im","n":43,"g":1.2,"o":5.2},{"c":"13.1014","p":"Education/Teaching of Individuals Who are Developmentally De","n":32,"g":1.2,"o":5.2},{"c":"13.1011","p":"Education/Teaching of Individuals with Specific Learning Dis","n":26,"g":1.2,"o":5.2},{"c":"13.1007","p":"Education/Teaching of Individuals with Multiple Disabilities","n":22,"g":1.2,"o":5.2},{"c":"13.1009","p":"Education/Teaching of Individuals with Vision Impairments In","n":11,"g":1.2,"o":5.2},{"c":"13.1016","p":"Education/Teaching of Individuals with Traumatic Brain Injur","n":1,"g":1.2,"o":5.2},{"c":"50.0407","p":"Fashion/Apparel Design","n":598,"g":1.2,"o":5.2},{"c":"50.0510","p":"Costume Design","n":23,"g":1.2,"o":5.2},{"c":"15.0307","p":"Audio Engineering Technology/Technician","n":2,"g":1.2,"o":2.7},{"c":"30.2301","p":"Intercultural/Multicultural and Diversity Studies","n":126,"g":1.2,"o":1.9},{"c":"13.1202","p":"Elementary Education and Teaching","n":10474,"g":1.1,"o":46.4},{"c":"01.0101","p":"Agricultural Business and Management, General","n":299,"g":1.1,"o":26.3},{"c":"01.0301","p":"Agricultural Production Operations, General","n":96,"g":1.1,"o":26.3},{"c":"01.0199","p":"Agricultural Business and Management, Other","n":48,"g":1.1,"o":26.3},{"c":"01.0303","p":"Aquaculture","n":4,"g":1.1,"o":26.3},{"c":"13.1205","p":"Secondary Education and Teaching","n":3139,"g":1.1,"o":34.4},{"c":"13.1323","p":"Chemistry Teacher Education","n":115,"g":1.1,"o":27.3},{"c":"13.1337","p":"Earth Science Teacher Education","n":44,"g":1.1,"o":27.1},{"c":"13.9999","p":"Education, Other","n":714,"g":1.1,"o":10.5},{"c":"13.1399","p":"Teacher Education and Professional Development, Specific Sub","n":384,"g":1.1,"o":10.5},{"c":"13.0203","p":"Indian/Native American Education","n":22,"g":1.1,"o":10.5},{"c":"41.0301","p":"Chemical Technology/Technician","n":142,"g":1.1,"o":7.6},{"c":"19.0712","p":"Parent Education Services","n":8,"g":1.1,"o":6.2},{"c":"13.1003","p":"Education/Teaching of Individuals with Hearing Impairments I","n":53,"g":1.1,"o":5.3},{"c":"50.0506","p":"Acting","n":497,"g":1.1,"o":7.2},{"c":"16.0102","p":"Linguistics","n":900,"g":1.1,"o":3.8},{"c":"16.0103","p":"Language Interpretation and Translation","n":221,"g":1.1,"o":3.8},{"c":"16.0908","p":"Hispanic and Latin American Languages, Literatures, and Ling","n":63,"g":1.1,"o":3.8},{"c":"16.0105","p":"Applied Linguistics","n":44,"g":1.1,"o":3.8},{"c":"13.1018","p":"Education/Teaching of Individuals in Junior High/Middle Scho","n":16,"g":1.1,"o":5.7},{"c":"16.1404","p":"Filipino/Tagalog Language and Literature","n":12,"g":1.1,"o":3.8},{"c":"16.1199","p":"Middle/Near Eastern and Semitic Languages, Literatures, and ","n":23,"g":1.1,"o":3.8},{"c":"16.1103","p":"Ancient Near Eastern and Biblical Languages, Literatures, an","n":9,"g":1.1,"o":3.8},{"c":"16.0904","p":"Portuguese Language and Literature","n":12,"g":1.1,"o":3.8},{"c":"16.0799","p":"South Asian Languages, Literatures, and Linguistics, Other","n":10,"g":1.1,"o":3.8},{"c":"16.0400","p":"Slavic Languages, Literatures, and Linguistics, General","n":12,"g":1.1,"o":3.8},{"c":"16.1408","p":"Vietnamese Language and Literature","n":6,"g":1.1,"o":3.8},{"c":"16.0702","p":"Sanskrit and Classical Indian Languages, Literatures, and Li","n":3,"g":1.1,"o":3.8},{"c":"16.0502","p":"Scandinavian Languages, Literatures, and Linguistics","n":3,"g":1.1,"o":3.8},{"c":"16.1301","p":"Celtic Languages, Literatures, and Linguistics","n":2,"g":1.1,"o":3.8},{"c":"16.0801","p":"Iranian Languages, Literatures, and Linguistics","n":1,"g":1.1,"o":3.8},{"c":"16.0506","p":"Swedish Language and Literature","n":1,"g":1.1,"o":3.8},{"c":"16.1502","p":"Uralic Languages, Literatures, and Linguistics","n":1,"g":1.1,"o":3.8},{"c":"41.0299","p":"Nuclear and Industrial Radiologic Technologies/Technicians, ","n":12,"g":1.1,"o":0.9},{"c":"41.0204","p":"Industrial Radiologic Technology/Technician","n":8,"g":1.1,"o":0.9},{"c":"01.0601","p":"Applied Horticulture/Horticulture Operations, General","n":458,"g":1.0,"o":49.2},{"c":"13.1206","p":"Teacher Education, Multiple Levels","n":2091,"g":1.0,"o":45.6},{"c":"13.1211","p":"Online Educator/Online Teaching","n":5,"g":1.0,"o":39.0},{"c":"13.1312","p":"Music Teacher Education","n":493,"g":1.0,"o":28.9},{"c":"13.1302","p":"Art Teacher Education","n":127,"g":1.0,"o":28.9},{"c":"13.1324","p":"Drama and Dance Teacher Education","n":52,"g":1.0,"o":28.9},{"c":"49.0202","p":"Construction/Heavy Equipment/Earthmoving Equipment Operation","n":153,"g":1.0,"o":4.5},{"c":"50.0102","p":"Digital Arts","n":480,"g":1.0,"o":8.7},{"c":"50.0404","p":"Industrial and Product Design","n":328,"g":1.0,"o":7.2},{"c":"50.0504","p":"Playwriting and Screenwriting","n":370,"g":1.0,"o":9.9},{"c":"50.0913","p":"Music Technology","n":639,"g":1.0,"o":3.7},{"c":"13.1311","p":"Mathematics Teacher Education","n":1285,"g":0.9,"o":27.9},{"c":"09.0101","p":"Speech Communication and Rhetoric","n":12574,"g":0.9,"o":7.9},{"c":"09.0907","p":"International and Intercultural Communication","n":96,"g":0.9,"o":8.7},{"c":"50.0402","p":"Commercial and Advertising Art","n":293,"g":0.9,"o":6.6},{"c":"13.1001","p":"Special Education and Teaching, General","n":6909,"g":0.9,"o":5.2},{"c":"19.0706","p":"Child Development","n":872,"g":0.8,"o":44.3},{"c":"52.1909","p":"Special Products Marketing Operations","n":3,"g":0.8,"o":66.0},{"c":"13.1207","p":"Montessori Teacher Education","n":50,"g":0.8,"o":41.3},{"c":"13.1208","p":"Waldorf/Steiner Teacher Education","n":1,"g":0.8,"o":41.3},{"c":"01.1103","p":"Horticultural Science","n":169,"g":0.8,"o":18.4},{"c":"01.1105","p":"Plant Protection and Integrated Pest Management","n":124,"g":0.8,"o":18.4},{"c":"09.0906","p":"Sports Communication","n":181,"g":0.8,"o":6.3},{"c":"47.0603","p":"Autobody/Collision and Repair Technology/Technician","n":1022,"g":0.8,"o":7.5},{"c":"50.0411","p":"Game and Interactive Media Design","n":687,"g":0.8,"o":8.3},{"c":"50.0706","p":"Intermedia/Multimedia","n":122,"g":0.8,"o":6.7},{"c":"50.0605","p":"Photography","n":475,"g":0.8,"o":9.3},{"c":"50.0406","p":"Commercial Photography","n":98,"g":0.8,"o":9.3},{"c":"13.1301","p":"Agricultural Teacher Education","n":292,"g":0.8,"o":4.3},{"c":"43.0408","p":"Law Enforcement Intelligence Analysis","n":11,"g":0.8,"o":4.5},{"c":"16.0905","p":"Spanish Language and Literature","n":2743,"g":0.7,"o":23.7},{"c":"16.1601","p":"American Sign Language (ASL)","n":417,"g":0.7,"o":23.7},{"c":"16.0302","p":"Japanese Language and Literature","n":438,"g":0.7,"o":23.7},{"c":"16.0101","p":"Foreign Languages and Literatures, General","n":439,"g":0.7,"o":23.7},{"c":"16.0901","p":"French Language and Literature","n":373,"g":0.7,"o":23.7},{"c":"16.1200","p":"Classics and Classical Languages, Literatures, and Linguisti","n":176,"g":0.7,"o":23.7},{"c":"16.0301","p":"Chinese Language and Literature","n":197,"g":0.7,"o":23.7},{"c":"16.0501","p":"German Language and Literature","n":143,"g":0.7,"o":23.7},{"c":"16.0402","p":"Russian Language and Literature","n":110,"g":0.7,"o":23.7},{"c":"16.9999","p":"Foreign Languages, Literatures, and Linguistics, Other","n":136,"g":0.7,"o":23.7},{"c":"16.0303","p":"Korean Language and Literature","n":83,"g":0.7,"o":23.7},{"c":"16.0300","p":"East Asian Languages, Literatures, and Linguistics, General","n":83,"g":0.7,"o":23.7},{"c":"16.1101","p":"Arabic Language and Literature","n":107,"g":0.7,"o":23.7},{"c":"16.0500","p":"Germanic Languages, Literatures, and Linguistics, General","n":24,"g":0.7,"o":23.7},{"c":"16.1299","p":"Classics and Classical Languages, Literatures, and Linguisti","n":21,"g":0.7,"o":23.7},{"c":"16.0902","p":"Italian Language and Literature","n":49,"g":0.7,"o":23.7},{"c":"16.1409","p":"Hawaiian Language and Literature","n":23,"g":0.7,"o":23.7},{"c":"16.0399","p":"East Asian Languages, Literatures, and Linguistics, Other","n":11,"g":0.7,"o":23.7},{"c":"16.0900","p":"Romance Languages, Literatures, and Linguistics, General","n":21,"g":0.7,"o":23.7},{"c":"16.1001","p":"American Indian/Native American Languages, Literatures, and ","n":12,"g":0.7,"o":23.7},{"c":"16.0599","p":"Germanic Languages, Literatures, and Linguistics, Other","n":2,"g":0.7,"o":23.7},{"c":"16.1203","p":"Latin Language and Literature","n":4,"g":0.7,"o":23.7},{"c":"16.0999","p":"Romance Languages, Literatures, and Linguistics, Other","n":1,"g":0.7,"o":23.7},{"c":"16.1102","p":"Hebrew Language and Literature","n":2,"g":0.7,"o":23.7},{"c":"16.1202","p":"Ancient/Classical Greek Language and Literature","n":1,"g":0.7,"o":23.7},{"c":"19.0711","p":"Early Childhood and Family Studies","n":8,"g":0.6,"o":41.6},{"c":"01.0302","p":"Animal/Livestock Husbandry and Production","n":295,"g":0.6,"o":16.1},{"c":"01.0307","p":"Horse Husbandry/Equine Science and Management","n":75,"g":0.6,"o":16.1},{"c":"13.1315","p":"Reading Teacher Education","n":768,"g":0.6,"o":35.9},{"c":"13.1307","p":"Health Teacher Education","n":213,"g":0.6,"o":35.9},{"c":"13.1317","p":"Social Science Teacher Education","n":125,"g":0.6,"o":35.9},{"c":"13.1308","p":"Family and Consumer Sciences/Home Economics Teacher Educatio","n":48,"g":0.6,"o":19.2},{"c":"13.1203","p":"Junior High/Intermediate/Middle School Education and Teachin","n":35,"g":0.6,"o":35.9},{"c":"09.0100","p":"Communication, General","n":2963,"g":0.6,"o":7.8},{"c":"09.0908","p":"Technical and Scientific Communication","n":53,"g":0.6,"o":4.5},{"c":"01.0904","p":"Animal Nutrition","n":5,"g":0.5,"o":18.1},{"c":"13.1305","p":"English/Language Arts Teacher Education","n":729,"g":0.5,"o":28.0},{"c":"13.1328","p":"History Teacher Education","n":289,"g":0.5,"o":27.3},{"c":"13.1330","p":"Spanish Language Teacher Education","n":52,"g":0.5,"o":27.3},{"c":"13.1306","p":"Foreign Language Teacher  Education","n":24,"g":0.5,"o":27.3},{"c":"13.1325","p":"French Language Teacher Education","n":4,"g":0.5,"o":27.3},{"c":"13.1326","p":"German Language Teacher Education","n":3,"g":0.5,"o":27.3},{"c":"22.0302","p":"Legal Assistant/Paralegal","n":2569,"g":0.5,"o":16.9},{"c":"50.0101","p":"Visual and Performing Arts, General","n":1080,"g":0.5,"o":4.6},{"c":"13.1213","p":"Science, Technology, Engineering, and Mathematics (STEM) Edu","n":64,"g":0.4,"o":48.8},{"c":"13.1338","p":"Environmental Education","n":43,"g":0.4,"o":48.8},{"c":"50.0702","p":"Fine/Studio Arts, General","n":2418,"g":0.4,"o":3.8},{"c":"50.0799","p":"Fine Arts and Art Studies, Other","n":234,"g":0.4,"o":3.8},{"c":"50.0711","p":"Ceramic Arts and Ceramics","n":32,"g":0.4,"o":3.7},{"c":"50.0709","p":"Sculpture","n":19,"g":0.4,"o":3.7},{"c":"50.0710","p":"Printmaking","n":11,"g":0.4,"o":3.7},{"c":"23.1303","p":"Professional, Technical, Business, and Scientific Writing","n":315,"g":0.3,"o":8.0},{"c":"50.0713","p":"Jewelry Arts","n":206,"g":0.3,"o":4.2},{"c":"13.1320","p":"Trade and Industrial Teacher Education","n":47,"g":0.3,"o":5.2},{"c":"13.1319","p":"Technical Teacher Education","n":39,"g":0.3,"o":5.2},{"c":"50.0708","p":"Painting","n":17,"g":0.3,"o":3.9},{"c":"50.0705","p":"Drawing","n":24,"g":0.3,"o":3.9},{"c":"03.0599","p":"Forestry, Other","n":23,"g":0.3,"o":1.8},{"c":"10.0105","p":"Communications Technology/Technician","n":25,"g":0.3,"o":1.9},{"c":"19.0401","p":"Family Resource Management Studies, General","n":434,"g":0.2,"o":6.0},{"c":"09.9999","p":"Communication, Journalism, and Related Programs, Other","n":125,"g":0.2,"o":7.4},{"c":"51.0705","p":"Medical Office Management/Administration","n":193,"g":0.1,"o":127.4},{"c":"52.0208","p":"E-Commerce/Electronic Commerce","n":62,"g":0.1,"o":113.2},{"c":"52.1803","p":"Retailing and Retail Operations","n":392,"g":0.1,"o":63.4},{"c":"52.1099","p":"Human Resources Management and Services, Other","n":361,"g":0.1,"o":40.8},{"c":"15.0803","p":"Automotive Engineering Technology/Technician","n":196,"g":0.1,"o":24.1},{"c":"50.0701","p":"Art/Art Studies, General","n":9764,"g":0.1,"o":17.1},{"c":"13.1309","p":"Technology Teacher Education/Industrial Arts Teacher Educati","n":89,"g":0.1,"o":20.5},{"c":"13.1201","p":"Adult and Continuing Education and Teaching","n":111,"g":0.1,"o":33.3},{"c":"23.1302","p":"Creative Writing","n":1582,"g":0.1,"o":9.2},{"c":"23.1304","p":"Rhetoric and Composition","n":257,"g":0.1,"o":9.2},{"c":"23.1301","p":"Writing, General","n":110,"g":0.1,"o":6.9},{"c":"09.0102","p":"Mass Communication/Media Studies","n":1182,"g":0.1,"o":6.3},{"c":"47.0103","p":"Communications Systems Installation and Repair Technology/Te","n":38,"g":0.1,"o":4.5},{"c":"19.0906","p":"Fashion and Fabric Consultant","n":18,"g":0.1,"o":2.5},{"c":"01.0304","p":"Crop Production","n":373,"g":0.0,"o":19.9},{"c":"01.0104","p":"Farm/Farm and Ranch Management","n":12,"g":0.0,"o":19.9},{"c":"01.0906","p":"Livestock Management","n":4,"g":0.0,"o":19.9},{"c":"50.0901","p":"Music, General","n":2588,"g":0.0,"o":40.5},{"c":"13.0401","p":"Educational Leadership and Administration, General","n":5090,"g":0.0,"o":11.1},{"c":"13.0404","p":"Educational, Instructional, and Curriculum Supervision","n":432,"g":0.0,"o":11.1},{"c":"13.0412","p":"International School Administration/Leadership","n":5,"g":0.0,"o":11.1},{"c":"16.0104","p":"Comparative Literature","n":325,"g":0.0,"o":4.5},{"c":"23.9999","p":"English Language and Literature/Letters, Other","n":205,"g":0.0,"o":4.5},{"c":"23.1402","p":"American Literature (United States)","n":21,"g":0.0,"o":4.5},{"c":"47.0607","p":"Airframe Mechanics and Aircraft Maintenance Technology/Techn","n":2392,"g":-0.1,"o":7.2},{"c":"47.0608","p":"Aircraft Powerplant Technology/Technician","n":580,"g":-0.1,"o":7.2},{"c":"22.0303","p":"Court Reporting and Captioning/Court Reporter","n":109,"g":-0.1,"o":1.8},{"c":"22.0305","p":"Scopist","n":3,"g":-0.1,"o":1.8},{"c":"01.0102","p":"Agribusiness/Agricultural Business Operations","n":993,"g":-0.2,"o":35.8},{"c":"52.1701","p":"Insurance","n":26,"g":-0.2,"o":12.8},{"c":"03.0301","p":"Fishing and Fisheries Sciences and Management","n":206,"g":-0.2,"o":5.2},{"c":"16.0199","p":"Linguistic, Comparative, and Related Language Studies and Se","n":159,"g":-0.2,"o":2.7},{"c":"30.2001","p":"International/Globalization Studies","n":2010,"g":-0.2,"o":0.9},{"c":"52.1804","p":"Selling Skills and Sales Operations","n":210,"g":-0.3,"o":41.4},{"c":"19.0101","p":"Family and Consumer Sciences/Human Sciences, General","n":785,"g":-0.3,"o":21.5},{"c":"13.1318","p":"Social Studies Teacher Education","n":100,"g":-0.3,"o":51.1},{"c":"22.0000","p":"Legal Studies","n":1138,"g":-0.3,"o":22.8},{"c":"13.0408","p":"Elementary and Middle School Administration/Principalship","n":47,"g":-0.3,"o":20.6},{"c":"10.0304","p":"Animation, Interactive Technology, Video Graphics, and Speci","n":2127,"g":-0.3,"o":4.2},{"c":"23.0101","p":"English Language and Literature, General","n":9576,"g":-0.4,"o":23.0},{"c":"10.0201","p":"Photographic and Film/Video Technology/Technician","n":567,"g":-0.4,"o":3.6},{"c":"15.0403","p":"Electromechanical/Electromechanical Engineering Technology/T","n":511,"g":-0.4,"o":1.4},{"c":"19.0901","p":"Apparel and Textiles, General","n":435,"g":-0.4,"o":0.5},{"c":"19.0201","p":"Business Family and Consumer Sciences/Human Sciences","n":266,"g":-0.4,"o":0.5},{"c":"19.0704","p":"Family Systems","n":162,"g":-0.4,"o":0.5},{"c":"19.0403","p":"Consumer Services and Advocacy","n":4,"g":-0.4,"o":0.5},{"c":"19.0601","p":"Housing and Human Environments, General","n":3,"g":-0.4,"o":0.5},{"c":"43.0110","p":"Juvenile Corrections","n":19,"g":-0.5,"o":21.1},{"c":"23.1401","p":"General Literature","n":83,"g":-0.5,"o":8.1},{"c":"23.1499","p":"Literature, Other","n":2,"g":-0.5,"o":8.1},{"c":"23.1405","p":"Children&#39;s and Adolescent Literature","n":1,"g":-0.5,"o":8.1},{"c":"43.0113","p":"Corrections Administration","n":76,"g":-0.5,"o":2.4},{"c":"13.0411","p":"Superintendency and Educational System Administration","n":84,"g":-0.6,"o":9.9},{"c":"23.1399","p":"Rhetoric and Composition/Writing Studies, Other","n":28,"g":-0.6,"o":6.4},{"c":"09.0701","p":"Radio and Television","n":2601,"g":-0.7,"o":4.6},{"c":"15.0805","p":"Mechanical/Mechanical Engineering Technology/Technician","n":234,"g":-0.7,"o":2.5},{"c":"10.0202","p":"Radio and Television Broadcasting Technology/Technician","n":67,"g":-0.7,"o":1.9},{"c":"01.8203","p":"Veterinary Reception/Receptionist","n":10,"g":-0.8,"o":116.2},{"c":"09.0903","p":"Advertising","n":614,"g":-0.8,"o":2.3},{"c":"52.1902","p":"Fashion Merchandising","n":250,"g":-0.9,"o":99.8},{"c":"01.0306","p":"Dairy Husbandry and Production","n":6,"g":-0.9,"o":26.3},{"c":"09.0404","p":"Photojournalism","n":1,"g":-1.0,"o":5.7},{"c":"01.0802","p":"Agricultural Communication/Journalism","n":56,"g":-1.0,"o":5.0},{"c":"13.0201","p":"Bilingual and Multilingual Education","n":230,"g":-1.1,"o":36.6},{"c":"11.1006","p":"Computer Support Specialist","n":954,"g":-1.1,"o":24.4},{"c":"09.1001","p":"Publishing","n":84,"g":-1.1,"o":7.9},{"c":"09.0401","p":"Journalism","n":2212,"g":-1.2,"o":5.3},{"c":"15.0903","p":"Petroleum Technology/Technician","n":144,"g":-1.2,"o":1.2},{"c":"43.0102","p":"Corrections","n":1466,"g":-1.3,"o":10.9},{"c":"51.0810","p":"Emergency Care Attendant (EMT Ambulance)","n":663,"g":-1.3,"o":1.4},{"c":"47.0604","p":"Automobile/Automotive Mechanics Technology/Technician","n":11626,"g":-1.4,"o":22.4},{"c":"47.0104","p":"Computer Installation and Repair Technology/Technician","n":413,"g":-1.4,"o":5.4},{"c":"01.0106","p":"Agricultural Business Technology/Technician","n":23,"g":-1.7,"o":83.6},{"c":"13.0414","p":"Early Childhood Program Administration","n":16,"g":-1.7,"o":12.9},{"c":"13.1401","p":"Teaching English as a Second or Foreign Language/ESL Languag","n":1437,"g":-1.8,"o":45.4},{"c":"13.1499","p":"Teaching English or French as a Second or Foreign Language, ","n":3,"g":-1.8,"o":45.4},{"c":"48.0510","p":"Computer Numerically Controlled (CNC) Machinist Technology/C","n":176,"g":-1.8,"o":7.6},{"c":"03.0511","p":"Forest Technology/Technician","n":45,"g":-1.8,"o":3.0},{"c":"09.0499","p":"Journalism, Other","n":329,"g":-1.9,"o":2.9},{"c":"09.0407","p":"Science/Health/Environmental Journalism","n":7,"g":-1.9,"o":2.9},{"c":"52.0402","p":"Executive Assistant/Executive Secretary","n":21,"g":-2.0,"o":111.5},{"c":"19.0709","p":"Child Care Provider/Assistant","n":12464,"g":-2.0,"o":150.3},{"c":"48.0703","p":"Cabinetmaking and Millwork","n":116,"g":-2.3,"o":3.1},{"c":"48.0303","p":"Upholstery/Upholsterer","n":9,"g":-2.3,"o":1.7},{"c":"48.0799","p":"Woodworking, Other","n":3,"g":-2.3,"o":1.7},{"c":"48.0701","p":"Woodworking, General","n":40,"g":-2.4,"o":3.5},{"c":"09.0402","p":"Broadcast Journalism","n":134,"g":-2.6,"o":5.5},{"c":"48.0704","p":"Wooden Boatbuilding Technology/Technician","n":29,"g":-2.8,"o":0.9},{"c":"15.1301","p":"Drafting and Design Technology/Technician, General","n":1220,"g":-2.9,"o":3.6},{"c":"15.1302","p":"CAD/CADD Drafting and/or Design Technology/Technician","n":337,"g":-2.9,"o":3.6},{"c":"15.1307","p":"3-D Modeling and Design Technology/Technician","n":21,"g":-2.9,"o":3.6},{"c":"48.0702","p":"Furniture Design and Manufacturing","n":4,"g":-2.9,"o":1.6},{"c":"52.0401","p":"Administrative Assistant and Secretarial Science, General","n":1697,"g":-3.0,"o":85.6},{"c":"43.0199","p":"Corrections and Criminal Justice, Other","n":717,"g":-3.0,"o":14.8},{"c":"11.0803","p":"Computer Graphics","n":523,"g":-3.1,"o":9.5},{"c":"48.0508","p":"Welding Technology/Welder","n":8801,"g":-3.2,"o":21.4},{"c":"47.0408","p":"Watchmaking and Jewelrymaking","n":9,"g":-3.2,"o":1.3},{"c":"19.0707","p":"Family and Community Services","n":306,"g":-3.2,"o":0.8},{"c":"01.0801","p":"Agricultural and Extension Education Services","n":20,"g":-3.2,"o":0.8},{"c":"15.1305","p":"Electrical/Electronics Drafting and Electrical/Electronics C","n":12,"g":-3.4,"o":1.4},{"c":"01.0608","p":"Floriculture/Floristry Operations and Management","n":21,"g":-3.7,"o":113.5},{"c":"13.0202","p":"Multicultural Education","n":178,"g":-3.9,"o":8.3},{"c":"19.0902","p":"Apparel and Textile Manufacture","n":111,"g":-4.2,"o":1.0},{"c":"51.0708","p":"Medical Transcription/Transcriptionist","n":5,"g":-4.4,"o":6.2},{"c":"52.0302","p":"Accounting Technology/Technician and Bookkeeping","n":6589,"g":-5.2,"o":33.8},{"c":"22.0301","p":"Legal Administrative Assistant/Secretary","n":84,"g":-5.2,"o":18.1},{"c":"51.0715","p":"Health/Medical Claims Examiner","n":4,"g":-5.5,"o":20.9},{"c":"48.0503","p":"Machine Shop Technology/Assistant","n":265,"g":-5.7,"o":7.0},{"c":"15.1306","p":"Mechanical Drafting and Mechanical Drafting CAD/CADD","n":192,"g":-6.0,"o":2.9},{"c":"52.0803","p":"Banking and Financial Support Services","n":247,"g":-6.1,"o":9.0},{"c":"48.0511","p":"Metal Fabricator","n":128,"g":-6.2,"o":4.8},{"c":"25.0301","p":"Library and Archives Assisting","n":290,"g":-6.4,"o":10.8},{"c":"48.0599","p":"Precision Metal Working, Other","n":20,"g":-7.1,"o":1.3},{"c":"11.0299","p":"Computer Programming, Other","n":15,"g":-7.3,"o":4.4},{"c":"15.1399","p":"Drafting/Design Engineering Technologies/Technicians, Other","n":20,"g":-7.3,"o":1.0},{"c":"48.0501","p":"Machine Tool Technology/Machinist","n":1074,"g":-7.6,"o":5.3},{"c":"52.0406","p":"Receptionist","n":30,"g":-8.2,"o":133.6},{"c":"10.0399","p":"Graphic Communications, Other","n":10,"g":-8.2,"o":5.0},{"c":"48.0507","p":"Tool and Die Technology/Technician","n":2,"g":-9.2,"o":4.3},{"c":"52.0408","p":"General Office Occupations and Clerical Services","n":908,"g":-10.4,"o":36.7},{"c":"48.0506","p":"Sheet Metal Technology/Sheetworking","n":164,"g":-11.3,"o":5.0},{"c":"52.0411","p":"Customer Service Support/Call Center/Teleservice Operation","n":1111,"g":-11.4,"o":147.9},{"c":"13.1502","p":"Adult Literacy Tutor/Instructor","n":5,"g":-13.9,"o":3.8},{"c":"10.0303","p":"Prepress/Desktop Publishing and Digital Imaging Design","n":586,"g":-14.9,"o":1.2},{"c":"10.0301","p":"Graphic Communications, General","n":115,"g":-15.3,"o":2.1},{"c":"52.0407","p":"Business/Office Automation/Technology/Data Entry","n":361,"g":-15.8,"o":7.8},{"c":"10.0305","p":"Graphic and Printing Equipment Operator, General Production","n":2,"g":-16.5,"o":7.3},{"c":"48.0509","p":"Ironworking/Ironworker","n":44,"g":-23.0,"o":0.8},{"c":"11.0601","p":"Data Entry/Microcomputer Applications, General","n":396,"g":-25.5,"o":7.7}];
+const TOP25=[{"cipcode":"24.0101","program":"Liberal Arts and Sciences/Liberal Studies","completers":130596,"soc_count":1,"bls_matched":1,"avg_pct_change":2.0,"avg_annual_openings_k":12.5,"max_annual_openings_k":12.5},{"cipcode":"52.0201","program":"Business Administration and Management, General","completers":100865,"soc_count":23,"bls_matched":23,"avg_pct_change":5.7,"avg_annual_openings_k":44.6,"max_annual_openings_k":285.0},{"cipcode":"51.3801","program":"Registered Nursing/Registered Nurse","completers":53226,"soc_count":2,"bls_matched":2,"avg_pct_change":11.4,"avg_annual_openings_k":94.7,"max_annual_openings_k":180.8},{"cipcode":"42.0101","program":"Psychology, General","completers":42203,"soc_count":6,"bls_matched":6,"avg_pct_change":5.7,"avg_annual_openings_k":19.5,"max_annual_openings_k":100.9},{"cipcode":"24.0102","program":"General Studies","completers":29050,"soc_count":1,"bls_matched":1,"avg_pct_change":2.0,"avg_annual_openings_k":12.5,"max_annual_openings_k":12.5},{"cipcode":"11.0701","program":"Computer Science","completers":24759,"soc_count":13,"bls_matched":13,"avg_pct_change":10.2,"avg_annual_openings_k":20.2,"max_annual_openings_k":95.3},{"cipcode":"26.0101","program":"Biology/Biological Sciences, General","completers":21811,"soc_count":9,"bls_matched":9,"avg_pct_change":6.4,"avg_annual_openings_k":11.1,"max_annual_openings_k":63.5},{"cipcode":"51.0801","program":"Medical/Clinical Assistant","completers":20248,"soc_count":2,"bls_matched":2,"avg_pct_change":15.4,"avg_annual_openings_k":67.3,"max_annual_openings_k":109.7},{"cipcode":"30.0101","program":"Biological and Physical Sciences","completers":19095,"soc_count":3,"bls_matched":3,"avg_pct_change":3.3,"avg_annual_openings_k":28.4,"max_annual_openings_k":63.5},{"cipcode":"45.1101","program":"Sociology, General","completers":15269,"soc_count":4,"bls_matched":4,"avg_pct_change":4.0,"avg_annual_openings_k":26.7,"max_annual_openings_k":100.9},{"cipcode":"24.0103","program":"Humanities/Humanistic Studies","completers":14702,"soc_count":1,"bls_matched":1,"avg_pct_change":2.0,"avg_annual_openings_k":12.5,"max_annual_openings_k":12.5},{"cipcode":"12.0401","program":"Cosmetology/Cosmetologist, General","completers":12711,"soc_count":5,"bls_matched":5,"avg_pct_change":7.5,"avg_annual_openings_k":22.5,"max_annual_openings_k":73.4},{"cipcode":"09.0101","program":"Speech Communication and Rhetoric","completers":12574,"soc_count":6,"bls_matched":6,"avg_pct_change":0.9,"avg_annual_openings_k":7.9,"max_annual_openings_k":23.0},{"cipcode":"19.0709","program":"Child Care Provider/Assistant","completers":12464,"soc_count":1,"bls_matched":1,"avg_pct_change":-2.0,"avg_annual_openings_k":150.3,"max_annual_openings_k":150.3},{"cipcode":"12.0409","program":"Aesthetician/Esthetician and Skin Care Specialist","completers":12312,"soc_count":1,"bls_matched":1,"avg_pct_change":8.8,"avg_annual_openings_k":14.2,"max_annual_openings_k":14.2},{"cipcode":"47.0604","program":"Automobile/Automotive Mechanics Technology/Technician","completers":11626,"soc_count":3,"bls_matched":3,"avg_pct_change":-1.4,"avg_annual_openings_k":22.4,"max_annual_openings_k":66.2},{"cipcode":"44.0701","program":"Social Work","completers":11462,"soc_count":9,"bls_matched":9,"avg_pct_change":6.4,"avg_annual_openings_k":12.0,"max_annual_openings_k":33.9},{"cipcode":"13.1210","program":"Early Childhood Education and Teaching","completers":10841,"soc_count":6,"bls_matched":4,"avg_pct_change":1.6,"avg_annual_openings_k":42.9,"max_annual_openings_k":87.5},{"cipcode":"45.1001","program":"Political Science and Government, General","completers":10788,"soc_count":5,"bls_matched":5,"avg_pct_change":2.0,"avg_annual_openings_k":34.2,"max_annual_openings_k":100.9},{"cipcode":"14.1901","program":"Mechanical Engineering","completers":10489,"soc_count":5,"bls_matched":5,"avg_pct_change":5.9,"avg_annual_openings_k":11.6,"max_annual_openings_k":17.8},{"cipcode":"13.1202","program":"Elementary Education and Teaching","completers":10474,"soc_count":2,"bls_matched":2,"avg_pct_change":1.1,"avg_annual_openings_k":46.4,"max_annual_openings_k":87.5},{"cipcode":"52.0301","program":"Accounting","completers":10349,"soc_count":9,"bls_matched":8,"avg_pct_change":3.6,"avg_annual_openings_k":19.0,"max_annual_openings_k":115.3},{"cipcode":"50.0701","program":"Art/Art Studies, General","completers":9764,"soc_count":5,"bls_matched":5,"avg_pct_change":0.1,"avg_annual_openings_k":17.1,"max_annual_openings_k":63.5},{"cipcode":"43.0103","program":"Criminal Justice/Law Enforcement Administration","completers":9673,"soc_count":3,"bls_matched":3,"avg_pct_change":3.2,"avg_annual_openings_k":37.5,"max_annual_openings_k":100.9},{"cipcode":"23.0101","program":"English Language and Literature, General","completers":9576,"soc_count":3,"bls_matched":3,"avg_pct_change":-0.4,"avg_annual_openings_k":23.0,"max_annual_openings_k":63.5}];
+const CATS=[{"id":"51","name":"Health Professions","completers":207857,"avg_pct":12.5,"programs":183},{"id":"52","name":"Business Management","completers":187373,"avg_pct":4.9,"programs":81},{"id":"24","name":"Liberal Arts","completers":174348,"avg_pct":2.0,"programs":3},{"id":"13","name":"Education","completers":76886,"avg_pct":1.6,"programs":88},{"id":"11","name":"Computer Science","completers":65595,"avg_pct":9.2,"programs":28},{"id":"42","name":"Psychology","completers":62281,"avg_pct":5.4,"programs":26},{"id":"45","name":"Social Sciences","completers":60897,"avg_pct":3.7,"programs":31},{"id":"14","name":"Engineering","completers":44913,"avg_pct":6.6,"programs":48},{"id":"26","name":"Biological Sciences","completers":42675,"avg_pct":7.5,"programs":75},{"id":"12","name":"Culinary & Personal Services","completers":42510,"avg_pct":7.6,"programs":25},{"id":"50","name":"Visual & Performing Arts","completers":40131,"avg_pct":1.3,"programs":63},{"id":"43","name":"Security & Protective Services","completers":32728,"avg_pct":2.7,"programs":28},{"id":"30","name":"Multidisciplinary Studies","completers":32342,"avg_pct":4.0,"programs":43},{"id":"47","name":"Mechanic & Repair","completers":28742,"avg_pct":2.2,"programs":27},{"id":"09","name":"Communication","completers":26761,"avg_pct":0.8,"programs":21},{"id":"19","name":"Family & Consumer Sciences","completers":20803,"avg_pct":-0.5,"programs":26},{"id":"44","name":"Public Administration","completers":20678,"avg_pct":5.7,"programs":11},{"id":"31","name":"Parks & Recreation","completers":16150,"avg_pct":8.1,"programs":9},{"id":"15","name":"Engineering Technologies","completers":13945,"avg_pct":3.0,"programs":58},{"id":"40","name":"Physical Sciences","completers":13646,"avg_pct":4.9,"programs":29},{"id":"27","name":"Mathematics","completers":13347,"avg_pct":9.2,"programs":13},{"id":"22","name":"Legal Professions","completers":13065,"avg_pct":2.3,"programs":21},{"id":"23","name":"English Language","completers":12180,"avg_pct":-0.3,"programs":11},{"id":"01","name":"Agriculture","completers":11741,"avg_pct":5.8,"programs":55},{"id":"46","name":"Construction Trades","completers":11159,"avg_pct":5.4,"programs":18},{"id":"48","name":"Precision Production","completers":10875,"avg_pct":-3.9,"programs":15},{"id":"03","name":"Natural Resources","completers":9514,"avg_pct":3.5,"programs":22},{"id":"54","name":"History","completers":7871,"avg_pct":1.9,"programs":7},{"id":"16","name":"Foreign Languages","completers":7756,"avg_pct":0.8,"programs":45},{"id":"49","name":"Transportation","completers":5226,"avg_pct":4.7,"programs":10},{"id":"04","name":"Architecture","completers":5173,"avg_pct":4.1,"programs":9},{"id":"10","name":"Communications Technologies","completers":4672,"avg_pct":-2.1,"programs":9},{"id":"05","name":"Area & Ethnic Studies","completers":3947,"avg_pct":2.7,"programs":35},{"id":"39","name":"Theology","completers":3645,"avg_pct":2.4,"programs":16},{"id":"38","name":"Philosophy & Religion","completers":2879,"avg_pct":2.0,"programs":12},{"id":"25","name":"Library Science","completers":1379,"avg_pct":1.4,"programs":3},{"id":"41","name":"Science Technologies","completers":1201,"avg_pct":3.3,"programs":6},{"id":"29","name":"Military Technologies","completers":149,"avg_pct":8.3,"programs":4}];
+const AWARDS=[["Bachelor's",475693],["Associate's",315049],["Master's",203775],["1-2 yr certificate",158008],["Other formal award",140177],["Level 20",23777],["Doctor's (other)",22576],["Doctoral (professional practice)",16974],["Post-master's certificate",14429],["Post-bacc certificate",5872],["Undetermined",527]];
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+/* ── HELPERS ───────────────────────────────────────────── */
+function tier(g){return g==null?'x':g>=10?'h':g>=0?'m':'d'}
+function tcol(g){
+  const v=getComputedStyle(document.documentElement);
+  if(g==null)return v.getPropertyValue('--fg3').trim();
+  if(g>=10) return v.getPropertyValue('--high').trim();
+  if(g>=0)  return v.getPropertyValue('--mod').trim();
+  return v.getPropertyValue('--dec').trim();
+}
+function fmt(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n)}
+function fmtP(v){return(v>=0?'+':'')+v.toFixed(1)+'%'}
+function cv(tok){return getComputedStyle(document.documentElement).getPropertyValue(tok).trim()}
+
+/* ── TOOLTIP ───────────────────────────────────────────── */
+const tip=document.getElementById('tip');
+function showT(html,e){
+  tip.innerHTML=html;tip.style.display='block';moveT(e);
+}
+function moveT(e){
+  const W=innerWidth,H=innerHeight,tw=tip.offsetWidth,th=tip.offsetHeight;
+  let x=e.clientX+14,y=e.clientY+14;
+  if(x+tw>W-8)x=e.clientX-tw-14;
+  if(y+th>H-8)y=e.clientY-th-14;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hideT(){tip.style.display='none'}
+
+/* ── THEME TOGGLE ──────────────────────────────────────── */
+function toggleTheme(){
+  const r=document.documentElement;
+  r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';
+}
+
+/* ── TABS ──────────────────────────────────────────────── */
+const done=new Set(['overview']);
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('panel-'+b.dataset.tab).classList.add('active');
+  if(!done.has(b.dataset.tab)){done.add(b.dataset.tab);renderTab(b.dataset.tab);}
+}));
+function renderTab(id){
+  if(id==='alignment'){renderBubble();renderLists();}
+  if(id==='categories')renderCats();
+  if(id==='programs')initTable();
+}
+
+/* ═══ SUPPLY vs DEMAND BAR (replaces lollipop) ════════════ */
+(function(){
+  const el=document.getElementById('sdbar-chart');
+  // West region ≈ 28% of US population → scale national openings to West-proportional
+  const WEST_SHARE=0.28;
+  const data=TOP25.slice(0,20).map(d=>({
+    ...d,
+    // west-proportional openings (convert from thousands)
+    demand: Math.round(d.avg_annual_openings_k * 1000 * WEST_SHARE),
+    // saturation: completers / west-proportional openings
+    sat: d.avg_annual_openings_k>0 ? d.completers/(d.avg_annual_openings_k*1000*WEST_SHARE) : 999
+  }));
+
+  const bH=20,gap=8,rowH=bH*2+5,M={t:16,r:160,b:36,l:260};
+  const W=Math.min((el.parentElement.clientWidth||900)-M.l-M.r,820);
+  const H=data.length*(rowH+gap)-gap;
+
+  const maxVal=d3.max(data,d=>Math.max(d.completers,d.demand))*1.1;
+  const x=d3.scaleLinear().domain([0,maxVal]).range([0,W]);
+
+  const svg=d3.select(el).append('svg')
+    .attr('width',W+M.l+M.r).attr('height',H+M.t+M.b)
+    .attr('style','max-width:100%')
+    .append('g').attr('transform',`translate(${M.l},${M.t})`);
+
+  // grid lines
+  x.ticks(5).forEach(t=>{
+    svg.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',0).attr('y2',H)
+      .attr('stroke',cv('--border')).attr('stroke-width',.7).attr('stroke-dasharray','3,3');
+  });
+
+  const grp=svg.selectAll('g.row').data(data).enter().append('g')
+    .attr('class','row')
+    .attr('transform',(_,i)=>`translate(0,${i*(rowH+gap)})`);
+
+  // — blue bar: completers (supply) —
+  grp.append('rect')
+    .attr('y',0).attr('height',bH).attr('rx',3)
+    .attr('x',0).attr('width',d=>Math.max(2,x(d.completers)))
+    .attr('fill',cv('--navy')).attr('opacity',.9)
+    .on('mousemove',(e,d)=>showT(
+      `<div class="tn">${d.program}</div>
+       <div class="tr"><span class="tk">CIP</span><span class="tv">${d.cipcode}</span></div>
+       <div class="tr"><span class="tk" style="color:var(--navy)">■ Completers (supply)</span><span class="tv">${d.completers.toLocaleString()}</span></div>
+       <div class="tr"><span class="tk" style="color:var(--gold)">■ Job openings (demand)</span><span class="tv">${d.demand.toLocaleString()}</span></div>
+       <div class="tr"><span class="tk">BLS job growth 2025–35</span><span class="tv">${fmtP(d.avg_pct_change)}</span></div>`,e))
+    .on('mouseleave',hideT);
+
+  // — headcount label on blue bar —
+  grp.append('text')
+    .attr('x',d=>x(d.completers)+6).attr('y',bH/2).attr('dy','0.35em')
+    .attr('font-size',11).attr('font-weight',600).attr('fill',cv('--navy'))
+    .attr('font-variant-numeric','tabular-nums')
+    .text(d=>d.completers.toLocaleString());
+
+  // — yellow bar: job openings (demand) —
+  grp.append('rect')
+    .attr('y',bH+5).attr('height',bH).attr('rx',3)
+    .attr('x',0).attr('width',d=>Math.max(2,x(d.demand)))
+    .attr('fill',cv('--gold')).attr('opacity',.88)
+    .on('mousemove',(e,d)=>showT(
+      `<div class="tn">${d.program}</div>
+       <div class="tr"><span class="tk">CIP</span><span class="tv">${d.cipcode}</span></div>
+       <div class="tr"><span class="tk" style="color:var(--navy)">■ Completers (supply)</span><span class="tv">${d.completers.toLocaleString()}</span></div>
+       <div class="tr"><span class="tk" style="color:var(--gold)">■ Job openings (demand)</span><span class="tv">${d.demand.toLocaleString()}</span></div>
+       <div class="tr"><span class="tk">BLS job growth 2025–35</span><span class="tv">${fmtP(d.avg_pct_change)}</span></div>`,e))
+    .on('mouseleave',hideT);
+
+  // — headcount label on yellow bar —
+  grp.append('text')
+    .attr('x',d=>x(d.demand)+6).attr('y',bH+5+bH/2).attr('dy','0.35em')
+    .attr('font-size',11).attr('font-weight',600).attr('fill',cv('--mod'))
+    .attr('font-variant-numeric','tabular-nums')
+    .text(d=>d.demand.toLocaleString());
+
+  // — program name (left) —
+  grp.append('text')
+    .attr('x',-10).attr('y',rowH/2).attr('dy','0.35em')
+    .attr('text-anchor','end').attr('font-size',12).attr('fill',cv('--fg2'))
+    .text(d=>d.program.length>34?d.program.slice(0,32)+'…':d.program);
+
+  // x axis
+  svg.append('g').attr('transform',`translate(0,${H})`)
+    .call(d3.axisBottom(x).ticks(5).tickFormat(d=>d>=1e3?(d/1e3).toFixed(0)+'K':d))
+    .call(a=>{a.select('.domain').remove();a.selectAll('.tick text').attr('fill',cv('--fg3')).attr('font-size',11)});
+
+  // axis label
+  svg.append('text').attr('x',W/2).attr('y',H+32).attr('text-anchor','middle')
+    .attr('font-size',11).attr('fill',cv('--fg3')).text('Headcount');
+})();
+
+/* ═══ AWARDS BAR ═══════════════════════════════════════════ */
+(function(){
+  const el=document.getElementById('awards-chart');
+  const data=AWARDS.filter(a=>a.completers>0).sort((a,b)=>b.completers-a.completers);
+  const M={t:8,r:130,b:24,l:240};
+  const W=Math.min((el.parentElement.clientWidth||900)-M.l-M.r,840);
+  const bH=28,gap=8,H=data.length*(bH+gap)-gap;
+
+  const palette=[cv('--navy'),cv('--gold'),cv('--high'),'#8B4FA8','#C03828','#5070BA',
+    '#3A8070','#D87A30','#60B0D0','#A05080','#608050']
+
+  const svg=d3.select(el).append('svg')
+    .attr('width',W+M.l+M.r).attr('height',H+M.t+M.b)
+    .attr('style','max-width:100%')
+    .append('g').attr('transform',`translate(${M.l},${M.t})`);
+
+  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.completers)*1.08]).range([0,W]);
+  const y=d3.scaleBand().domain(data.map(d=>d.award)).range([0,H]).paddingInner(gap/(bH+gap));
+
+  x.ticks(5).forEach(t=>{
+    svg.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',0).attr('y2',H)
+      .attr('stroke',cv('--border')).attr('stroke-width',.7).attr('stroke-dasharray','3,3');
+  });
+
+  svg.selectAll('rect').data(data).enter().append('rect')
+    .attr('y',d=>y(d.award)).attr('width',d=>x(d.completers))
+    .attr('height',bH).attr('rx',4)
+    .attr('fill',(_,i)=>palette[i%palette.length])
+    .on('mousemove',(e,d)=>showT(
+      `<div class="tn">${d.award}</div>
+       <div class="tr"><span class="tk">Completers</span><span class="tv">${d.completers.toLocaleString()}</span></div>
+       <div class="tr"><span class="tk">Share</span><span class="tv">${(d.completers/1376857*100).toFixed(1)}%</span></div>`,e))
+    .on('mouseleave',hideT);
+
+  svg.selectAll('text.nm').data(data).enter().append('text')
+    .attr('x',-8).attr('y',d=>y(d.award)+bH/2).attr('dy','0.35em')
+    .attr('text-anchor','end').attr('font-size',12).attr('fill',cv('--fg2'))
+    .text(d=>d.award.length>30?d.award.slice(0,28)+'…':d.award);
+
+  svg.selectAll('text.vl').data(data).enter().append('text')
+    .attr('x',d=>x(d.completers)+7).attr('y',d=>y(d.award)+bH/2).attr('dy','0.35em')
+    .attr('font-size',11).attr('font-weight',600).attr('fill',cv('--fg3'))
+    .attr('font-variant-numeric','tabular-nums')
+    .text(d=>d.completers.toLocaleString());
+})();
+
+/* ═══ BUBBLE CHART ═════════════════════════════════════════ */
+function renderBubble(){
+  const el=document.getElementById('bubble-chart');
+  const M={t:30,r:24,b:56,l:60};
+  const W=Math.min((el.parentElement.clientWidth||1000)-M.l-M.r,980);
+  const H=Math.min(Math.round(W*.54),520);
+
+  const svg=d3.select(el).append('svg')
+    .attr('width',W+M.l+M.r).attr('height',H+M.t+M.b)
+    .attr('style','max-width:100%');
+  const g=svg.append('g').attr('transform',`translate(${M.l},${M.t})`);
+
+  const x=d3.scaleLog().domain([8,d3.max(SD,d=>d.n)*2]).range([0,W]).nice();
+  const y=d3.scaleLinear().domain([d3.min(SD,d=>d.g)-3,d3.max(SD,d=>d.g)+3]).range([H,0]).nice();
+  const r=d3.scaleSqrt().domain([0,d3.max(SD,d=>d.o)]).range([3,26]);
+
+  // zone shading
+  const y0=y(0),y10=y(10);
+  g.append('rect').attr('x',0).attr('y',y10).attr('width',W).attr('height',y0-y10)
+    .attr('fill','rgba(29,122,74,.05)');
+  g.append('rect').attr('x',0).attr('y',y0).attr('width',W).attr('height',H-y0)
+    .attr('fill','rgba(192,56,40,.05)');
+
+  // grid
+  y.ticks(8).forEach(t=>{
+    const lw=t===0?1.5:.6,dash=t===0?'4,3':'2,4';
+    g.append('line').attr('x1',0).attr('x2',W).attr('y1',y(t)).attr('y2',y(t))
+      .attr('stroke',t===0?cv('--fg3'):cv('--border')).attr('stroke-width',lw).attr('stroke-dasharray',dash);
+  });
+  // 10% threshold line
+  if(y10>=0&&y10<=H)
+    g.append('line').attr('x1',0).attr('x2',W).attr('y1',y10).attr('y2',y10)
+      .attr('stroke',cv('--high')).attr('stroke-width',1).attr('stroke-dasharray','5,4').attr('opacity',.5);
+
+  // zone labels
+  const qs='font-size:10px;fill:var(--fg3);font-style:italic';
+  if(y10>=4) g.append('text').attr('x',W-6).attr('y',y10-5).attr('text-anchor','end').attr('style',qs).text('High demand zone (≥10%)');
+  g.append('text').attr('x',W-6).attr('y',Math.min(y0-5,H-30)).attr('text-anchor','end').attr('style',qs).text('Stable zone');
+  if(H-y0>14) g.append('text').attr('x',W-6).attr('y',H-5).attr('text-anchor','end').attr('style',qs).text('Risk zone');
+
+  // bubbles
+  g.selectAll('circle.b').data(SD).enter().append('circle').attr('class','b')
+    .attr('cx',d=>x(Math.max(9,d.n))).attr('cy',d=>y(d.g))
+    .attr('r',d=>r(d.o)).attr('fill',d=>tcol(d.g))
+    .attr('opacity',.48).attr('stroke',d=>tcol(d.g)).attr('stroke-width',.6)
+    .on('mousemove',function(e,d){
+      d3.select(this).attr('opacity',.9).attr('stroke-width',2);
+      showT(`<div class="tn">${d.p}</div>
+       <div class="tr"><span class="tk">CIP</span><span class="tv">${d.c}</span></div>
+       <div class="tr"><span class="tk">Completers</span><span class="tv">${d.n.toLocaleString()}</span></div>
+       <div class="tr"><span class="tk">BLS Growth</span><span class="tv">${fmtP(d.g)}</span></div>
+       <div class="tr"><span class="tk">Openings/yr</span><span class="tv">${d.o}K</span></div>`,e);
+    })
+    .on('mouseleave',function(){d3.select(this).attr('opacity',.48).attr('stroke-width',.6);hideT()});
+
+  // top 15 labels
+  [...SD].sort((a,b)=>b.n-a.n).slice(0,15).forEach(d=>{
+    const cx=x(Math.max(9,d.n)),cy=y(d.g),rad=r(d.o);
+    g.append('text').attr('x',cx).attr('y',cy-rad-4)
+      .attr('text-anchor','middle').attr('font-size',9).attr('fill',cv('--fg2'))
+      .attr('pointer-events','none')
+      .text(d.p.split(/[\/,]/)[0].slice(0,20));
+  });
+
+  // axes
+  g.append('g').attr('transform',`translate(0,${H})`)
+    .call(d3.axisBottom(x).ticks(6,',.0f').tickFormat(d=>d>=1000?(d/1000)+'K':d))
+    .call(a=>{a.select('.domain').remove();a.selectAll('.tick text').attr('fill',cv('--fg3')).attr('font-size',11)});
+  g.append('g')
+    .call(d3.axisLeft(y).ticks(8).tickFormat(d=>d+'%'))
+    .call(a=>{a.select('.domain').remove();a.selectAll('.tick text').attr('fill',cv('--fg3')).attr('font-size',11)});
+
+  // axis labels
+  g.append('text').attr('x',W/2).attr('y',H+46).attr('text-anchor','middle')
+    .attr('font-size',12).attr('fill',cv('--fg3')).text('Annual completers (log scale)');
+  g.append('text').attr('transform','rotate(-90)').attr('x',-H/2).attr('y',-46)
+    .attr('text-anchor','middle').attr('font-size',12).attr('fill',cv('--fg3'))
+    .text('BLS projected job growth 2025–35 (%)');
+}
+
+/* ═══ LISTS ════════════════════════════════════════════════ */
+function renderLists(){
+  function row(d,col){
+    return `<div style="display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--border)">
+      <span style="color:var(--fg2);font-size:12px">${d.p.slice(0,42)}</span>
+      <span style="color:${col};font-weight:600;font-size:12px;white-space:nowrap">${fmtP(d.g)}</span></div>`;
+  }
+  document.getElementById('high-list').innerHTML=
+    SD.filter(d=>d.g>=10).sort((a,b)=>b.n-a.n).slice(0,10).map(d=>row(d,cv('--high'))).join('');
+  document.getElementById('dec-list').innerHTML=
+    SD.filter(d=>d.g<0).sort((a,b)=>b.n-a.n).slice(0,10).map(d=>row(d,cv('--dec'))).join('');
+}
+
+/* ═══ CATEGORIES ══════════════════════════════════════════ */
+function renderCats(){
+  const el=document.getElementById('category-chart');
+  const data=CATS;
+  const M={t:14,r:200,b:30,l:210};
+  const W=Math.min((el.parentElement.clientWidth||1000)-M.l-M.r,850);
+  const rH=18,gap=5,H=data.length*(rH+gap)-gap;
+
+  const colScale=d3.scaleSequential().domain([-15,22])
+    .interpolator(d3.interpolateRgb('#1A3263','#C8A843'));
+
+  const svg=d3.select(el).append('svg')
+    .attr('width',W+M.l+M.r).attr('height',H+M.t+M.b)
+    .attr('style','max-width:100%')
+    .append('g').attr('transform',`translate(${M.l},${M.t})`);
+
+  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.completers)*1.1]).range([0,W]);
+  const y=d3.scaleBand().domain(data.map(d=>d.id)).range([0,H]).paddingInner(gap/(rH+gap));
+
+  x.ticks(5).forEach(t=>{
+    svg.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',0).attr('y2',H)
+      .attr('stroke',cv('--border')).attr('stroke-width',.6).attr('stroke-dasharray','3,3');
+  });
+
+  svg.selectAll('rect').data(data).enter().append('rect')
+    .attr('y',d=>y(d.id)).attr('width',d=>x(d.completers))
+    .attr('height',rH).attr('rx',3).attr('fill',d=>colScale(d.avg_pct))
+    .on('mousemove',(e,d)=>showT(
+      `<div class="tn">${d.name}</div>
+       <div class="tr"><span class="tk">Completers</span><span class="tv">${d.completers.toLocaleString()}</span></div>
+       <div class="tr"><span class="tk">Programs</span><span class="tv">${d.programs}</span></div>
+       <div class="tr"><span class="tk">Avg BLS Growth</span><span class="tv">${fmtP(d.avg_pct)}</span></div>`,e))
+    .on('mouseleave',hideT);
+
+  svg.selectAll('text.nm').data(data).enter().append('text')
+    .attr('x',-8).attr('y',d=>y(d.id)+rH/2).attr('dy','0.35em')
+    .attr('text-anchor','end').attr('font-size',12).attr('fill',cv('--fg2'))
+    .text(d=>d.name);
+
+  svg.selectAll('text.vl').data(data).enter().append('text')
+    .attr('x',d=>x(d.completers)+6).attr('y',d=>y(d.id)+rH/2).attr('dy','0.35em')
+    .attr('font-size',10).attr('font-weight',600).attr('fill',cv('--fg2'))
+    .attr('font-variant-numeric','tabular-nums')
+    .text(d=>d.completers.toLocaleString()+'  '+fmtP(d.avg_pct));
+
+  svg.append('g').attr('transform',`translate(0,${H})`)
+    .call(d3.axisBottom(x).ticks(5).tickFormat(d=>d>=1e3?(d/1e3)+'K':d))
+    .call(a=>{a.select('.domain').remove();a.selectAll('.tick text').attr('fill',cv('--fg3')).attr('font-size',11)});
+
+  // gradient legend
+  const defs=svg.append('defs');
+  const gr=defs.append('linearGradient').attr('id','cg').attr('x1','0%').attr('x2','100%');
+  gr.append('stop').attr('offset','0%').attr('stop-color','#1A3263');
+  gr.append('stop').attr('offset','50%').attr('stop-color','#6478A8');
+  gr.append('stop').attr('offset','100%').attr('stop-color','#C8A843');
+  const lx=W-160;
+  svg.append('rect').attr('x',lx).attr('y',-12).attr('width',160).attr('height',9)
+    .attr('rx',3).attr('fill','url(#cg)');
+  svg.append('text').attr('x',lx).attr('y',5).attr('font-size',9).attr('fill',cv('--fg3')).text('Low growth');
+  svg.append('text').attr('x',lx+160).attr('y',5).attr('text-anchor','end')
+    .attr('font-size',9).attr('fill',cv('--fg3')).text('High growth');
+}
+
+/* ═══ TABLE ════════════════════════════════════════════════ */
+let tdata=[],filtered=[],pg=1;
+const PS=50;
+function initTable(){
+  tdata=SD.map(d=>({...d,t:tier(d.g)}));
+  filtered=[...tdata];
+  applySort('n',true);renderTbl();
+  document.getElementById('prog-search').addEventListener('input',doFilter);
+  document.getElementById('tier-filter').addEventListener('change',doFilter);
+  document.getElementById('sort-sel').addEventListener('change',function(){
+    const m={n:[true],g:[true],o:[true],c:[false]};
+    applySort(this.value,...(m[this.value]||[false]));renderTbl();
+  });
+  document.getElementById('pg-prev').addEventListener('click',()=>{if(pg>1){pg--;renderTbl();}});
+  document.getElementById('pg-next').addEventListener('click',()=>{
+    if(pg<Math.ceil(filtered.length/PS)){pg++;renderTbl();}
+  });
+  document.querySelectorAll('#main-table th[data-col]').forEach(th=>{
+    th.addEventListener('click',()=>{
+      const asc=th.classList.contains('asc');
+      document.querySelectorAll('#main-table th').forEach(h=>{h.classList.remove('asc','desc')});
+      th.classList.add(asc?'desc':'asc');
+      applySort(th.dataset.col,!asc);renderTbl();
+    });
+  });
+}
+function applySort(col,desc){
+  filtered.sort((a,b)=>{
+    const av=a[col],bv=b[col];
+    return typeof av==='string'?(desc?bv.localeCompare(av):av.localeCompare(bv)):(desc?bv-av:av-bv);
+  });
+}
+function doFilter(){
+  const q=document.getElementById('prog-search').value.toLowerCase();
+  const tf=document.getElementById('tier-filter').value;
+  filtered=tdata.filter(d=>{
+    return (!q||d.p.toLowerCase().includes(q)||d.c.includes(q))&&(!tf||d.t===tf);
+  });
+  pg=1;renderTbl();
+}
+function renderTbl(){
+  const start=(pg-1)*PS,rows=filtered.slice(start,start+PS);
+  document.getElementById('tbl-body').innerHTML=rows.map(d=>{
+    const pc=d.t==='h'?'h':d.t==='m'?'m':'d';
+    return `<tr>
+      <td><span class="cip-code">${d.c}</span></td>
+      <td class="prog-cell">${d.p}</td>
+      <td class="num">${d.n.toLocaleString()}</td>
+      <td style="text-align:right"><span class="pill ${pc}">${fmtP(d.g)}</span></td>
+      <td class="num">${d.o}K</td>
+    </tr>`;
+  }).join('');
+  const pages=Math.ceil(filtered.length/PS);
+  const lo=Math.max(1,pg-2),hi=Math.min(pages,lo+4);
+  document.getElementById('pg-pages').innerHTML=
+    Array.from({length:hi-lo+1},(_,i)=>lo+i)
+      .map(p=>`<button class="pg-btn${p===pg?' on':''}" onclick="goPage(${p})">${p}</button>`).join('');
+  document.getElementById('pg-info').textContent=
+    `${filtered.length.toLocaleString()} programs · Page ${pg} of ${pages}`;
+}
+window.goPage=function(p){pg=p;renderTbl()};
+</script>
+</body>
+</html>
