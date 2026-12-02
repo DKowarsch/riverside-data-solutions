@@ -663,6 +663,39 @@
             .contact-inquiry { padding: 1.25rem; }
             .contact-btn { display: block; text-align: center; padding: 0.8rem 1.2rem; }
         }
+
+        /* Featured research (West Region Completions report) */
+        .hero-news { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--card); border: 1px solid var(--border); border-radius: 50px; padding: 0.35rem 1rem 0.35rem 0.4rem; margin-bottom: 1.25rem; font-size: 0.88rem; color: var(--text); text-decoration: none; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06); transition: box-shadow 0.2s ease, transform 0.2s ease; }
+        .hero-news:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(45, 90, 61, 0.18); }
+        .hero-news-tag { background: var(--primary); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 50px; }
+        .hero-news-go { color: var(--primary); font-weight: 600; }
+        section.rs-feature { padding-top: 0; padding-bottom: 2.5rem; margin-top: -3rem; position: relative; z-index: 3; }
+        .rs-card { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; background: linear-gradient(135deg, var(--primary), #1f4a33); color: #fff; border-radius: var(--radius); padding: 2.5rem; box-shadow: 0 10px 30px rgba(45, 90, 61, 0.25); }
+        .rs-card .hx-tag { color: #9fe3e3; }
+        .rs-card h2 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 0.75rem; }
+        .rs-card p { opacity: 0.92; margin-bottom: 1.25rem; }
+        .rs-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+        .rs-btn { display: inline-block; background: #fff; color: var(--primary); font-weight: 600; text-decoration: none; padding: 0.8rem 1.6rem; border-radius: 50px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); transition: transform 0.2s ease; }
+        .rs-btn:hover { transform: translateY(-2px); }
+        .rs-meta { font-size: 0.82rem; opacity: 0.8; }
+        .rs-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+        .rs-stat { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px; padding: 1rem; }
+        .rs-stat b { display: block; font-family: 'Sora', sans-serif; font-size: 1.6rem; line-height: 1.1; }
+        .rs-stat span { font-size: 0.8rem; opacity: 0.88; }
+        .pf-report { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-top: 1.5rem; background: #f3f8f5; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+        .pf-report strong { display: block; color: var(--primary); font-family: 'Sora', sans-serif; margin-bottom: 0.2rem; }
+        .pf-report p { color: var(--text-light); font-size: 0.92rem; margin: 0; max-width: 640px; }
+        .pf-report a { color: var(--primary); font-weight: 600; text-decoration: none; white-space: nowrap; }
+        .pf-report a:hover { text-decoration: underline; }
+        footer .footer-links { margin-bottom: 0.5rem; }
+        footer .footer-links a { color: #fff; opacity: 0.85; }
+        @media (max-width: 768px) {
+            section.rs-feature { margin-top: 0; padding-top: 1rem; }
+            .rs-card { grid-template-columns: 1fr; padding: 1.75rem 1.25rem; gap: 1.5rem; }
+            .rs-card h2 { font-size: 1.5rem; }
+            .rs-btn { display: block; text-align: center; }
+            .hero-news { font-size: 0.8rem; }
+        }
     </style>
 </head>
 <body>
@@ -688,6 +721,7 @@
                 <a href="#services" onclick="scrollToSection('services', event)">
                     <span id="nav-services">Services</span>
                 </a>
+                <a href="research/west-region-completions.html">Research</a>
                 <a href="#contact" onclick="scrollToSection('contact', event)">
                     <span id="nav-contact">Contact</span>
                 </a>
@@ -712,6 +746,7 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
+            <a class="hero-news" href="research/west-region-completions.html"><span class="hero-news-tag">New research</span>West Region program supply vs. job demand <span class="hero-news-go">Read →</span></a><br>
             <p class="hero-eyebrow" id="hero-eyebrow">Analytics for higher education</p>
             <h1 id="hero-title">Your advantage can't come from the same playbook your rivals use</h1>
             <p id="hero-subtitle">Mission-specific analytics for universities.</p>
@@ -720,6 +755,27 @@
                 <span id="hero-cta">Explore Our Approach</span>
             </button>
                 <a href="#contact" class="hero-link" onclick="scrollToSection('contact', event)"><span id="hero-talk">Talk to us →</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Research -->
+    <section id="featured-research" class="rs-feature" aria-labelledby="rs-title">
+        <div class="rs-card">
+            <div>
+                <span class="hx-tag">New research · West Region</span>
+                <h2 id="rs-title">Are Western universities graduating students for the jobs that will exist?</h2>
+                <p>Our team matched every program completion in 13 Western states to federal job projections. See where graduates outnumber openings, and which programs sit in growing or declining fields.</p>
+                <div class="rs-actions">
+                    <a class="rs-btn" href="research/west-region-completions.html">Read the full report →</a>
+                    <span class="rs-meta">IPEDS 2022–23 completions · BLS 2025–35 projections</span>
+                </div>
+            </div>
+            <div class="rs-stats">
+                <div class="rs-stat"><b>1.38M</b><span>completers</span></div>
+                <div class="rs-stat"><b>1,304</b><span>institutions</span></div>
+                <div class="rs-stat"><b>185</b><span>programs in fields growing 10%+</span></div>
+                <div class="rs-stat"><b>105</b><span>programs in declining fields</span></div>
             </div>
         </div>
     </section>
@@ -887,6 +943,13 @@
             </details>
             <div class="hx-data pf-limits"><strong>What this national view leaves out:</strong> local competition, student demand in your region and the fit with your faculty. In a Strategic Assessment we add IPEDS completions for nearby institutions, state labor projections, search trends and your own enrollment history.</div>
             <p class="pf-sources">Sources: U.S. Bureau of Labor Statistics, Employment Projections 2025–35, <a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">Table 1.2, Occupational projections and worker characteristics</a> (released August 27, 2026), and the <a href="https://www.bls.gov/ooh/" target="_blank" rel="noopener">Occupational Outlook Handbook</a> for health and teaching occupations. Each program is linked to one main occupation, so the figures describe that occupation, not every graduate of the program. Data retrieved December 2026.</p>
+            <div class="pf-report">
+                <div>
+                    <strong>Want the regional picture?</strong>
+                    <p>Our West Region report adds the supply side: 2022–23 completions from 1,304 institutions in 13 Western states, set against projected job openings for each program.</p>
+                </div>
+                <a href="research/west-region-completions.html">Read the West Region report →</a>
+            </div>
         </div>
     </section>
 
@@ -1073,6 +1136,7 @@
 
     <!-- Footer -->
     <footer>
+        <p class="footer-links"><a href="research/west-region-completions.html">Research: West Region Completions &amp; Market Demand</a></p>
         <p id="footer-text">© 2025 Riverside Data Solutions. All rights reserved.</p>
     </footer>
 
